@@ -8,7 +8,6 @@ import { describe, it, expect } from 'vitest';
 import {
   toMCPResponse,
   ARC42_SECTIONS,
-  SECTION_METADATA,
   getErrorMessage,
   countWords,
   type ToolResponse,
@@ -50,45 +49,6 @@ describe('types.ts', () => {
     it('should be readonly', () => {
       // TypeScript should prevent modification, but we can verify the runtime behavior
       expect(Object.isFrozen(ARC42_SECTIONS) || Array.isArray(ARC42_SECTIONS)).toBe(true);
-    });
-  });
-
-  describe('SECTION_METADATA', () => {
-    it('should have metadata for all 12 sections', () => {
-      const metadataKeys = Object.keys(SECTION_METADATA);
-      expect(metadataKeys).toHaveLength(12);
-    });
-
-    it('should have complete metadata for each section', () => {
-      ARC42_SECTIONS.forEach((section) => {
-        const metadata = SECTION_METADATA[section];
-        
-        expect(metadata).toBeDefined();
-        expect(metadata.name).toBe(section);
-        expect(metadata.title).toBeTruthy();
-        expect(metadata.description).toBeTruthy();
-        expect(metadata.order).toBeGreaterThanOrEqual(1);
-        expect(metadata.order).toBeLessThanOrEqual(12);
-      });
-    });
-
-    it('should have unique order numbers for each section', () => {
-      const orders = Object.values(SECTION_METADATA).map(m => m.order);
-      const uniqueOrders = new Set(orders);
-      expect(uniqueOrders.size).toBe(12);
-    });
-
-    it('should have meaningful titles (not just section names)', () => {
-      expect(SECTION_METADATA['01_introduction_and_goals'].title).toBe('Introduction and Goals');
-      expect(SECTION_METADATA['05_building_block_view'].title).toBe('Building Block View');
-      expect(SECTION_METADATA['12_glossary'].title).toBe('Glossary');
-    });
-
-    it('should have descriptions that explain the section purpose', () => {
-      ARC42_SECTIONS.forEach((section) => {
-        const description = SECTION_METADATA[section].description;
-        expect(description.length).toBeGreaterThan(10);
-      });
     });
   });
 
@@ -150,19 +110,16 @@ describe('types.ts', () => {
       expect(parsedContent.nextSteps).toEqual(['Step 1', 'Step 2', 'Step 3']);
     });
 
-    it('should format JSON with proper indentation', () => {
+    it('should repeat the structured content as compact JSON', () => {
       const toolResponse: ToolResponse = {
         success: true,
         message: 'Test'
       };
 
       const mcpResponse = toMCPResponse(toolResponse);
-      const text = mcpResponse.content[0].text;
-      
-      // Should have newlines (formatted JSON)
-      expect(text).toContain('\n');
-      // Should have proper indentation
-      expect(text).toContain('  ');
+
+      expect(mcpResponse.structuredContent).toEqual(toolResponse);
+      expect(mcpResponse.content[0].text).toBe('{"success":true,"message":"Test"}');
     });
 
     it('should handle complex nested data', () => {

@@ -60,7 +60,7 @@ function getIntroductionAndGoalsTemplate(): string {
 
 *Purpose*: Define the top 3-5 quality goals that are most important for stakeholders.
 
-// Based on ISO 25010, prioritize qualities like:
+// Based on ISO 25010:2023, prioritize qualities like:
 // Performance, Security, Reliability, Maintainability, Usability, etc.
 
 [options="header",cols="1,2,3"]
@@ -498,7 +498,7 @@ function getQualityRequirementsTemplate(): string {
 
 *Purpose*: Concrete quality requirements with scenarios for evaluation.
 
-== Quality Tree
+== Quality Requirements Overview
 
 // Visual representation of quality goals and their refinements
 
@@ -715,7 +715,10 @@ generate-template(section: "01_introduction_and_goals", language: "EN")
 * \`arc42-status\` - Check documentation status
 * \`generate-template\` - Generate section templates
 * \`update-section\` - Update section content
+* \`edit-section\` - Change parts of a section
+* \`add-decision\` - Add an architecture decision (ADR)
 * \`get-section\` - Read section content
+* \`arc42-check\` - Find gaps and contradictions
 * \`arc42-workflow-guide\` - Show this guide
 
 == Resources

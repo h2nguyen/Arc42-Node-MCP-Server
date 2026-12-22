@@ -4,7 +4,7 @@
  * Spawns the BUILT server (dist/index.js) and drives it over stdio JSON-RPC,
  * asserting the contracts documented in .claude/skills/arc42-docs-mcp/SKILL.md:
  *
- * 1. tools/list exposes exactly the 6 tools with format alias enums and defaults
+ * 1. tools/list exposes exactly the 9 tools with format alias enums and defaults
  * 2. The "Starting Fresh" workflow works end-to-end with targetFolder
  * 3. Error paths return actionable recovery guidance
  *
@@ -13,9 +13,11 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { spawn, type ChildProcess } from 'child_process';
-import { existsSync, readdirSync, rmSync } from 'fs';
+import { existsSync, readdirSync, readFileSync, rmSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { Client } from '@modelcontextprotocol/client';
+import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 import type { ToolResponse } from '../../types.js';
 import { createTempDir } from '../fixtures/test-helpers.js';
 
@@ -28,7 +30,10 @@ interface JsonRpcResponse {
   result?: {
     tools?: Array<{
       name: string;
+      title?: string;
       description?: string;
+      annotations?: { readOnlyHint?: boolean; destructiveHint?: boolean };
+      outputSchema?: Record<string, unknown>;
       inputSchema?: {
         properties?: Record<string, { enum?: string[]; default?: unknown }>;
         required?: string[];
@@ -141,17 +146,31 @@ describe.skipIf(!existsSync(SERVER_ENTRY))('MCP protocol contract (requires npm 
   });
 
   describe('tools/list schema contract', () => {
-    it('should expose exactly the 6 documented tools', async () => {
+    it('should expose exactly the 9 documented tools', async () => {
       const tools = await client.listTools();
       const names = tools.map(t => t.name).sort();
       expect(names).toEqual([
+        'add-decision',
+        'arc42-check',
         'arc42-init',
         'arc42-status',
         'arc42-workflow-guide',
+        'edit-section',
         'generate-template',
         'get-section',
         'update-section'
       ]);
+    });
+
+    it('should tell clients which tools only read and which can overwrite', async () => {
+      const tools = await client.listTools();
+      const readOnly = tools.filter(t => t.annotations?.readOnlyHint).map(t => t.name).sort();
+      const destructive = tools.filter(t => t.annotations?.destructiveHint).map(t => t.name).sort();
+      expect(readOnly).toEqual([
+        'arc42-check', 'arc42-status', 'arc42-workflow-guide', 'generate-template', 'get-section'
+      ]);
+      expect(destructive).toEqual(['arc42-init', 'edit-section', 'update-section']);
+      expect(tools.every(t => t.title && t.outputSchema)).toBe(true);
     });
 
     it('should accept format aliases md/adoc in every format-bearing tool', async () => {
@@ -163,12 +182,13 @@ describe.skipIf(!existsSync(SERVER_ENTRY))('MCP protocol contract (requires npm 
       }
     });
 
-    it('should declare asciidoc as the default format', async () => {
+    it('should declare asciidoc as the default only where no workspace exists yet', async () => {
       const tools = await client.listTools();
-      for (const name of ['arc42-workflow-guide', 'arc42-init', 'generate-template']) {
-        const tool = tools.find(t => t.name === name)!;
-        expect(tool.inputSchema?.properties?.format?.default, `${name} format default`).toBe('asciidoc');
-      }
+      const defaultOf = (name: string) => tools.find(t => t.name === name)!.inputSchema?.properties?.format?.default;
+      expect(defaultOf('arc42-init')).toBe('asciidoc');
+      // These follow config.yaml, so a default in the schema would be wrong.
+      expect(defaultOf('arc42-workflow-guide')).toBeUndefined();
+      expect(defaultOf('generate-template')).toBeUndefined();
     });
 
     it('should declare replace as the default update-section mode', async () => {
@@ -193,7 +213,7 @@ describe.skipIf(!existsSync(SERVER_ENTRY))('MCP protocol contract (requires npm 
       expect(payload!.success).toBe(true);
       expect(payload!.data.format).toBe('markdown');
       expect(payload!.data.guide.length).toBeGreaterThan(100);
-      expect(payload!.data.availableLanguages).toHaveLength(11);
+      expect(payload!.data.initialized).toBe(false);
       expect(payload!.nextSteps!.length).toBeGreaterThan(0);
     });
 
@@ -208,11 +228,11 @@ describe.skipIf(!existsSync(SERVER_ENTRY))('MCP protocol contract (requires npm 
       expect(payload!.data.sectionsCreated).toBe(12);
       expect(payload!.data.workspaceRoot).toBe(join(target.path, 'arc42-docs'));
 
-      // config carries the arc42 template reference (SKILL.md "Returns" contract)
-      const config = payload!.data.config;
-      expect(config.arc42_template_version).toBeTruthy();
-      expect(config.arc42_template_date).toBeTruthy();
-      expect(config.arc42_template_commit).toBeTruthy();
+      // config carries the arc42 template reference
+      const config = readFileSync(join(target.path, 'arc42-docs', 'config.yaml'), 'utf-8');
+      expect(config).toMatch(/^arc42_template_version: \S+/m);
+      expect(config).toMatch(/^arc42_template_date: \S+/m);
+      expect(config).toMatch(/^arc42_template_commit: \S+/m);
 
       // created files match the SKILL.md structure tree for AsciiDoc
       const workspaceRoot = join(target.path, 'arc42-docs');
@@ -229,25 +249,21 @@ describe.skipIf(!existsSync(SERVER_ENTRY))('MCP protocol contract (requires npm 
       expect(isError).toBe(false);
       const data = payload!.data;
       expect(data.projectName).toBe('Contract Test Project');
-      expect(data.initialized).toBe(true);
-      expect(data.language.code).toBe('EN');
-      expect(data.format.code).toBe('asciidoc');
-      expect(data.arc42TemplateReference.version).toBeTruthy();
-      const section01 = data.sections['01_introduction_and_goals'];
-      expect(section01.exists).toBe(true);
-      expect(typeof section01.completeness).toBe('number');
-      expect(typeof data.overallCompleteness).toBe('number');
+      expect(data.language).toBe('EN');
+      expect(data.format).toBe('asciidoc');
+      expect(data.sections['01_introduction_and_goals']).toEqual({ state: 'empty' });
+      expect(data.progress).toEqual({ empty: 12 });
     });
 
-    it('step 4: generate-template returns the section template with metadata', async () => {
+    it('step 4: generate-template returns the section template with the arc42 guidance', async () => {
       const { isError, payload } = await client.callTool('generate-template', {
         section: '09_architecture_decisions',
         format: 'adoc'
       });
       expect(isError).toBe(false);
-      expect(payload!.data.template.length).toBeGreaterThan(50);
-      expect(payload!.data.metadata.order).toBe(9);
-      expect(payload!.data.fileExtension).toBe('.adoc');
+      expect(payload!.data.template).toMatch(/^= 9\. /);
+      expect(payload!.data.guidance.length).toBeGreaterThan(200);
+      expect(payload!.data.guidanceSource).toContain('arc42.org');
     });
 
     it('step 5: update-section applies the replace default when mode is omitted', async () => {
@@ -282,6 +298,7 @@ describe.skipIf(!existsSync(SERVER_ENTRY))('MCP protocol contract (requires npm 
       expect(isError).toBe(false);
       expect(payload!.data.content).toContain('ADR-001');
       expect(payload!.data.content).toContain('ADR-002');
+      expect(payload!.data.revision).toMatch(/^[0-9a-f]{12}$/);
       const metadata = payload!.data.metadata;
       expect(metadata.path).toBeTruthy();
       expect(metadata.lastModified).toBeTruthy();
@@ -333,5 +350,80 @@ describe.skipIf(!existsSync(SERVER_ENTRY))('MCP protocol contract (requires npm 
         (result.isError && /validation/i.test(result.rawText ?? ''));
       expect(rejected).toBe(true);
     });
+  });
+
+  describe('parameters', () => {
+    it('rejects a misspelled parameter instead of ignoring it', async () => {
+      const result = await client.callTool('update-section', {
+        section: '12_glossary',
+        content: 'x',
+        expected_revision: 'abc',
+        targetFolder: target.path
+      });
+      expect(result.isError).toBe(true);
+      expect(result.rawText ?? result.protocolError?.message).toContain('expected_revision');
+    });
+  });
+
+  describe('protocol revisions', () => {
+    it.each([
+      ['a client of the 2025 revisions', 'legacy', 'legacy'],
+      ['a client of revision 2026-07-28', { pin: '2026-07-28' }, 'modern']
+    ] as const)('serves %s', async (_, mode, era) => {
+      const official = new Client({ name: 'contract-test', version: '0.0.0' }, { versionNegotiation: { mode } });
+      await official.connect(new StdioClientTransport({
+        command: process.execPath, args: [SERVER_ENTRY, target.path], stderr: 'ignore'
+      }));
+      try {
+        expect(official.getProtocolEra()).toBe(era);
+        expect(official.getInstructions()).toContain('arc42-status');
+        // The client validates structuredContent against the output schema.
+        const result = await official.callTool({ name: 'arc42-status', arguments: {} });
+        expect(result.structuredContent).toMatchObject({
+          success: true, data: { projectName: 'Contract Test Project' }
+        });
+      } finally {
+        await official.close();
+      }
+    });
+  });
+
+  describe('several server processes on one workspace', () => {
+    it('keeps every entry that two clients write at the same time', async () => {
+      const shared = createTempDir('arc42-contract-shared');
+      const second = new McpTestClient(shared.path);
+      await second.initialize();
+      await second.callTool('arc42-init', { projectName: 'Shared' });
+      try {
+        // Many small writes, so that the processes meet often enough to notice a missing lock.
+        const entries = Array.from({ length: 80 }, (_, index) => `Entry ${index}.`);
+        const appends = entries.map((content, index) =>
+          [client, second][index % 2].callTool('update-section', {
+            section: '12_glossary', mode: 'append', content, targetFolder: shared.path
+          }));
+        const decisions = Array.from({ length: 10 }, (_, index) =>
+          [client, second][index % 2].callTool('add-decision', {
+            title: `Decision ${index}`,
+            context: 'Context',
+            decision: 'Decision',
+            positiveConsequences: ['Consequence'],
+            targetFolder: shared.path
+          }));
+        const results = await Promise.all([...appends, ...decisions]);
+
+        expect(results.filter(result => result.isError)).toEqual([]);
+        const numbers = results.slice(80).map(result => result.payload!.data.number);
+        expect(new Set(numbers).size).toBe(10);
+        const read = async (section: string) =>
+          (await client.callTool('get-section', { section, targetFolder: shared.path })).payload!.data.content;
+        const glossary = await read('12_glossary');
+        expect(entries.filter(entry => !glossary.includes(entry))).toEqual([]);
+        const recorded = await read('09_architecture_decisions');
+        for (let index = 0; index < 10; index++) expect(recorded).toContain(`: Decision ${index}\n`);
+      } finally {
+        second.stop();
+        shared.cleanup();
+      }
+    }, 20000);
   });
 });

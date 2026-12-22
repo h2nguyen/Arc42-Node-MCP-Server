@@ -58,7 +58,7 @@ function getIntroductionAndGoalsTemplate(): string {
 
 **Propósito**: Os 3 a 5 principais objetivos de qualidade para a arquitetura, cuja realização é de suma importância para os principais stakeholders.
 
-<!-- Baseado na ISO 25010, priorize qualidades como: -->
+<!-- Baseado na ISO 25010:2023, priorize qualidades como: -->
 <!-- Desempenho, Segurança, Confiabilidade, Manutenibilidade, Usabilidade, etc. -->
 
 | Prioridade | Objetivo de Qualidade | Motivação |
@@ -1012,7 +1012,10 @@ generate-template(section: "01_introduction_and_goals", language: "PT")
 - \`arc42-status\` - Verificar status da documentação
 - \`generate-template\` - Gerar templates de seção
 - \`update-section\` - Atualizar conteúdo de seção
+- \`edit-section\` - Alterar partes de uma seção
+- \`add-decision\` - Adicionar uma decisão de arquitetura (ADR)
 - \`get-section\` - Ler conteúdo de seção
+- \`arc42-check\` - Encontrar lacunas e contradições
 - \`arc42-workflow-guide\` - Mostrar este guia
 
 ## Recursos

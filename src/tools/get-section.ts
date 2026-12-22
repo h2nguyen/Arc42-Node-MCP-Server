@@ -1,145 +1,81 @@
+import { stat } from 'fs/promises';
 import { z } from 'zod';
-import { ToolContext, ToolResponse, Arc42Section, ARC42_SECTIONS, SECTION_METADATA, resolveWorkspaceRoot, getErrorMessage, countWords } from '../types.js';
-import {
-  templateProvider,
-  type OutputFormatCode
-} from '../templates/index.js';
-import { existsSync, readFileSync } from 'fs';
-import { readFile, stat } from 'fs/promises';
-import { join } from 'path';
-import { parse as parseYaml } from 'yaml';
-
-// Zod schema as the SINGLE SOURCE OF TRUTH for tool input
-const sectionValues = ARC42_SECTIONS as unknown as [Arc42Section, ...Arc42Section[]];
+import { templateProvider } from '../templates/index.js';
+import { countWords, getErrorMessage, type ToolContext, type ToolResponse } from '../types.js';
+import { findSectionFile, openWorkspace, readSection, revisionOf, sectionWarnings } from '../workspace.js';
+import { requireSection, responseSchema, sectionSchema, targetFolderSchema } from './schemas.js';
 
 export const getSectionInputSchema = {
-  section: z.enum(sectionValues).describe('The section to read (e.g., "01_introduction_and_goals")'),
-  targetFolder: z.string().optional().describe('Optional: Absolute path to the target folder containing arc42-docs. If not provided, uses the default workspace configured at server startup.')
+  section: sectionSchema.describe('The section to read'),
+  targetFolder: targetFolderSchema
 };
 
-export const getSectionDescription = `Read content from a specific arc42 section.
+export const getSectionDescription = `Read content of an arc42 section, with its revision and file metadata.
 
-This tool retrieves the current content of any of the 12 arc42 sections, plus metadata (file path, format, word count, last modified).
+Use it before you change a section, and to review existing documentation. Pass the returned revision to update-section as expectedRevision.`;
 
-Use this tool:
-- BEFORE updating a section with update-section, to review and build upon existing content
-- Before appending ADRs to section 09_architecture_decisions, to determine the next ADR number
-- When reviewing existing documentation
-
-This tool is read-only. You can optionally specify a targetFolder to read documentation from a specific directory instead of the default workspace.`;
-
-/**
- * Find section file with any supported format extension
- */
-function findSectionFile(sectionsDir: string, section: string): { path: string; format: OutputFormatCode } | null {
-  // Check for .adoc first (default), then .md
-  const extensions: Array<{ ext: string; format: OutputFormatCode }> = [
-    { ext: '.adoc', format: 'asciidoc' },
-    { ext: '.md', format: 'markdown' }
-  ];
-
-  for (const { ext, format } of extensions) {
-    const sectionPath = join(sectionsDir, `${section}${ext}`);
-    if (existsSync(sectionPath)) {
-      return { path: sectionPath, format };
-    }
-  }
-
-  return null;
-}
+export const getSectionOutputSchema = responseSchema({
+  section: sectionSchema,
+  title: z.string(),
+  language: z.string(),
+  format: z.enum(['markdown', 'asciidoc']),
+  revision: z.string(),
+  content: z.string(),
+  metadata: z.object({
+    path: z.string(),
+    lastModified: z.string(),
+    wordCount: z.number(),
+    size: z.number()
+  }),
+  warnings: z.array(z.string()).optional()
+});
 
 export async function getSectionHandler(
   args: Record<string, unknown>,
   context: ToolContext
 ): Promise<ToolResponse> {
-  const section = args.section as string | undefined;
-  const targetFolder = args.targetFolder as string | undefined;
+  const section = requireSection(args.section);
+  if (typeof section !== 'string') return section;
 
-  if (!section) {
-    return {
-      success: false,
-      message: 'Section parameter is required'
-    };
-  }
-
-  // Resolve workspace root - use targetFolder if provided, otherwise use context default
-  const { workspaceRoot } = resolveWorkspaceRoot(context, targetFolder);
-  if (!existsSync(workspaceRoot)) {
-    return {
-      success: false,
-      message: 'arc42 workspace not initialized. Run arc42-init first.'
-    };
-  }
+  const opened = openWorkspace(context, args.targetFolder as string | undefined);
+  if (!opened.ok) return opened.response;
+  const workspace = opened.value;
 
   try {
-    const sectionsDir = join(workspaceRoot, 'sections');
-
-    // Find section file with any supported extension
-    const sectionFile = findSectionFile(sectionsDir, section);
-
-    if (!sectionFile) {
+    const file = findSectionFile(workspace, section);
+    const content = file && await readSection(file.path);
+    if (!file || content === undefined) {
       return {
         success: false,
-        message: `Section file not found: ${section}. Expected ${section}.adoc or ${section}.md in ${sectionsDir}. Run arc42-status to see which sections exist, or create this section with update-section.`
+        message: `Section file not found: ${section}. Expected ${section}.adoc or ${section}.md in ${workspace.sectionsDir}. Run arc42-status to see which sections exist, or create this section with update-section.`
       };
     }
 
-    // Read language from config.yaml
-    let language = 'EN';
-    const configPath = join(workspaceRoot, 'config.yaml');
-    if (existsSync(configPath)) {
-      try {
-        const configContent = readFileSync(configPath, 'utf-8');
-        const config = parseYaml(configContent);
-        if (config?.language) {
-          language = String(config.language).toUpperCase();
-        }
-      } catch {
-        // If config parsing fails, use default language
-      }
-    }
-
-    const content = await readFile(sectionFile.path, 'utf-8');
-    const stats = await stat(sectionFile.path);
-    const standardMetadata = SECTION_METADATA[section as Arc42Section];
-
-    // Get localized metadata
-    const localizedMetadata = templateProvider.getSectionMetadata(section as Arc42Section, language);
-
-    const wordCount = countWords(content);
-
+    const { language } = workspace.config;
+    const { title } = templateProvider.getSectionMetadata(section, language);
+    const info = await stat(file.path);
+    const warnings = sectionWarnings(workspace, section, file);
     return {
       success: true,
-      message: `Section ${localizedMetadata.title} retrieved successfully (${sectionFile.format} format)`,
+      message: `Section ${title} retrieved successfully`,
       data: {
         section,
+        title,
         language,
-        format: sectionFile.format,
-        sectionTitle: localizedMetadata.title,
-        sectionDescription: localizedMetadata.description,
+        format: file.format,
+        revision: revisionOf(content),
         content,
         metadata: {
-          ...standardMetadata,
-          title: localizedMetadata.title,
-          description: localizedMetadata.description,
-          path: sectionFile.path,
-          format: sectionFile.format,
-          lastModified: stats.mtime.toISOString(),
-          wordCount,
-          size: stats.size
-        }
+          path: file.path,
+          lastModified: info.mtime.toISOString(),
+          wordCount: countWords(content),
+          size: info.size
+        },
+        ...(warnings.length > 0 && { warnings })
       },
-      nextSteps: [
-        'Use update-section to modify this content',
-        'Check status with arc42-status',
-        'Generate a template for this section with generate-template'
-      ]
+      nextSteps: ['Change parts with edit-section, or rewrite the section with update-section and this revision']
     };
-
   } catch (error: unknown) {
-    return {
-      success: false,
-      message: `Failed to retrieve section: ${getErrorMessage(error)}`
-    };
+    return { success: false, message: `Failed to retrieve section: ${getErrorMessage(error)}` };
   }
 }

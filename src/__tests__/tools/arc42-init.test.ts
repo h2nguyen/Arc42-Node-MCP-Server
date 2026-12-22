@@ -34,7 +34,8 @@ describe('arc42-init', () => {
 
     it('should have projectName schema defined as required string', () => {
       expect(arc42InitInputSchema.projectName).toBeDefined();
-      expect(arc42InitInputSchema.projectName._def.typeName).toBe('ZodString');
+      expect(arc42InitInputSchema.projectName.safeParse('x').success).toBe(true);
+      expect(arc42InitInputSchema.projectName.safeParse(undefined).success).toBe(false);
     });
 
     it('should have optional force parameter as boolean', () => {
@@ -45,11 +46,7 @@ describe('arc42-init', () => {
     it('should have optional language parameter with enum values', () => {
       expect(arc42InitInputSchema.language).toBeDefined();
       expect(arc42InitInputSchema.language.isOptional()).toBe(true);
-      // Check the enum values - schema is ZodDefault<ZodOptional<ZodEnum>>
-      // Navigate through: default -> optional -> enum
-      const optionalType = arc42InitInputSchema.language._def.innerType;
-      const enumType = optionalType._def.innerType;
-      const languageOptions = enumType._def.values;
+      const languageOptions = arc42InitInputSchema.language.unwrap().unwrap().options;
       expect(languageOptions).toContain('EN');
       expect(languageOptions).toContain('DE');
       expect(languageOptions).toHaveLength(11);
@@ -157,7 +154,8 @@ describe('arc42-init', () => {
         expect(result.data.workspaceRoot).toBe(context.workspaceRoot);
         expect(result.data.projectName).toBe('test-project');
         expect(result.data.sectionsCreated).toBe(12);
-        expect(result.data.config).toBeDefined();
+        expect(result.data.arc42Template).toContain('arc42 Template v');
+        expect(result.data.backupPath).toBeUndefined();
       });
 
       it('should provide next steps', async () => {

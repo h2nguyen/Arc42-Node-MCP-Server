@@ -31,7 +31,7 @@ describe('get-section', () => {
 
     it('should have section parameter with all 12 sections', () => {
       expect(getSectionInputSchema.section).toBeDefined();
-      const sectionOptions = getSectionInputSchema.section._def.values;
+      const sectionOptions = getSectionInputSchema.section.options;
       expect(sectionOptions).toHaveLength(12);
       ALL_SECTIONS.forEach(section => {
         expect(sectionOptions).toContain(section);

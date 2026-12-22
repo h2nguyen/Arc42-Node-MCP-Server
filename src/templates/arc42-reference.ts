@@ -11,6 +11,7 @@
 import { existsSync, readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { TEMPLATE_COMMIT, TEMPLATE_VERSIONS } from './arc42-help/version.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -138,11 +139,10 @@ export function getSubmoduleCommitSha(): string {
  * @param language - Language code (defaults to EN)
  */
 function loadArc42Reference(language: Arc42Language = DEFAULT_LANGUAGE): Arc42Reference {
-  // Default/fallback values (used when submodule not available, e.g., npm install)
+  // Generated values, used when the submodule is not available (e.g., npm install)
   const fallback: Arc42Reference = {
-    version: `9.0-${language}`,
-    date: 'July 2025',
-    commitSha: 'b29e08928644af7ae49f51d729d14313db0d934c',
+    ...TEMPLATE_VERSIONS[language],
+    commitSha: TEMPLATE_COMMIT,
     sourceRepo: SOURCE_REPO,
     submoduleAvailable: false,
     language,

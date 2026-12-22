@@ -32,11 +32,11 @@ export function getTemplate(section: Arc42Section): string {
 }
 
 function getIntroductionAndGoalsTemplate(): string {
-  return `= 1. Introduccion y Metas
+  return `= 1. Introducción y Metas
 
 == Vista de Requerimientos
 
-*Proposito*: Descripcion de los requerimientos relevantes y las directrices que los arquitectos de software y el equipo de desarrollo deben considerar.
+*Propósito*: Descripción de los requerimientos relevantes y las directrices que los arquitectos de software y el equipo de desarrollo deben considerar.
 
 === Requerimientos Clave
 
@@ -45,35 +45,35 @@ function getIntroductionAndGoalsTemplate(): string {
 [options="header",cols="1,3,1"]
 |===
 |ID |Requerimiento |Prioridad
-|REQ-1 |[Descripcion breve] |Alta
-|REQ-2 |[Descripcion breve] |Media
+|REQ-1 |[Descripción breve] |Alta
+|REQ-2 |[Descripción breve] |Media
 |===
 
-=== Caracteristicas
+=== Características
 
-// Caracteristicas esenciales del sistema
+// Características esenciales del sistema
 
-* Caracteristica 1: [Descripcion]
-* Caracteristica 2: [Descripcion]
+* Característica 1: [Descripción]
+* Característica 2: [Descripción]
 
 == Metas de Calidad
 
-*Proposito*: Defina las 3-5 principales metas de calidad que son mas importantes para las partes interesadas.
+*Propósito*: Defina las 3-5 principales metas de calidad que son más importantes para las partes interesadas.
 
-// Basado en ISO 25010, priorice cualidades como:
+// Basado en ISO 25010:2023, priorice cualidades como:
 // Rendimiento, Seguridad, Fiabilidad, Mantenibilidad, Usabilidad, etc.
 
 [options="header",cols="1,2,3"]
 |===
-|Prioridad |Meta de Calidad |Motivacion
-|1 |[ej., Rendimiento] |[Por que es critico]
-|2 |[ej., Seguridad] |[Por que es critico]
-|3 |[ej., Mantenibilidad] |[Por que es critico]
+|Prioridad |Meta de Calidad |Motivación
+|1 |[ej., Rendimiento] |[Por qué es crítico]
+|2 |[ej., Seguridad] |[Por qué es crítico]
+|3 |[ej., Mantenibilidad] |[Por qué es crítico]
 |===
 
 == Partes Interesadas (Stakeholders)
 
-*Proposito*: Identifique a todas las personas que deben conocer la arquitectura.
+*Propósito*: Identifique a todas las personas que deben conocer la arquitectura.
 
 [options="header",cols="2,2,3"]
 |===
@@ -84,31 +84,31 @@ function getIntroductionAndGoalsTemplate(): string {
 |Usuarios Finales |[Tipo] |[Expectativas de experiencia de usuario]
 |===
 
-.Informacion Adicional
-Vea link:https://docs.arc42.org/section-1/[Introduccion y Metas] en la documentacion de arc42.
+.Información Adicional
+Vea link:https://docs.arc42.org/section-1/[Introducción y Metas] en la documentación de arc42.
 `;
 }
 
 function getArchitectureConstraintsTemplate(): string {
   return `= 2. Restricciones de la Arquitectura
 
-*Proposito*: Documente cualquier requerimiento que restrinja a los arquitectos en la libertad de diseno y decisiones de implementacion.
+*Propósito*: Documente cualquier requerimiento que restrinja a los arquitectos en la libertad de diseño y decisiones de implementación.
 
-== Restricciones Tecnicas
+== Restricciones Técnicas
 
 [options="header",cols="1,3"]
 |===
-|Restriccion |Explicacion
-|[ej., Debe ejecutarse en Linux] |[Por que existe esta restriccion]
-|[ej., Java 17 minimo] |[Requerimiento organizacional]
+|Restricción |Explicación
+|[ej., Debe ejecutarse en Linux] |[Por qué existe esta restricción]
+|[ej., Java 17 mínimo] |[Requerimiento organizacional]
 |===
 
 == Restricciones Organizacionales
 
 [options="header",cols="1,3"]
 |===
-|Restriccion |Explicacion
-|[ej., Tamano del equipo: 5 desarrolladores] |[Impacto en la arquitectura]
+|Restricción |Explicación
+|[ej., Tamaño del equipo: 5 desarrolladores] |[Impacto en la arquitectura]
 |[ej., Plazo: 6 meses] |[Restricciones de entrega]
 |===
 
@@ -116,26 +116,26 @@ function getArchitectureConstraintsTemplate(): string {
 
 [options="header",cols="1,3"]
 |===
-|Convencion |Explicacion
-|[ej., Estilo de codigo: Google Java Style] |[Enlace a guia de estilo]
-|[ej., Documentacion: arc42] |[Requerimientos de documentacion]
+|Convención |Explicación
+|[ej., Estilo de código: Google Java Style] |[Enlace a guía de estilo]
+|[ej., Documentación: arc42] |[Requerimientos de documentación]
 |===
 
-.Informacion Adicional
-Vea link:https://docs.arc42.org/section-2/[Restricciones de Arquitectura] en la documentacion de arc42.
+.Información Adicional
+Vea link:https://docs.arc42.org/section-2/[Restricciones de Arquitectura] en la documentación de arc42.
 `;
 }
 
 function getContextAndScopeTemplate(): string {
   return `= 3. Alcance y Contexto del Sistema
 
-*Proposito*: Delimita el sistema de sus socios de comunicacion (sistemas vecinos y usuarios).
+*Propósito*: Delimita el sistema de sus socios de comunicación (sistemas vecinos y usuarios).
 
 == Contexto de Negocio
 
-*Proposito*: Especifique todos los socios de comunicacion (usuarios, sistemas IT, ...) con explicaciones de entradas y salidas especificas del dominio.
+*Propósito*: Especifique todos los socios de comunicación (usuarios, sistemas IT, ...) con explicaciones de entradas y salidas específicas del dominio.
 
-// Agregue un diagrama de contexto aqui (PlantUML, Mermaid, o imagen)
+// Agregue un diagrama de contexto aquí (PlantUML, Mermaid, o imagen)
 
 [plantuml, contexto-negocio, svg]
 ----
@@ -143,8 +143,8 @@ function getContextAndScopeTemplate(): string {
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
 
 Person(usuario, "Usuario", "Usuario del sistema")
-System(sistema, "Su Sistema", "Descripcion")
-System_Ext(externo, "Sistema Externo", "Descripcion")
+System(sistema, "Su Sistema", "Descripción")
+System_Ext(externo, "Sistema Externo", "Descripción")
 
 Rel(usuario, sistema, "Usa")
 Rel(sistema, externo, "Llama")
@@ -157,11 +157,11 @@ Rel(sistema, externo, "Llama")
 |[Nombre de Usuario/Sistema] |[Lo que envian] |[Lo que reciben]
 |===
 
-== Contexto Tecnico
+== Contexto Técnico
 
-*Proposito*: Especifique los canales tecnicos y protocolos entre el sistema y su contexto.
+*Propósito*: Especifique los canales técnicos y protocolos entre el sistema y su contexto.
 
-// Infraestructura tecnica con protocolos
+// Infraestructura técnica con protocolos
 
 [options="header",cols="1,1,2"]
 |===
@@ -170,27 +170,27 @@ Rel(sistema, externo, "Llama")
 |[Nombre del sistema] |[ej., Cola de Mensajes] |[ej., AMQP]
 |===
 
-.Informacion Adicional
-Vea link:https://docs.arc42.org/section-3/[Alcance y Contexto] en la documentacion de arc42.
+.Información Adicional
+Vea link:https://docs.arc42.org/section-3/[Alcance y Contexto] en la documentación de arc42.
 `;
 }
 
 function getSolutionStrategyTemplate(): string {
-  return `= 4. Estrategia de Solucion
+  return `= 4. Estrategia de Solución
 
-*Proposito*: Resumen de las decisiones fundamentales y estrategias de solucion que dan forma a la arquitectura del sistema.
+*Propósito*: Resumen de las decisiones fundamentales y estrategias de solución que dan forma a la arquitectura del sistema.
 
-== Decisiones Tecnologicas
+== Decisiones Tecnológicas
 
 [options="header",cols="1,2,2"]
 |===
-|Decision |Eleccion |Justificacion
-|Lenguaje de Programacion |[ej., TypeScript] |[Por que esta eleccion]
-|Framework |[ej., NestJS] |[Por que esta eleccion]
-|Base de Datos |[ej., PostgreSQL] |[Por que esta eleccion]
+|Decisión |Elección |Justificación
+|Lenguaje de Programación |[ej., TypeScript] |[Por qué esta elección]
+|Framework |[ej., NestJS] |[Por qué esta elección]
+|Base de Datos |[ej., PostgreSQL] |[Por qué esta elección]
 |===
 
-== Descomposicion de Alto Nivel
+== Descomposición de Alto Nivel
 
 Describa la estructura de alto nivel:
 
@@ -203,36 +203,36 @@ Describa la estructura de alto nivel:
 [options="header",cols="1,2"]
 |===
 |Meta de Calidad |Estrategia de Logro
-|[Rendimiento] |[ej., Cache, procesamiento asincrono]
+|[Rendimiento] |[ej., Cache, procesamiento asíncrono]
 |[Seguridad] |[ej., OAuth2, cifrado en reposo]
 |[Mantenibilidad] |[ej., Arquitectura limpia, pruebas exhaustivas]
 |===
 
-.Informacion Adicional
-Vea link:https://docs.arc42.org/section-4/[Estrategia de Solucion] en la documentacion de arc42.
+.Información Adicional
+Vea link:https://docs.arc42.org/section-4/[Estrategia de Solución] en la documentación de arc42.
 `;
 }
 
 function getBuildingBlockViewTemplate(): string {
   return `= 5. Vista de Bloques
 
-*Proposito*: Descomposicion estatica del sistema en bloques de construccion con sus dependencias.
+*Propósito*: Descomposición estática del sistema en bloques de construcción con sus dependencias.
 
 == Nivel 1: Sistema General
 
-*Proposito*: La descripcion de caja blanca muestra la estructura interna del sistema general.
+*Propósito*: La descripción de caja blanca muestra la estructura interna del sistema general.
 
-=== Descripcion de Caja Blanca
+=== Descripción de Caja Blanca
 
-// Agregue un diagrama de componentes aqui
+// Agregue un diagrama de componentes aquí
 
 [plantuml, bloques-n1, svg]
 ----
 @startuml
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
 
-Container(web, "Aplicacion Web", "React", "Interfaz de usuario")
-Container(api, "Servidor API", "Node.js", "Logica de negocio")
+Container(web, "Aplicación Web", "React", "Interfaz de usuario")
+Container(api, "Servidor API", "Node.js", "Lógica de negocio")
 ContainerDb(db, "Base de Datos", "PostgreSQL", "Almacenamiento de datos")
 
 Rel(web, api, "Llama", "REST/JSON")
@@ -240,18 +240,18 @@ Rel(api, db, "Lee/Escribe", "SQL")
 @enduml
 ----
 
-=== Bloques de Construccion Contenidos
+=== Bloques de Construcción Contenidos
 
 [options="header",cols="1,3"]
 |===
-|Bloque de Construccion |Descripcion
-|[Componente A] |[Responsabilidad y proposito]
-|[Componente B] |[Responsabilidad y proposito]
+|Bloque de Construcción |Descripción
+|[Componente A] |[Responsabilidad y propósito]
+|[Componente B] |[Responsabilidad y propósito]
 |===
 
 == Nivel 2: [Nombre del Subsistema]
 
-*Proposito*: Descomponga los componentes principales en bloques de construccion mas pequenos.
+*Propósito*: Descomponga los componentes principales en bloques de construcción más pequeños.
 
 === Caja Blanca [Componente A]
 
@@ -259,24 +259,24 @@ Rel(api, db, "Lee/Escribe", "SQL")
 
 [options="header",cols="1,3"]
 |===
-|Bloque de Construccion |Descripcion
+|Bloque de Construcción |Descripción
 |[Sub-componente A.1] |[Responsabilidad]
 |[Sub-componente A.2] |[Responsabilidad]
 |===
 
-.Informacion Adicional
-Vea link:https://docs.arc42.org/section-5/[Vista de Bloques] en la documentacion de arc42.
+.Información Adicional
+Vea link:https://docs.arc42.org/section-5/[Vista de Bloques] en la documentación de arc42.
 `;
 }
 
 function getRuntimeViewTemplate(): string {
-  return `= 6. Vista de Ejecucion
+  return `= 6. Vista de Ejecución
 
-*Proposito*: Documente el comportamiento y la interaccion de los bloques de construccion durante la ejecucion.
+*Propósito*: Documente el comportamiento y la interacción de los bloques de construcción durante la ejecución.
 
-== Escenario 1: [ej., Inicio de Sesion de Usuario]
+== Escenario 1: [ej., Inicio de Sesión de Usuario]
 
-// Describa el comportamiento en tiempo de ejecucion para un escenario clave
+// Describa el comportamiento en tiempo de ejecución para un escenario clave
 
 [plantuml, ejecucion-login, svg]
 ----
@@ -293,39 +293,39 @@ API -> Auth: Validar credenciales
 Auth -> DB: Consultar usuario
 DB --> Auth: Datos del usuario
 Auth --> API: Token JWT
-API --> Web: Exito + token
+API --> Web: Éxito + token
 Web --> Usuario: Panel de control
 @enduml
 ----
 
-=== Descripcion
+=== Descripción
 
-. El usuario ingresa las credenciales en la aplicacion web
-. La app web envia la solicitud de inicio de sesion al servidor API
-. La API valida las credenciales contra el servicio de autenticacion
-. En caso de exito, se devuelve el token JWT
+. El usuario ingresa las credenciales en la aplicación web
+. La app web envía la solicitud de inicio de sesión al servidor API
+. La API valida las credenciales contra el servicio de autenticación
+. En caso de éxito, se devuelve el token JWT
 
 == Escenario 2: [ej., Procesamiento de Datos]
 
-// Documente otro escenario de ejecucion importante
+// Documente otro escenario de ejecución importante
 
-=== Descripcion
+=== Descripción
 
 [Describa los pasos e interacciones]
 
-.Informacion Adicional
-Vea link:https://docs.arc42.org/section-6/[Vista de Ejecucion] en la documentacion de arc42.
+.Información Adicional
+Vea link:https://docs.arc42.org/section-6/[Vista de Ejecución] en la documentación de arc42.
 `;
 }
 
 function getDeploymentViewTemplate(): string {
   return `= 7. Vista de Despliegue
 
-*Proposito*: Infraestructura tecnica con ambientes, computadoras, procesadores, topologias.
+*Propósito*: Infraestructura técnica con ambientes, computadoras, procesadores, topologías.
 
 == Nivel de Infraestructura 1
 
-*Proposito*: Vision general de la infraestructura de despliegue.
+*Propósito*: Visión general de la infraestructura de despliegue.
 
 [plantuml, despliegue-n1, svg]
 ----
@@ -334,10 +334,10 @@ function getDeploymentViewTemplate(): string {
 
 Deployment_Node(nube, "Proveedor Cloud", "AWS/Azure/GCP") {
     Deployment_Node(capa_web, "Capa Web") {
-        Container(web, "Servidor Web", "nginx", "Archivos estaticos + proxy inverso")
+        Container(web, "Servidor Web", "nginx", "Archivos estáticos + proxy inverso")
     }
-    Deployment_Node(capa_app, "Capa de Aplicacion") {
-        Container(api, "Servidor API", "Node.js", "Logica de negocio")
+    Deployment_Node(capa_app, "Capa de Aplicación") {
+        Container(api, "Servidor API", "Node.js", "Lógica de negocio")
     }
     Deployment_Node(capa_datos, "Capa de Datos") {
         ContainerDb(db, "Base de Datos", "PostgreSQL", "Almacenamiento principal")
@@ -346,37 +346,37 @@ Deployment_Node(nube, "Proveedor Cloud", "AWS/Azure/GCP") {
 @enduml
 ----
 
-=== Motivacion
+=== Motivación
 
-[Por que se eligio esta arquitectura de despliegue]
+[Por qué se eligió esta arquitectura de despliegue]
 
-=== Caracteristicas de Calidad y Rendimiento
+=== Características de Calidad y Rendimiento
 
-[Como este despliegue soporta las metas de calidad]
+[Cómo este despliegue soporta las metas de calidad]
 
 == Nivel de Infraestructura 2
 
-*Proposito*: Vista detallada de nodos de despliegue especificos.
+*Propósito*: Vista detallada de nodos de despliegue específicos.
 
 === [Nombre del Nodo]
 
 [options="header",cols="1,3"]
 |===
-|Aspecto |Descripcion
+|Aspecto |Descripción
 |Hardware |[ej., 4 vCPU, 16GB RAM]
 |Software |[ej., Ubuntu 22.04, Docker 24.x]
 |Red |[ej., VPC, grupos de seguridad]
 |===
 
-.Informacion Adicional
-Vea link:https://docs.arc42.org/section-7/[Vista de Despliegue] en la documentacion de arc42.
+.Información Adicional
+Vea link:https://docs.arc42.org/section-7/[Vista de Despliegue] en la documentación de arc42.
 `;
 }
 
 function getConceptsTemplate(): string {
   return `= 8. Conceptos Transversales
 
-*Proposito*: Regulaciones generales e ideas de solucion relevantes en multiples bloques de construccion.
+*Propósito*: Regulaciones generales e ideas de solución relevantes en múltiples bloques de construcción.
 
 == Modelo de Dominio
 
@@ -401,17 +401,17 @@ Usuario "1" -- "*" Pedido : realiza
 
 == Concepto de Seguridad
 
-=== Autenticacion
+=== Autenticación
 
-[Describa el enfoque de autenticacion: JWT, OAuth2, etc.]
+[Describa el enfoque de autenticación: JWT, OAuth2, etc.]
 
-=== Autorizacion
+=== Autorización
 
-[Describa el enfoque de autorizacion: RBAC, ABAC, etc.]
+[Describa el enfoque de autorización: RBAC, ABAC, etc.]
 
 == Manejo de Errores
 
-[Describa como se manejan los errores en el sistema]
+[Describa cómo se manejan los errores en el sistema]
 
 * [ej., Manejador de errores global]
 * [ej., Respuestas de error estructuradas]
@@ -423,7 +423,7 @@ Usuario "1" -- "*" Pedido : realiza
 |===
 |Aspecto |Enfoque
 |Registro |[ej., Logs JSON estructurados, stack ELK]
-|Metricas |[ej., Prometheus, Grafana]
+|Métricas |[ej., Prometheus, Grafana]
 |Trazabilidad |[ej., OpenTelemetry, Jaeger]
 |===
 
@@ -433,21 +433,21 @@ Usuario "1" -- "*" Pedido : realiza
 |===
 |Tipo |Alcance |Cobertura Objetivo
 |Pruebas Unitarias |Funciones/clases individuales |80%
-|Pruebas de Integracion |Interacciones de componentes |Rutas clave
-|Pruebas E2E |Flujos completos de usuario |Flujos criticos
+|Pruebas de Integración |Interacciones de componentes |Rutas clave
+|Pruebas E2E |Flujos completos de usuario |Flujos críticos
 |===
 
-.Informacion Adicional
-Vea link:https://docs.arc42.org/section-8/[Conceptos Transversales] en la documentacion de arc42.
+.Información Adicional
+Vea link:https://docs.arc42.org/section-8/[Conceptos Transversales] en la documentación de arc42.
 `;
 }
 
 function getArchitectureDecisionsTemplate(): string {
   return `= 9. Decisiones de Arquitectura
 
-*Proposito*: Documente las decisiones arquitectonicas importantes, costosas, a gran escala o riesgosas.
+*Propósito*: Documente las decisiones arquitectónicas importantes, costosas, a gran escala o riesgosas.
 
-== ADR-001: [Titulo de la Decision]
+== ADR-001: [Título de la Decisión]
 
 === Estado
 
@@ -455,11 +455,11 @@ function getArchitectureDecisionsTemplate(): string {
 
 === Contexto
 
-[Describa el problema que motiva esta decision]
+[Describa el problema que motiva esta decisión]
 
-=== Decision
+=== Decisión
 
-[Describa la decision que se tomo]
+[Describa la decisión que se tomó]
 
 === Consecuencias
 
@@ -478,29 +478,29 @@ function getArchitectureDecisionsTemplate(): string {
 [options="header",cols="1,2,2"]
 |===
 |Alternativa |Pros |Contras
-|[Opcion A] |[Beneficios] |[Desventajas]
-|[Opcion B] |[Beneficios] |[Desventajas]
+|[Opción A] |[Beneficios] |[Desventajas]
+|[Opción B] |[Beneficios] |[Desventajas]
 |===
 
 '''
 
-== ADR-002: [Titulo de la Decision]
+== ADR-002: [Título de la Decisión]
 
 // Use la misma plantilla para decisiones adicionales
 
-.Informacion Adicional
-Vea link:https://docs.arc42.org/section-9/[Decisiones de Arquitectura] en la documentacion de arc42.
+.Información Adicional
+Vea link:https://docs.arc42.org/section-9/[Decisiones de Arquitectura] en la documentación de arc42.
 `;
 }
 
 function getQualityRequirementsTemplate(): string {
   return `= 10. Requerimientos de Calidad
 
-*Proposito*: Requerimientos de calidad concretos con escenarios para evaluacion.
+*Propósito*: Requerimientos de calidad concretos con escenarios para evaluación.
 
-== Arbol de Calidad
+== Árbol de Calidad
 
-// Representacion visual de las metas de calidad y sus refinamientos
+// Representación visual de las metas de calidad y sus refinamientos
 
 [plantuml, arbol-calidad, svg]
 ----
@@ -510,8 +510,8 @@ function getQualityRequirementsTemplate(): string {
 *** Tiempo de Respuesta
 *** Capacidad
 ** Seguridad
-*** Autenticacion
-*** Autorizacion
+*** Autenticación
+*** Autorización
 ** Mantenibilidad
 *** Modularidad
 *** Testeabilidad
@@ -526,7 +526,7 @@ function getQualityRequirementsTemplate(): string {
 |===
 |ID |Escenario |Respuesta Esperada |Prioridad
 |REND-1 |Usuario solicita panel bajo carga normal |< 200ms |Alta
-|REND-2 |Sistema maneja 1000 usuarios concurrentes |Sin degradacion |Media
+|REND-2 |Sistema maneja 1000 usuarios concurrentes |Sin degradación |Media
 |===
 
 === Escenarios de Seguridad
@@ -534,8 +534,8 @@ function getQualityRequirementsTemplate(): string {
 [options="header",cols="1,2,1,1"]
 |===
 |ID |Escenario |Comportamiento Esperado |Prioridad
-|SEG-1 |Intento de inicio de sesion invalido |Bloqueo de cuenta despues de 5 intentos |Alta
-|SEG-2 |Acceso no autorizado a API |Respuesta 401, registrado en auditoria |Alta
+|SEG-1 |Intento de inicio de sesión inválido |Bloqueo de cuenta después de 5 intentos |Alta
+|SEG-2 |Acceso no autorizado a API |Respuesta 401, registrado en auditoría |Alta
 |===
 
 === Escenarios de Mantenibilidad
@@ -543,71 +543,71 @@ function getQualityRequirementsTemplate(): string {
 [options="header",cols="1,2,1,1"]
 |===
 |ID |Escenario |Esfuerzo Esperado |Prioridad
-|MANT-1 |Agregar nuevo tipo de entidad |< 2 dias de desarrollo |Media
-|MANT-2 |Actualizar version de dependencia |< 4 horas incluyendo pruebas |Media
+|MANT-1 |Agregar nuevo tipo de entidad |< 2 días de desarrollo |Media
+|MANT-2 |Actualizar versión de dependencia |< 4 horas incluyendo pruebas |Media
 |===
 
-.Informacion Adicional
-Vea link:https://docs.arc42.org/section-10/[Requerimientos de Calidad] en la documentacion de arc42.
+.Información Adicional
+Vea link:https://docs.arc42.org/section-10/[Requerimientos de Calidad] en la documentación de arc42.
 `;
 }
 
 function getTechnicalRisksTemplate(): string {
-  return `= 11. Riesgos Tecnicos y Deuda Tecnica
+  return `= 11. Riesgos Técnicos y Deuda Técnica
 
-*Proposito*: Identifique y rastree los riesgos tecnicos conocidos y la deuda tecnica acumulada.
+*Propósito*: Identifique y rastree los riesgos técnicos conocidos y la deuda técnica acumulada.
 
-== Riesgos Tecnicos
+== Riesgos Técnicos
 
 [options="header",cols="1,2,1,2"]
 |===
-|Riesgo |Descripcion |Probabilidad |Mitigacion
+|Riesgo |Descripción |Probabilidad |Mitigación
 |[ej., Falla de API de terceros] |[Servicio externo del que dependemos] |Media |[Circuit breaker, fallback]
-|[ej., Perdida de datos] |[Corrupcion de base de datos] |Baja |[Respaldos, replicacion]
+|[ej., Pérdida de datos] |[Corrupción de base de datos] |Baja |[Respaldos, replicación]
 |===
 
-== Deuda Tecnica
+== Deuda Técnica
 
 [options="header",cols="1,2,1,1"]
 |===
-|Elemento |Descripcion |Impacto |Prioridad
-|[ej., Autenticacion heredada] |[Sistema de auth antiguo necesita reemplazo] |Alto |Media
-|[ej., Pruebas faltantes] |[Cobertura por debajo del objetivo en modulo X] |Medio |Baja
+|Elemento |Descripción |Impacto |Prioridad
+|[ej., Autenticación heredada] |[Sistema de auth antiguo necesita reemplazo] |Alto |Media
+|[ej., Pruebas faltantes] |[Cobertura por debajo del objetivo en módulo X] |Medio |Baja
 |===
 
 == Monitoreo de Riesgos
 
-[Describa como se monitorean y revisan los riesgos]
+[Describa cómo se monitorean y revisan los riesgos]
 
-* [ej., Reuniones semanales de revision de riesgos]
+* [ej., Reuniones semanales de revisión de riesgos]
 * [ej., Alertas de monitoreo automatizado]
 
-.Informacion Adicional
-Vea link:https://docs.arc42.org/section-11/[Riesgos y Deuda Tecnica] en la documentacion de arc42.
+.Información Adicional
+Vea link:https://docs.arc42.org/section-11/[Riesgos y Deuda Técnica] en la documentación de arc42.
 `;
 }
 
 function getGlossaryTemplate(): string {
   return `= 12. Glosario
 
-*Proposito*: Defina los terminos importantes del dominio y tecnicos utilizados en la documentacion de arquitectura.
+*Propósito*: Defina los términos importantes del dominio y técnicos utilizados en la documentación de arquitectura.
 
-== Terminos de Dominio
-
-[options="header",cols="1,3"]
-|===
-|Termino |Definicion
-|[Termino de Dominio 1] |[Definicion clara y concisa]
-|[Termino de Dominio 2] |[Definicion clara y concisa]
-|===
-
-== Terminos Tecnicos
+== Términos de Dominio
 
 [options="header",cols="1,3"]
 |===
-|Termino |Definicion
-|[Termino Tecnico 1] |[Definicion clara y concisa]
-|[Termino Tecnico 2] |[Definicion clara y concisa]
+|Término |Definición
+|[Término de Dominio 1] |[Definición clara y concisa]
+|[Término de Dominio 2] |[Definición clara y concisa]
+|===
+
+== Términos Técnicos
+
+[options="header",cols="1,3"]
+|===
+|Término |Definición
+|[Término Técnico 1] |[Definición clara y concisa]
+|[Término Técnico 2] |[Definición clara y concisa]
 |===
 
 == Abreviaturas
@@ -615,13 +615,13 @@ function getGlossaryTemplate(): string {
 [options="header",cols="1,3"]
 |===
 |Abreviatura |Significado
-|API |Interfaz de Programacion de Aplicaciones
+|API |Interfaz de Programación de Aplicaciones
 |JWT |JSON Web Token
 |REST |Transferencia de Estado Representacional
 |===
 
-.Informacion Adicional
-Vea link:https://docs.arc42.org/section-12/[Glosario] en la documentacion de arc42.
+.Información Adicional
+Vea link:https://docs.arc42.org/section-12/[Glosario] en la documentación de arc42.
 `;
 }
 
@@ -629,48 +629,48 @@ Vea link:https://docs.arc42.org/section-12/[Glosario] en la documentacion de arc
  * Get the Spanish workflow guide in AsciiDoc format
  */
 export function getWorkflowGuide(): string {
-  return `= Guia de Flujo de Trabajo para Documentacion de Arquitectura arc42
+  return `= Guía de Flujo de Trabajo para Documentación de Arquitectura arc42
 
-== Vision General
+== Visión General
 
-Esta guia le ayuda a documentar su arquitectura de software utilizando la plantilla arc42. La plantilla arc42 es una plantilla practica y probada para la documentacion de arquitecturas de software y sistemas.
+Esta guía le ayuda a documentar su arquitectura de software utilizando la plantilla arc42. La plantilla arc42 es una plantilla práctica y probada para la documentación de arquitecturas de software y sistemas.
 
 == Idiomas Disponibles
 
-Este servidor MCP de arc42 soporta multiples idiomas para la documentacion:
+Este servidor MCP de arc42 soporta múltiples idiomas para la documentación:
 
 [options="header",cols="1,2,2"]
 |===
-|Codigo |Idioma |Nombre Nativo
-|EN |Ingles |English
-|DE |Aleman |Deutsch
-|CZ |Checo |Cestina
-|ES |Espanol |Espanol
-|FR |Frances |Francais
+|Código |Idioma |Nombre Nativo
+|EN |Inglés |English
+|DE |Alemán |Deutsch
+|CZ |Checo |Čeština
+|ES |Español |Español
+|FR |Francés |Français
 |IT |Italiano |Italiano
-|NL |Holandes |Nederlands
-|PT |Portugues |Portugues
-|RU |Ruso |Russkij
-|UKR |Ucraniano |Ukrainska
-|ZH |Chino |Zhongwen
+|NL |Holandés |Nederlands
+|PT |Portugués |Português
+|RU |Ruso |Русский
+|UKR |Ucraniano |Українська
+|ZH |Chino |中文
 |===
 
 == Comenzando
 
 === Paso 1: Inicializar su Espacio de Trabajo
 
-Use la herramienta \`arc42-init\` para crear su espacio de trabajo de documentacion:
+Use la herramienta \`arc42-init\` para crear su espacio de trabajo de documentación:
 
 [source]
 ----
 arc42-init(projectName: "Mi Proyecto", language: "ES")
 ----
 
-Puede especificar un idioma diferente usando el codigo de idioma ISO.
+Puede especificar un idioma diferente usando el código de idioma ISO.
 
 === Paso 2: Verificar Estado
 
-Use \`arc42-status\` para ver el estado actual de su documentacion:
+Use \`arc42-status\` para ver el estado actual de su documentación:
 
 [source]
 ----
@@ -679,7 +679,7 @@ arc42-status()
 
 === Paso 3: Generar Plantillas de Secciones
 
-Use \`generate-template\` para obtener plantillas detalladas para cada seccion:
+Use \`generate-template\` para obtener plantillas detalladas para cada sección:
 
 [source]
 ----
@@ -688,40 +688,43 @@ generate-template(section: "01_introduction_and_goals", language: "ES")
 
 == Las 12 Secciones de arc42
 
-. *Introduccion y Metas* - Comience aqui! Defina que esta construyendo y por que.
-. *Restricciones de Arquitectura* - Que NO tiene permitido hacer?
-. *Alcance y Contexto* - Que esta dentro y que esta fuera?
-. *Estrategia de Solucion* - Enfoque de alto nivel para resolver el problema.
-. *Vista de Bloques* - Estructura estatica de su sistema.
-. *Vista de Ejecucion* - Comportamiento dinamico y escenarios.
-. *Vista de Despliegue* - Como se despliega y opera?
+. *Introducción y Metas* - ¡Comience aquí! Defina qué está construyendo y por qué.
+. *Restricciones de Arquitectura* - ¿Qué NO tiene permitido hacer?
+. *Alcance y Contexto* - ¿Qué está dentro y qué está fuera?
+. *Estrategia de Solución* - Enfoque de alto nivel para resolver el problema.
+. *Vista de Bloques* - Estructura estática de su sistema.
+. *Vista de Ejecución* - Comportamiento dinámico y escenarios.
+. *Vista de Despliegue* - ¿Cómo se despliega y opera?
 . *Conceptos Transversales* - Patrones usados en todo el sistema.
-. *Decisiones de Arquitectura* - Decisiones importantes y su justificacion.
+. *Decisiones de Arquitectura* - Decisiones importantes y su justificación.
 . *Requerimientos de Calidad* - Escenarios de calidad concretos.
-. *Riesgos y Deuda Tecnica* - Que podria salir mal?
-. *Glosario* - Defina sus terminos.
+. *Riesgos y Deuda Técnica* - ¿Qué podría salir mal?
+. *Glosario* - Defina sus términos.
 
-== Mejores Practicas
+== Mejores Prácticas
 
-. *Comience con la Seccion 1* - Entender las metas es fundamental
-. *Mantengalo conciso* - arc42 es pragmatico, no burocratico
-. *Use diagramas* - Una imagen vale mas que mil palabras
-. *Documente las decisiones* - Su yo futuro le agradecera a su yo presente
-. *Itere* - La documentacion de arquitectura nunca esta "terminada"
+. *Comience con la Sección 1* - Entender las metas es fundamental
+. *Manténgalo conciso* - arc42 es pragmático, no burocrático
+. *Use diagramas* - Una imagen vale más que mil palabras
+. *Documente las decisiones* - Su yo futuro le agradecerá a su yo presente
+. *Itere* - La documentación de arquitectura nunca está "terminada"
 
 == Herramientas Disponibles
 
-* \`arc42-init\` - Inicializar espacio de trabajo de documentacion
-* \`arc42-status\` - Verificar estado de la documentacion
+* \`arc42-init\` - Inicializar espacio de trabajo de documentación
+* \`arc42-status\` - Verificar estado de la documentación
 * \`generate-template\` - Generar plantillas de secciones
 * \`update-section\` - Actualizar contenido de secciones
+* \`edit-section\` - Modificar partes de una sección
+* \`add-decision\` - Añadir una decisión de arquitectura (ADR)
 * \`get-section\` - Leer contenido de secciones
-* \`arc42-workflow-guide\` - Mostrar esta guia
+* \`arc42-check\` - Encontrar lagunas y contradicciones
+* \`arc42-workflow-guide\` - Mostrar esta guía
 
 == Recursos
 
 * link:https://arc42.org/[Sitio Web de arc42]
-* link:https://docs.arc42.org/[Documentacion de arc42]
+* link:https://docs.arc42.org/[Documentación de arc42]
 * link:https://arc42.org/examples[Ejemplos de arc42]
 `;
 }
@@ -731,40 +734,40 @@ generate-template(section: "01_introduction_and_goals", language: "ES")
  */
 export function getReadmeContent(projectName?: string): string {
   const name = projectName || 'Proyecto';
-  return `= ${name} - Documentacion de Arquitectura
+  return `= ${name} - Documentación de Arquitectura
 
-Este directorio contiene la documentacion de arquitectura para ${name}, siguiendo la plantilla arc42.
+Este directorio contiene la documentación de arquitectura para ${name}, siguiendo la plantilla arc42.
 
 == Estructura
 
 * \`sections/\` - Archivos AsciiDoc de secciones individuales (12 secciones)
-* \`images/\` - Diagramas e imagenes
-* \`arc42-documentation.adoc\` - Documentacion principal combinada
-* \`config.yaml\` - Configuracion
+* \`images/\` - Diagramas e imágenes
+* \`arc42-documentation.adoc\` - Documentación principal combinada
+* \`config.yaml\` - Configuración
 
 == Las 12 Secciones de arc42
 
-. *Introduccion y Metas* - Requerimientos, metas de calidad, partes interesadas
-. *Restricciones de Arquitectura* - Restricciones tecnicas y organizacionales
-. *Alcance y Contexto* - Contexto de negocio y tecnico
-. *Estrategia de Solucion* - Decisiones y estrategias fundamentales
-. *Vista de Bloques* - Descomposicion estatica
-. *Vista de Ejecucion* - Comportamiento dinamico
+. *Introducción y Metas* - Requerimientos, metas de calidad, partes interesadas
+. *Restricciones de Arquitectura* - Restricciones técnicas y organizacionales
+. *Alcance y Contexto* - Contexto de negocio y técnico
+. *Estrategia de Solución* - Decisiones y estrategias fundamentales
+. *Vista de Bloques* - Descomposición estática
+. *Vista de Ejecución* - Comportamiento dinámico
 . *Vista de Despliegue* - Infraestructura y despliegue
 . *Conceptos Transversales* - Regulaciones y enfoques generales
 . *Decisiones de Arquitectura* - Decisiones importantes (ADRs)
-. *Requerimientos de Calidad* - Arbol de calidad y escenarios
-. *Riesgos y Deuda Tecnica* - Problemas y riesgos conocidos
-. *Glosario* - Terminos importantes
+. *Requerimientos de Calidad* - Árbol de calidad y escenarios
+. *Riesgos y Deuda Técnica* - Problemas y riesgos conocidos
+. *Glosario* - Términos importantes
 
 == Comenzando
 
-. Comience con la Seccion 1: Introduccion y Metas
+. Comience con la Sección 1: Introducción y Metas
 . Trabaje las secciones de forma iterativa
 . Use diagramas para ilustrar conceptos
-. Mantengase enfocado en las decisiones, no en detalles de implementacion
+. Manténgase enfocado en las decisiones, no en detalles de implementación
 
-== Generando Documentacion
+== Generando Documentación
 
 Use las herramientas MCP para:
 
@@ -775,7 +778,7 @@ Use las herramientas MCP para:
 == Recursos
 
 * link:https://arc42.org/[Sitio Web de arc42]
-* link:https://docs.arc42.org/[Documentacion de arc42]
+* link:https://docs.arc42.org/[Documentación de arc42]
 * link:https://arc42.org/examples[Ejemplos de arc42]
 `;
 }

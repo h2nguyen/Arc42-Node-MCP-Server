@@ -1,164 +1,154 @@
+import { mkdir } from 'fs/promises';
 import { z } from 'zod';
-import { ToolContext, ToolResponse, Arc42Section, ARC42_SECTIONS, SECTION_METADATA, resolveWorkspaceRoot, getErrorMessage, countWords } from '../types.js';
+import { foreignMarkup } from '../content-analysis.js';
+import { analyzeSection } from '../section-reference.js';
+import { countWords, getErrorMessage, type Arc42Section, type ToolContext, type ToolResponse } from '../types.js';
 import {
-  type OutputFormatCode,
-  DEFAULT_OUTPUT_FORMAT,
-  outputFormatFactory
-} from '../templates/index.js';
-import { existsSync, readFileSync } from 'fs';
-import { writeFile, readFile } from 'fs/promises';
-import { join } from 'path';
-import { parse as parseYaml } from 'yaml';
-
-// Zod schema as the SINGLE SOURCE OF TRUTH for tool input
-const sectionValues = ARC42_SECTIONS as unknown as [Arc42Section, ...Arc42Section[]];
+  backupSection,
+  openWorkspace,
+  readSectionForWriting,
+  revisionOf,
+  sectionFileForWriting,
+  sectionStub,
+  sectionWarnings,
+  withSectionLock,
+  writeSection,
+  type SectionFile,
+  type Workspace
+} from '../workspace.js';
+import { requireSection, responseSchema, sectionSchema, stateSchema, targetFolderSchema } from './schemas.js';
 
 export const updateSectionInputSchema = {
-  section: z.enum(sectionValues).describe('The section to update (e.g., "01_introduction_and_goals")'),
-  content: z.string().describe('The content to write to the section, in the workspace\'s configured format (asciidoc or markdown — check with arc42-status)'),
-  mode: z.enum(['replace', 'append']).optional().default('replace').describe('Write mode: "replace" OVERWRITES the entire section file; "append" adds the content after the existing content. Use "append" when adding ADRs (section 09) or other incremental entries so existing content is preserved. Defaults to "replace".'),
-  targetFolder: z.string().optional().describe('Optional: Absolute path to the target folder containing arc42-docs. If not provided, uses the default workspace configured at server startup.')
+  section: sectionSchema.describe('The section to write'),
+  content: z.string().describe('The content, in the format of the workspace (asciidoc or markdown)'),
+  mode: z.enum(['replace', 'append']).optional().default('replace').describe(
+    '"replace" OVERWRITES the whole section file. "append" adds the content at the end.'
+  ),
+  expectedRevision: z.string().optional().describe(
+    'The revision get-section returned. With it, a replace fails if somebody changed the section in the meantime.'
+  ),
+  targetFolder: targetFolderSchema
 };
 
-export const updateSectionDescription = `Update content in a specific arc42 section.
+export const updateSectionDescription = `Update content of an arc42 section: write the whole section (mode "replace") or add to its end (mode "append").
 
-This tool writes content to any of the 12 arc42 section files. The file format (asciidoc or markdown) is automatically detected from existing files or config.yaml — write the content in that format.
+Use it to write a section for the first time or to rewrite it. For smaller changes use edit-section, and for architecture decisions use add-decision.
 
-Write modes:
-- "replace" (default): OVERWRITES the entire section file with the new content
-- "append": adds the content after the existing content
+"replace" OVERWRITES the section. Read it with get-section first and pass the returned revision as expectedRevision, so that changes made by others are not lost. Without expectedRevision the previous version is kept as a backup and the response names its path.
 
-IMPORTANT: use mode "append" when adding ADRs to section 09_architecture_decisions or when adding incremental entries, so existing content is preserved. Call get-section first to review existing content (e.g., to determine the next ADR number).
+The response reports the new revision, the state of the section, and open placeholders, so there is no need to call arc42-status after each write.`;
 
-Recommended flow: generate-template (structure) -> get-section (existing content) -> update-section.
+/** What every tool reports after it wrote a section */
+export const writeResultShape = {
+  section: sectionSchema,
+  path: z.string(),
+  format: z.enum(['markdown', 'asciidoc']),
+  wordCount: z.number(),
+  revision: z.string(),
+  state: stateSchema,
+  openPlaceholders: z.array(z.string()).optional(),
+  missingParts: z.array(z.string()).optional(),
+  warnings: z.array(z.string()).optional()
+};
 
-You can optionally specify a targetFolder to update documentation in a specific directory instead of the default workspace.`;
+export const updateSectionOutputSchema = responseSchema({
+  ...writeResultShape,
+  mode: z.enum(['replace', 'append']),
+  backupPath: z.string().optional()
+});
 
-/**
- * Find section file with any supported format extension
- */
-function findSectionFile(sectionsDir: string, section: string): { path: string; format: OutputFormatCode } | null {
-  // Check for .adoc first (default), then .md
-  const extensions: Array<{ ext: string; format: OutputFormatCode }> = [
-    { ext: '.adoc', format: 'asciidoc' },
-    { ext: '.md', format: 'markdown' }
+const REPORTED_PLACEHOLDERS = 5;
+
+/** Describe a section after a write, so the agent can act without another call. */
+export async function describeWrite(
+  workspace: Workspace,
+  section: Arc42Section,
+  file: SectionFile,
+  content: string
+) {
+  const { state, placeholders, missingParts } = await analyzeSection(
+    content, section, file.format, workspace.config.language
+  );
+  const foreign = foreignMarkup(content, file.format);
+  const warnings = [
+    ...(foreign.length > 0
+      ? [`Line ${foreign[0].line} is not ${file.format} markup: ${foreign[0].text.slice(0, 80)}`]
+      : []),
+    ...sectionWarnings(workspace, section, file)
   ];
-
-  for (const { ext, format } of extensions) {
-    const sectionPath = join(sectionsDir, `${section}${ext}`);
-    if (existsSync(sectionPath)) {
-      return { path: sectionPath, format };
-    }
-  }
-
-  return null;
+  const shown = placeholders.slice(0, REPORTED_PLACEHOLDERS).map(({ line, text }) => `line ${line}: ${text}`);
+  if (placeholders.length > shown.length) shown.push(`and ${placeholders.length - shown.length} more`);
+  return {
+    section,
+    path: file.path,
+    format: file.format,
+    wordCount: countWords(content),
+    revision: revisionOf(content),
+    state,
+    ...(shown.length > 0 && { openPlaceholders: shown }),
+    ...(missingParts.length > 0 && { missingParts }),
+    ...(warnings.length > 0 && { warnings })
+  };
 }
 
-/**
- * Read format from config.yaml
- */
-function readFormatFromConfig(workspaceRoot: string): OutputFormatCode | undefined {
-  const configPath = join(workspaceRoot, 'config.yaml');
-  if (existsSync(configPath)) {
-    try {
-      const configContent = readFileSync(configPath, 'utf-8');
-      const config = parseYaml(configContent);
-      if (config?.format) {
-        const format = String(config.format).toLowerCase();
-        if (format === 'markdown' || format === 'asciidoc') {
-          return format as OutputFormatCode;
-        }
-      }
-    } catch {
-      // Ignore parsing errors
-    }
+export function nextStepsAfterWrite(result: { openPlaceholders?: string[]; missingParts?: string[] }): string[] {
+  if (result.openPlaceholders || result.missingParts) {
+    return ['Complete the open points with edit-section, or ask the user for the missing facts'];
   }
-  return undefined;
+  return ['Continue with the next section, or run arc42-check when the documentation is complete'];
 }
 
 export async function updateSectionHandler(
   args: Record<string, unknown>,
   context: ToolContext
 ): Promise<ToolResponse> {
-  const section = args.section as string | undefined;
-  const content = args.content as string | undefined;
-  const mode = (args.mode as string) || 'replace';
-  const targetFolder = args.targetFolder as string | undefined;
-
-  if (!section || !content) {
-    return {
-      success: false,
-      message: 'Section and content are required'
-    };
+  const section = requireSection(args.section);
+  if (typeof section !== 'string') return section;
+  const content = args.content;
+  if (typeof content !== 'string' || content === '') {
+    return { success: false, message: 'The content parameter is required.' };
   }
+  const mode = args.mode === 'append' ? 'append' : 'replace';
+  const expectedRevision = args.expectedRevision as string | undefined;
 
-  // Resolve workspace root - use targetFolder if provided, otherwise use context default
-  const { workspaceRoot } = resolveWorkspaceRoot(context, targetFolder);
-  if (!existsSync(workspaceRoot)) {
-    return {
-      success: false,
-      message: 'arc42 workspace not initialized. Run arc42-init first.'
-    };
-  }
+  const opened = openWorkspace(context, args.targetFolder as string | undefined);
+  if (!opened.ok) return opened.response;
 
   try {
-    const sectionsDir = join(workspaceRoot, 'sections');
-    const metadata = SECTION_METADATA[section as Arc42Section];
+    await mkdir(opened.value.sectionsDir, { recursive: true });
+    return await withSectionLock(opened.value, section, async workspace => {
+      const file = sectionFileForWriting(workspace, section);
+      const existing = await readSectionForWriting(file.path);
 
-    // Try to find existing section file first
-    let sectionFile = findSectionFile(sectionsDir, section);
-    let detectedFormat: OutputFormatCode;
+      if (expectedRevision !== undefined && expectedRevision !== revisionOf(existing ?? '')) {
+        return {
+          success: false,
+          message: `Section ${section} changed since you read it, nothing was written. Read it again with get-section, merge your changes, and retry with the new revision.`
+        };
+      }
 
-    if (sectionFile) {
-      // Use the existing file's format
-      detectedFormat = sectionFile.format;
-    } else {
-      // No existing file - use config format or default
-      const configFormat = readFormatFromConfig(workspaceRoot);
-      detectedFormat = configFormat || DEFAULT_OUTPUT_FORMAT;
+      let backupPath: string | undefined;
+      let next = content;
+      if (mode === 'append' && existing) {
+        const joined = `${existing.trimEnd()}\n\n${content}`;
+        next = existing.includes('\r\n') ? joined.replace(/\r?\n/g, '\r\n') : joined;
+      } else if (
+        existing !== undefined && existing !== content && expectedRevision === undefined &&
+        existing !== sectionStub(section, workspace.config.language, file.format)
+      ) {
+        backupPath = await backupSection(workspace, section, file);
+      }
+      await writeSection(workspace, section, file.path, next);
 
-      // Create the path for the new file
-      const formatStrategy = outputFormatFactory.create(detectedFormat);
-      const sectionFilename = formatStrategy.getSectionFilename(section);
-      sectionFile = {
-        path: join(sectionsDir, sectionFilename),
-        format: detectedFormat
+      const result = await describeWrite(workspace, section, file, next);
+      return {
+        success: true,
+        message: `Section ${section} updated successfully (${mode}, ${file.format})`,
+        data: { ...result, mode, ...(backupPath && { backupPath }) },
+        nextSteps: nextStepsAfterWrite(result)
       };
-    }
-
-    let finalContent = content;
-
-    if (mode === 'append' && existsSync(sectionFile.path)) {
-      const existingContent = await readFile(sectionFile.path, 'utf-8');
-      finalContent = existingContent + '\n\n' + content;
-    }
-
-    await writeFile(sectionFile.path, finalContent);
-
-    const wordCount = countWords(finalContent);
-
-    return {
-      success: true,
-      message: `Section ${metadata.title} updated successfully (${sectionFile.format} format)`,
-      data: {
-        section,
-        sectionTitle: metadata.title,
-        path: sectionFile.path,
-        format: sectionFile.format,
-        wordCount,
-        mode
-      },
-      nextSteps: [
-        'Check progress with: arc42-status',
-        'Continue with next section if needed',
-        'Review the updated content'
-      ]
-    };
-
+    });
   } catch (error: unknown) {
-    return {
-      success: false,
-      message: `Failed to update section: ${getErrorMessage(error)}`
-    };
+    return { success: false, message: `Failed to update section: ${getErrorMessage(error)}` };
   }
 }

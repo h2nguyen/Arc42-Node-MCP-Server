@@ -32,7 +32,7 @@ describe('update-section', () => {
     it('should have section schema defined', () => {
       expect(updateSectionInputSchema.section).toBeDefined();
       // Verify it's a Zod enum with section values
-      const sectionOptions = updateSectionInputSchema.section._def.values;
+      const sectionOptions = updateSectionInputSchema.section.options;
       expect(sectionOptions).toHaveLength(12);
       ALL_SECTIONS.forEach(section => {
         expect(sectionOptions).toContain(section);
@@ -41,21 +41,19 @@ describe('update-section', () => {
 
     it('should have content schema defined as string', () => {
       expect(updateSectionInputSchema.content).toBeDefined();
-      expect(updateSectionInputSchema.content._def.typeName).toBe('ZodString');
+      expect(updateSectionInputSchema.content.safeParse('x').success).toBe(true);
+      expect(updateSectionInputSchema.content.safeParse(1).success).toBe(false);
     });
 
     it('should have mode parameter with replace and append options', () => {
       expect(updateSectionInputSchema.mode).toBeDefined();
-      // Check the enum values - schema is ZodDefault<ZodOptional<ZodEnum>>
-      // Navigate through: default -> optional -> enum
-      const optionalType = updateSectionInputSchema.mode._def.innerType;
-      const modeOptions = optionalType._def.innerType._def.values;
+      const modeOptions = updateSectionInputSchema.mode.unwrap().unwrap().options;
       expect(modeOptions).toContain('replace');
       expect(modeOptions).toContain('append');
     });
 
     it('should declare replace as the default mode', () => {
-      expect(updateSectionInputSchema.mode._def.defaultValue()).toBe('replace');
+      expect(updateSectionInputSchema.mode.parse(undefined)).toBe('replace');
     });
 
     it('should have optional targetFolder parameter', () => {

@@ -60,7 +60,7 @@ function getIntroductionAndGoalsTemplate(): string {
 
 *Мета*: Визначте 3-5 найважливіших цілей якості для архітектури.
 
-// На основі ISO 25010, розставте пріоритети таких якостей як:
+// На основі ISO 25010:2023, розставте пріоритети таких якостей як:
 // Продуктивність, Безпека, Надійність, Підтримуваність, Зручність використання тощо.
 
 [options="header",cols="1,2,3"]
@@ -644,12 +644,12 @@ export function getWorkflowGuide(): string {
 |Код |Мова |Рідна назва
 |EN |Англійська |English
 |DE |Німецька |Deutsch
-|CZ |Чеська |Cestina
-|ES |Іспанська |Espanol
-|FR |Французька |Francais
+|CZ |Чеська |Čeština
+|ES |Іспанська |Español
+|FR |Французька |Français
 |IT |Італійська |Italiano
 |NL |Нідерландська |Nederlands
-|PT |Португальська |Portugues
+|PT |Португальська |Português
 |RU |Російська |Русский
 |UKR |Українська |Українська
 |ZH |Китайська |中文
@@ -715,7 +715,10 @@ generate-template(section: "01_introduction_and_goals", language: "UKR")
 * \`arc42-status\` - Перевірка статусу документації
 * \`generate-template\` - Генерація шаблонів розділів
 * \`update-section\` - Оновлення вмісту розділу
+* \`edit-section\` - Зміна частин розділу
+* \`add-decision\` - Додавання архітектурного рішення (ADR)
 * \`get-section\` - Читання вмісту розділу
+* \`arc42-check\` - Пошук прогалин і суперечностей
 * \`arc42-workflow-guide\` - Показати це керівництво
 
 == Ресурси

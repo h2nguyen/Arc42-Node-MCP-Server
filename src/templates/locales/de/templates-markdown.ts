@@ -58,7 +58,7 @@ function getIntroductionAndGoalsTemplate(): string {
 
 **Zweck**: Die Top-3 bis Top-5 der Qualitätsanforderungen für die Architektur, deren Erfüllung den maßgeblichen Stakeholdern besonders wichtig sind.
 
-<!-- Basierend auf ISO 25010, priorisieren Sie Qualitäten wie: -->
+<!-- Basierend auf ISO 25010:2023, priorisieren Sie Qualitäten wie: -->
 <!-- Performanz, Sicherheit, Zuverlässigkeit, Wartbarkeit, Benutzbarkeit, etc. -->
 
 | Priorität | Qualitätsziel | Motivation |
@@ -695,7 +695,7 @@ function getQualityRequirementsTemplate(): string {
 
 **Zweck**: Definiert Qualitätsanforderungen mit konkreten Szenarien.
 
-## Qualitätsbaum
+## Übersicht der Qualitätsanforderungen
 
 ### Top-Level Qualitätsziele
 
@@ -1012,7 +1012,10 @@ generate-template(section: "01_introduction_and_goals", language: "DE")
 - \`arc42-status\` - Dokumentationsstatus prüfen
 - \`generate-template\` - Abschnitts-Templates generieren
 - \`update-section\` - Abschnittsinhalte aktualisieren
+- \`edit-section\` - Einzelne Stellen eines Abschnitts ändern
+- \`add-decision\` - Architekturentscheidung (ADR) ergänzen
 - \`get-section\` - Abschnittsinhalte lesen
+- \`arc42-check\` - Lücken und Widersprüche finden
 - \`arc42-workflow-guide\` - Diesen Leitfaden anzeigen
 
 ## Ressourcen

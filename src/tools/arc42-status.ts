@@ -1,256 +1,132 @@
+import { stat } from 'fs/promises';
 import { z } from 'zod';
-import { ToolContext, ToolResponse, ARC42_SECTIONS, SECTION_METADATA, resolveWorkspaceRoot, getErrorMessage, countWords } from '../types.js';
+import { analyzeSection } from '../section-reference.js';
+import type { SectionState } from '../content-analysis.js';
+import { getArc42ReferenceString, templateProvider } from '../templates/index.js';
 import {
-  ARC42_REFERENCE,
-  templateProvider,
-  getAvailableLanguages,
-  DEFAULT_OUTPUT_FORMAT,
-  SUPPORTED_OUTPUT_FORMAT_CODES,
-  detectOutputFormatFromFilename,
-  outputFormatFactory,
-  type OutputFormatCode
-} from '../templates/index.js';
-import { existsSync, statSync, readFileSync, readdirSync } from 'fs';
-import { join } from 'path';
-import { parse as parseYaml } from 'yaml';
+  ARC42_SECTIONS,
+  countWords,
+  getErrorMessage,
+  type Arc42Section,
+  type ToolContext,
+  type ToolResponse
+} from '../types.js';
+import { findSectionFile, openWorkspace, readSection, revisionOf, type Workspace } from '../workspace.js';
+import { responseSchema, stateSchema, targetFolderSchema } from './schemas.js';
 
-// Zod schema as the SINGLE SOURCE OF TRUTH for tool input
 export const arc42StatusInputSchema = {
-  targetFolder: z.string().optional().describe('Optional: Absolute path to the target folder containing arc42-docs. If not provided, uses the default workspace configured at server startup.')
+  detail: z.enum(['concise', 'full']).optional().default('concise').describe(
+    '"full" adds title, path, revision, open placeholders, and missing parts of each section'
+  ),
+  targetFolder: targetFolderSchema
 };
 
-export const arc42StatusDescription = `Check the status of arc42 documentation.
+export const arc42StatusDescription = `Check the status of the arc42 documentation: language, format, and the state of each section.
 
-This tool reports which of the 12 sections have content (word counts, completeness 0-100%, last modified), overall progress, and the workspace's configured language and output format.
+Call it once when you start to work on an existing workspace. Writing tools report the new state themselves.
 
-Use this tool:
-- To assess an existing workspace before making changes
-- To discover the configured language and format BEFORE writing content with update-section, so the content matches
-- After writing sections, to track progress and identify which sections need attention
+States: missing (no file), empty (only a heading), template (template text without own content), in-progress (open placeholders or missing parts), written. "written" describes the structure only and says nothing about whether the content is correct; use arc42-check for a review.`;
 
-This tool is read-only. It returns an error if the workspace is not initialized — run arc42-init first in that case. You can optionally specify a targetFolder to check documentation status in a specific directory instead of the default workspace.`;
+const sectionStatusSchema = z.object({
+  state: stateSchema,
+  wordCount: z.number().optional(),
+  title: z.string().optional(),
+  path: z.string().optional(),
+  format: z.string().optional(),
+  revision: z.string().optional(),
+  lastModified: z.string().optional(),
+  openPlaceholders: z.array(z.string()).optional(),
+  missingParts: z.array(z.string()).optional()
+});
 
-/**
- * Find section file with any supported format extension
- */
-function findSectionFile(sectionsDir: string, section: string): { path: string; format: OutputFormatCode } | null {
-  // Check for .adoc first (default), then .md
-  const extensions: Array<{ ext: string; format: OutputFormatCode }> = [
-    { ext: '.adoc', format: 'asciidoc' },
-    { ext: '.md', format: 'markdown' }
-  ];
+export const arc42StatusOutputSchema = responseSchema({
+  projectName: z.string(),
+  workspaceRoot: z.string(),
+  language: z.string(),
+  format: z.enum(['markdown', 'asciidoc']),
+  progress: z.record(z.string(), z.number()),
+  sections: z.record(z.string(), sectionStatusSchema),
+  arc42Template: z.string().optional(),
+  warnings: z.array(z.string()).optional()
+});
 
-  for (const { ext, format } of extensions) {
-    const sectionPath = join(sectionsDir, `${section}${ext}`);
-    if (existsSync(sectionPath)) {
-      return { path: sectionPath, format };
-    }
-  }
+/** Most valuable sections first; the same order as in the workflow guide of the skill */
+const WRITING_ORDER: readonly Arc42Section[] = [
+  '01_introduction_and_goals',
+  '03_context_and_scope',
+  '04_solution_strategy',
+  '05_building_block_view',
+  '09_architecture_decisions',
+  '02_architecture_constraints',
+  '06_runtime_view',
+  '07_deployment_view',
+  '08_concepts',
+  '10_quality_requirements',
+  '11_technical_risks',
+  '12_glossary'
+];
 
-  return null;
-}
+async function describeSection(workspace: Workspace, section: Arc42Section, full: boolean) {
+  const { language } = workspace.config;
+  const title = full ? { title: templateProvider.getSectionMetadata(section, language).title } : {};
+  const file = findSectionFile(workspace, section);
+  const content = file && await readSection(file.path);
+  if (!file || content === undefined) return { state: 'missing' as SectionState, ...title };
 
-/**
- * Detect format from existing files in sections directory
- */
-function detectProjectFormat(sectionsDir: string): OutputFormatCode | undefined {
-  if (!existsSync(sectionsDir)) {
-    return undefined;
-  }
-
-  try {
-    const files = readdirSync(sectionsDir);
-    for (const file of files) {
-      const format = detectOutputFormatFromFilename(file);
-      if (format) {
-        return format;
-      }
-    }
-  } catch {
-    // Ignore errors
-  }
-
-  return undefined;
+  const { state, placeholders, missingParts } = await analyzeSection(content, section, file.format, language);
+  const summary = { state: state as SectionState, ...(state !== 'empty' && { wordCount: countWords(content) }) };
+  if (!full) return summary;
+  return {
+    ...summary,
+    ...title,
+    path: file.path,
+    format: file.format,
+    revision: revisionOf(content),
+    lastModified: (await stat(file.path)).mtime.toISOString(),
+    ...(placeholders.length > 0 && { openPlaceholders: placeholders.map(({ line, text }) => `line ${line}: ${text}`) }),
+    ...(missingParts.length > 0 && { missingParts })
+  };
 }
 
 export async function arc42StatusHandler(
   args: Record<string, unknown>,
   context: ToolContext
 ): Promise<ToolResponse> {
-  const targetFolder = args.targetFolder as string | undefined;
-
-  // Resolve workspace root - use targetFolder if provided, otherwise use context default
-  const { projectPath, workspaceRoot } = resolveWorkspaceRoot(context, targetFolder);
-
-  if (!existsSync(workspaceRoot)) {
-    return {
-      success: false,
-      message: 'arc42 workspace not initialized. Run arc42-init first.'
-    };
-  }
+  const opened = openWorkspace(context, args.targetFolder as string | undefined);
+  if (!opened.ok) return opened.response;
+  const workspace = opened.value;
+  const { config, root } = workspace;
+  const full = args.detail === 'full';
 
   try {
-    const sectionsDir = join(workspaceRoot, 'sections');
+    const entries = await Promise.all(ARC42_SECTIONS.map(
+      async section => [section, await describeSection(workspace, section, full)] as const
+    ));
+    const sections = Object.fromEntries(entries);
+    const progress: Partial<Record<SectionState, number>> = {};
+    for (const [, { state }] of entries) progress[state] = (progress[state] ?? 0) + 1;
 
-    // Read language and format from config.yaml
-    let language = 'EN';
-    let configFormat: OutputFormatCode | undefined;
-    let projectName = '';
-    const configPath = join(workspaceRoot, 'config.yaml');
-    if (existsSync(configPath)) {
-      try {
-        const configContent = readFileSync(configPath, 'utf-8');
-        const config = parseYaml(configContent);
-        if (config?.language) {
-          language = String(config.language).toUpperCase();
-        }
-        if (config?.projectName) {
-          projectName = String(config.projectName);
-        }
-        if (config?.format && SUPPORTED_OUTPUT_FORMAT_CODES.includes(config.format)) {
-          configFormat = config.format as OutputFormatCode;
-        }
-      } catch {
-        // If config parsing fails, use defaults
-      }
-    }
-
-    // Detect format from existing files if not in config
-    const detectedFormat = detectProjectFormat(sectionsDir);
-    const effectiveFormat = configFormat || detectedFormat || DEFAULT_OUTPUT_FORMAT;
-    const formatStrategy = outputFormatFactory.createWithFallback(effectiveFormat);
-
-    // Get language info for display
-    const availableLanguages = getAvailableLanguages();
-    const currentLanguageInfo = availableLanguages.find(
-      lang => lang.code === language
-    ) || { code: 'EN', name: 'English', nativeName: 'English' };
-
-    const status: {
-      projectPath: string;
-      workspaceRoot: string;
-      projectName: string;
-      initialized: boolean;
-      language: {
-        code: string;
-        name: string;
-        nativeName: string;
-      };
-      format: {
-        code: OutputFormatCode;
-        name: string;
-        fileExtension: string;
-        configuredFormat: OutputFormatCode | undefined;
-        detectedFormat: OutputFormatCode | undefined;
-      };
-      availableLanguages: typeof availableLanguages;
-      availableFormats: readonly OutputFormatCode[];
-      arc42TemplateReference: {
-        version: string;
-        date: string;
-        source: string;
-      };
-      sections: Record<string, unknown>;
-      overallCompleteness?: number;
-      lastModified?: string;
-    } = {
-      projectPath,
-      workspaceRoot,
-      projectName,
-      initialized: true,
-      language: currentLanguageInfo,
-      format: {
-        code: effectiveFormat,
-        name: formatStrategy.name,
-        fileExtension: formatStrategy.fileExtension,
-        configuredFormat: configFormat,
-        detectedFormat: detectedFormat
-      },
-      availableLanguages,
-      availableFormats: SUPPORTED_OUTPUT_FORMAT_CODES,
-      arc42TemplateReference: {
-        version: ARC42_REFERENCE.version,
-        date: ARC42_REFERENCE.date,
-        source: ARC42_REFERENCE.sourceRepo
-      },
-      sections: {}
-    };
-
-    let totalCompleteness = 0;
-    let lastModified: Date | undefined;
-
-    for (const section of ARC42_SECTIONS) {
-      const standardMetadata = SECTION_METADATA[section];
-
-      // Get localized metadata
-      const localizedMetadata = templateProvider.getSectionMetadata(section, language);
-
-      // Find section file with any supported extension
-      const sectionFile = findSectionFile(sectionsDir, section);
-
-      if (sectionFile) {
-        const stats = statSync(sectionFile.path);
-        const content = readFileSync(sectionFile.path, 'utf-8');
-        const wordCount = countWords(content);
-
-        // Heuristic: completeness equals the word count capped at 100 (100+ words = 100%)
-        const completeness = Math.min(100, wordCount);
-
-        status.sections[section] = {
-          exists: true,
-          path: sectionFile.path,
-          format: sectionFile.format,
-          lastModified: stats.mtime.toISOString(),
-          wordCount,
-          completeness,
-          metadata: {
-            ...standardMetadata,
-            title: localizedMetadata.title,
-            description: localizedMetadata.description
-          }
-        };
-
-        totalCompleteness += completeness;
-
-        if (!lastModified || stats.mtime > lastModified) {
-          lastModified = stats.mtime;
-        }
-      } else {
-        status.sections[section] = {
-          exists: false,
-          completeness: 0,
-          metadata: {
-            ...standardMetadata,
-            title: localizedMetadata.title,
-            description: localizedMetadata.description
-          }
-        };
-      }
-    }
-
-    status.overallCompleteness = Math.floor(totalCompleteness / ARC42_SECTIONS.length);
-    status.lastModified = lastModified?.toISOString();
-
-    // Generate summary
-    const completedSections = Object.values(status.sections).filter(
-      (s) => (s as { completeness?: number }).completeness !== undefined && (s as { completeness: number }).completeness > 50
-    ).length;
-
+    const next = WRITING_ORDER.find(section => sections[section].state !== 'written');
     return {
       success: true,
-      message: `Documentation status: ${completedSections}/${ARC42_SECTIONS.length} sections have content (format: ${formatStrategy.name})`,
-      data: status,
+      message: `${progress.written ?? 0}/${ARC42_SECTIONS.length} sections written`,
+      data: {
+        projectName: config.projectName,
+        workspaceRoot: root,
+        language: config.language,
+        format: config.format,
+        progress,
+        sections,
+        ...(full && { arc42Template: getArc42ReferenceString(config.language) }),
+        ...(config.problem && { warnings: [config.problem] })
+      },
       nextSteps: [
-        'Use generate-template to get section templates',
-        'Use update-section to add content',
-        'Focus on sections with low completeness'
+        next
+          ? `Continue with ${next} (${sections[next].state})`
+          : 'Review the documentation with arc42-check'
       ]
     };
-
   } catch (error: unknown) {
-    return {
-      success: false,
-      message: `Failed to check status: ${getErrorMessage(error)}`
-    };
+    return { success: false, message: `Failed to check status: ${getErrorMessage(error)}` };
   }
 }

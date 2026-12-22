@@ -60,7 +60,7 @@ function getIntroductionAndGoalsTemplate(): string {
 
 *目的*：定义对干系人最重要的前 3-5 个质量目标。
 
-// 基于 ISO 25010，优先考虑以下质量属性：
+// 基于 ISO 25010:2023，优先考虑以下质量属性：
 // 性能、安全性、可靠性、可维护性、可用性等。
 
 [options="header",cols="1,2,3"]
@@ -498,7 +498,7 @@ function getQualityRequirementsTemplate(): string {
 
 *目的*：具体的质量需求及用于评估的场景。
 
-== 质量树
+== 质量需求概述
 
 // 质量目标及其细化的可视化表示
 
@@ -715,7 +715,10 @@ generate-template(section: "01_introduction_and_goals", language: "ZH")
 * \`arc42-status\` - 检查文档状态
 * \`generate-template\` - 生成章节模板
 * \`update-section\` - 更新章节内容
+* \`edit-section\` - 修改章节的部分内容
+* \`add-decision\` - 添加架构决策（ADR）
 * \`get-section\` - 读取章节内容
+* \`arc42-check\` - 查找缺漏和矛盾
 * \`arc42-workflow-guide\` - 显示本指南
 
 == 资源

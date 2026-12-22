@@ -58,7 +58,7 @@ function getIntroductionAndGoalsTemplate(): string {
 
 **Doel**: De top 3 tot 5 kwaliteitseisen voor de architectuur, waarvan de vervulling bijzonder belangrijk is voor de belangrijkste stakeholders.
 
-<!-- Gebaseerd op ISO 25010, prioriteer kwaliteiten zoals: -->
+<!-- Gebaseerd op ISO 25010:2023, prioriteer kwaliteiten zoals: -->
 <!-- Prestaties, Beveiliging, Betrouwbaarheid, Onderhoudbaarheid, Bruikbaarheid, etc. -->
 
 | Prioriteit | Kwaliteitsdoel | Motivatie |
@@ -1012,7 +1012,10 @@ generate-template(section: "01_introduction_and_goals", language: "NL")
 - \`arc42-status\` - Documentatiestatus controleren
 - \`generate-template\` - Sectie-templates genereren
 - \`update-section\` - Sectie-inhoud bijwerken
+- \`edit-section\` - Delen van een sectie wijzigen
+- \`add-decision\` - Een architectuurbeslissing (ADR) toevoegen
 - \`get-section\` - Sectie-inhoud lezen
+- \`arc42-check\` - Hiaten en tegenstrijdigheden vinden
 - \`arc42-workflow-guide\` - Deze gids weergeven
 
 ## Resources
