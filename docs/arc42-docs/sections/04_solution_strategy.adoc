@@ -11,7 +11,7 @@
 | Modern JavaScript/TypeScript support, excellent async I/O, npm ecosystem
 
 | *Language*
-| TypeScript 5.7
+| TypeScript 7.1
 | Type safety, better tooling, self-documenting code
 
 | *Protocol*
