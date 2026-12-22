@@ -52,6 +52,37 @@ git tag v2.1.1
 git push origin v2.1.1
 ```
 
+The tag starts the CI workflow. When all checks have passed, its `publish` job publishes the package to npm.
+
+## Publishing to npm
+
+The `publish` job uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers): GitHub Actions proves its identity to npm with a short-lived OIDC token. No npm access token and no one-time password are needed, and npm adds a provenance statement to the package.
+
+### One-time setup
+
+On npmjs.com, open the package → **Settings** → **Trusted publishing**, choose **GitHub Actions**, and enter these values exactly:
+
+| Field | Value |
+|---|---|
+| Organization or user | `h2nguyen` |
+| Repository | `Arc42-Node-MCP-Server` |
+| Workflow filename | `ci.yml` |
+| Environment name | `npmjs.com` |
+| Allowed actions | allow `npm publish` (not selected by default) |
+
+> [!IMPORTANT]
+>
+> The entry expires if no publish succeeds within 2 days. Do the setup right before you push a release tag. If it has expired, delete the entry and create it again.
+
+After the first successful release:
+- Under **Settings** → **Publishing access**, select "Require two-factor authentication and disallow tokens"
+- Revoke the old npm access token, and delete the secret `NPMJS_COM_ACCESS_TOKEN` on GitHub
+
+### If publishing fails
+
+- `E404 Not Found` or `ENEEDAUTH`: the entry on npmjs.com is missing, has expired, or does not match the table above
+- After you fixed the entry, re-run the failed job. A new tag is not necessary
+
 ## Why Not Tag Inside the PR?
 
 Because:
