@@ -54,6 +54,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # The MCP contract tests run against dist/ and are skipped without it
+      - name: Build
+        run: npm run build
+
       - name: Run tests with coverage
         run: npm run test:coverage
 

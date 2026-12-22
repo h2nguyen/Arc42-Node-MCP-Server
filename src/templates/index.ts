@@ -15,7 +15,7 @@ import type { OutputFormatCode } from './formats/index.js';
 // Re-export arc42 reference information
 export {
   ARC42_REFERENCE,
-  Arc42Reference,
+  type Arc42Reference,
   getArc42ReferenceString,
   getArc42ReferenceMarkdown,
   getArc42ReferenceConfig,
