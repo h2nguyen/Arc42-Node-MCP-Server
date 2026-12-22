@@ -91,6 +91,7 @@ rectangle "Technical Context" {
     
     folder "vendor/arc42-template/" as Vendor {
         file "Version Info"
+        file "Help Texts"
     }
     
     Client <--> Server : STDIO\n(JSON-RPC)\nMCP Protocol
@@ -126,7 +127,7 @@ rectangle "Technical Context" {
 
 === MCP Tool Interface
 
-The server exposes 6 tools via the MCP protocol:
+The server exposes 9 tools via the MCP protocol. Every tool accepts an optional `targetFolder`:
 
 [cols="2,3,3", options="header"]
 |===
@@ -137,22 +138,34 @@ The server exposes 6 tools via the MCP protocol:
 | Workflow guidance (JSON)
 
 | `arc42-init`
-| `projectName`, `language?`, `format?`, `force?`, `targetFolder?`
+| `projectName`, `language?`, `format?`, `force?`
 | Initialization status (JSON)
 
 | `arc42-status`
-| `targetFolder?`
-| Status report (JSON)
+| `detail?`
+| State of each section (JSON)
 
 | `generate-template`
-| `section`, `language?`, `format?`
-| Section template (JSON)
+| `section`, `include?`, `language?`, `format?`
+| Section template and official guidance (JSON)
 
 | `update-section`
-| `section`, `content`, `mode?`, `targetFolder?`
-| Update confirmation (JSON)
+| `section`, `content`, `mode?`, `expectedRevision?`
+| Update confirmation with the new revision (JSON)
 
 | `get-section`
-| `section`, `targetFolder?`
-| Section content (JSON)
+| `section`
+| Section content and revision (JSON)
+
+| `edit-section`
+| `section`, `edits`
+| Edit confirmation with the new revision (JSON)
+
+| `add-decision`
+| `title`, `context`, `decision`, `positiveConsequences?`, `negativeConsequences?`, `alternatives?`, `status?`
+| Number of the new ADR (JSON)
+
+| `arc42-check`
+| `sections?`
+| Findings with section and line (JSON)
 |===

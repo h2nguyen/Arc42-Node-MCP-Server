@@ -80,14 +80,14 @@ SE --> S1
 | U-4
 | User tracks documentation progress
 | Information from status command
-| Shows % complete per section
+| Shows the state of each section
 |===
 
 *Scenario U-1 Detail:*
 ----
 Given: MCP client connects to arc42 server
 When: Client requests tool list
-Then: All 6 tools returned with clear descriptions
+Then: All 9 tools returned with clear descriptions
 And: AI can immediately use any tool
 ----
 
@@ -125,6 +125,16 @@ And: Time to ready workspace < 5 seconds
 | Server receives malformed input
 | Validation
 | Zod rejects with helpful message
+
+| R-5
+| 20 parallel appends to one section
+| Lost entries
+| 0
+
+| R-6
+| A section changed since the agent read it
+| Behavior
+| Refuse the write when `expectedRevision` is given, otherwise keep a backup
 |===
 
 *Scenario R-1 Detail:*

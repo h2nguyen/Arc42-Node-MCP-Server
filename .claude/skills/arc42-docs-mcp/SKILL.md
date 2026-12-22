@@ -1,129 +1,55 @@
 ---
 name: arc42-docs
 description: Use this skill when the user asks to "create architecture documentation", "document the architecture", "arc42", "initialize arc42", "update architecture docs", discusses architecture documentation, or wants to document system design decisions, quality requirements, deployment views, building blocks, or any of the 12 arc42 sections. Also use when the user mentions ADRs (Architecture Decision Records) in the context of arc42.
-version: 2.1.0
+version: 3.0.0
 ---
 
 # Arc42 Architecture Documentation Skill
 
-Guide for using the `arc42-mcp-server` MCP server to create and maintain architecture documentation following the proven [arc42 template](https://arc42.org/). The server provides 6 tools, supports 11 languages and 2 output formats (AsciiDoc, Markdown).
+Guide for using the `arc42-mcp-server` MCP server to create and maintain architecture documentation following the proven [arc42 template](https://arc42.org/). The server provides 9 tools, supports 11 languages and 2 output formats (AsciiDoc, Markdown).
 
 ## Prerequisites
 
 The `arc42-mcp-server` MCP server must be configured and running. See [setup instructions](references/setup.md) for installation and configuration.
 
-**Compatibility:** This skill (v2.1.0) targets `@h2nguyen/arc42-node-mcp-server` **>= 2.3.0**. On older server versions the tools still work, but the `md`/`adoc` format aliases are only accepted by `arc42-init` — use the full codes `markdown`/`asciidoc` there.
+**Compatibility:** This skill describes the server release after 2.3.1 with 9 tools. If `edit-section`, `add-decision`, and `arc42-check` are missing, the server is older: use `update-section` with `mode: "append"` for ADRs, and pass `language` and `format` to `generate-template` explicitly.
 
 ---
 
-## Workflow: Starting Fresh
+## Workflow
 
-1. **Load the guide** → `arc42-workflow-guide` — understand the full arc42 structure and what belongs in each section
-2. **Initialize workspace** → `arc42-init` — creates directory structure with all 12 section files, config.yaml, and README
-3. **Check status** → `arc42-status` — see current progress, completeness percentage, and which sections need work
-4. **Generate template** → `generate-template` — get the detailed structure and guidance for a specific section before writing
-5. **Write content** → `update-section` — write or append content to a section
-6. **Review content** → `get-section` — read back existing content with metadata (word count, last modified)
+1. **Look at the state** → `arc42-status`. It shows whether a workspace exists, its language and format, and which sections are written
+2. **No workspace yet** → agree on language and format with the user, then `arc42-init`
+3. **Get structure and guidance** → `generate-template` for the section you want to write
+4. **Collect facts** from the code base, and ask the user for what the code does not show, above all the reasons
+5. **Write** → `update-section` for a whole section, `edit-section` for changes, `add-decision` for ADRs
+6. **Review** → `arc42-check`, then compare the statements with the code yourself
 
-## Workflow: Existing Documentation
-
-1. **Check status** → `arc42-status` — assess current state and identify gaps
-2. **Read sections** → `get-section` — review what's already documented
-3. **Generate template** → `generate-template` — understand expected structure for incomplete sections
-4. **Update sections** → `update-section` — fill gaps or improve existing content
+`arc42-workflow-guide` explains the 12 sections and the order in more detail. Call it once if you are not familiar with arc42.
 
 ---
 
 ## Tool Reference
 
-### 1. arc42-workflow-guide
+All tools accept `targetFolder`: the absolute path of the folder that contains `arc42-docs/`. It is only needed for projects other than the server default. Unknown parameters are rejected.
 
-Load the comprehensive arc42 documentation workflow guide. **Always call this first** when starting a new documentation effort — it explains what information belongs in each section.
+| Tool | Parameters | Use it to |
+|------|------------|-----------|
+| `arc42-status` | `detail?`: `concise` (default), `full` | See language, format, and the state of each section. `full` adds titles, revisions, and open points |
+| `arc42-init` | `projectName`, `language?`, `format?`, `force?` | Create the workspace, once per project |
+| `arc42-workflow-guide` | `language?`, `format?` | Read the overview of sections, order, and best practices |
+| `generate-template` | `section`, `include?`: `all` (default), `template`, `guidance`; `language?`, `format?` | Get the structure of a section and the official arc42 guidance |
+| `get-section` | `section` | Read a section and its `revision` |
+| `update-section` | `section`, `content`, `mode?`: `replace` (default), `append`; `expectedRevision?` | Write a whole section, or add to its end |
+| `edit-section` | `section`, `edits`: `[{ oldText, newText }]` | Replace exact text. Each `oldText` must occur exactly once, so no revision is needed |
+| `add-decision` | `title`, `context`, `decision`, `positiveConsequences?`, `negativeConsequences?`, `alternatives?`, `status?` | Add an ADR. The server assigns the number and writes localized headings |
+| `arc42-check` | `sections?` | Find gaps and contradictions |
 
-| Parameter  | Type | Required | Default      | Description                                                                      |
-|------------|------|----------|--------------|----------------------------------------------------------------------------------|
-| `language` | enum | No       | `"EN"`       | Language code: `EN`, `DE`, `ES`, `FR`, `IT`, `NL`, `PT`, `RU`, `CZ`, `UKR`, `ZH` |
-| `format`   | enum | No       | `"asciidoc"` | Output format: `asciidoc` (or `adoc`), `markdown` (or `md`)                      |
+Language and format come from the workspace. Pass `language` or `format` to `generate-template` only to look at another variant.
 
-**Returns:** Complete workflow guide text with section explanations, available languages, supported formats, and workspace root path.
+**States of a section:** `missing`, `empty` (only a heading), `template` (template text without own content), `in-progress` (open placeholders or missing parts), `written`. The state describes the structure, not whether the content is correct.
 
-### 2. arc42-init
-
-Initialize the arc42 documentation workspace. Creates `arc42-docs/` directory with all 12 section files, `config.yaml`, README, and a main documentation file.
-
-| Parameter      | Type    | Required | Default        | Description                                                        |
-|----------------|---------|----------|----------------|--------------------------------------------------------------------|
-| `projectName`  | string  | **Yes**  | —              | Name of the project being documented                               |
-| `language`     | enum    | No       | `"EN"`         | Language code (see above)                                          |
-| `format`       | enum    | No       | `"asciidoc"`   | Output format: `asciidoc`/`adoc` or `markdown`/`md`                |
-| `force`        | boolean | No       | `false`        | Force re-initialization even if workspace already exists           |
-| `targetFolder` | string  | No       | server default | Absolute path to target folder where `arc42-docs/` will be created |
-
-**Returns:** Workspace root path, sections created count, config (including arc42 template reference version, date, and commit SHA).
-
-**Warning:** `force: true` overwrites ALL section files with fresh templates — existing content is lost. Confirm with the user and suggest backing up `arc42-docs/` first (see [Example 7](references/examples.md)).
-
-**Created structure:**
-
-```
-<targetFolder>/arc42-docs/
-├── README.adoc (or README.md)
-├── arc42-documentation.adoc (or .md)
-├── config.yaml
-├── sections/
-│   ├── 01_introduction_and_goals.adoc (or .md)
-│   ├── 02_architecture_constraints.adoc (or .md)
-│   └── ... (all 12 sections)
-└── images/
-```
-
-### 3. arc42-status
-
-Check documentation completion status. Shows per-section progress with word counts, completeness percentages, and overall progress.
-
-| Parameter      | Type   | Required | Default        | Description                                      |
-|----------------|--------|----------|----------------|--------------------------------------------------|
-| `targetFolder` | string | No       | server default | Absolute path to folder containing `arc42-docs/` |
-
-**Returns:** Project name, initialized state, language and format info, arc42 template reference version, per-section status (exists, word count, completeness 0-100%, last modified), and overall completeness percentage.
-
-### 4. generate-template
-
-Generate a detailed template for a specific section. **Always use this before writing content** — it provides the expected structure, subsections, and guidance for what information to include.
-
-| Parameter  | Type | Required | Default      | Description                                         |
-|------------|------|----------|--------------|-----------------------------------------------------|
-| `section`  | enum | **Yes**  | —            | Section ID (see section reference below)            |
-| `language` | enum | No       | `"EN"`       | Language code                                       |
-| `format`   | enum | No       | `"asciidoc"` | Output format: `asciidoc`/`adoc` or `markdown`/`md` |
-
-**Returns:** Complete template content with guidance, section metadata (title, description, order), format details.
-
-### 5. update-section
-
-Write content to a specific section. Format is auto-detected from existing files or `config.yaml`.
-
-| Parameter      | Type   | Required | Default        | Description                                                 |
-|----------------|--------|----------|----------------|-------------------------------------------------------------|
-| `section`      | enum   | **Yes**  | —              | Section ID (see section reference below)                    |
-| `content`      | string | **Yes**  | —              | The content to write to the section                         |
-| `mode`         | enum   | No       | `"replace"`    | `"replace"` overwrites, `"append"` adds to existing content |
-| `targetFolder` | string | No       | server default | Absolute path to folder containing `arc42-docs/`            |
-
-**Returns:** Section title, file path, detected format, word count, and write mode used.
-
-**Important:** Use `mode: "append"` when adding ADRs (Section 9) or adding incremental content to avoid overwriting existing entries.
-
-### 6. get-section
-
-Read content from a specific section, including metadata.
-
-| Parameter      | Type   | Required | Default        | Description                                      |
-|----------------|--------|----------|----------------|--------------------------------------------------|
-| `section`      | enum   | **Yes**  | —              | Section ID (see section reference below)         |
-| `targetFolder` | string | No       | server default | Absolute path to folder containing `arc42-docs/` |
-
-**Returns:** Section content, language, format, title, description, and file metadata (path, last modified timestamp, word count, file size in bytes).
+**Overwriting:** `arc42-init` with `force: true` starts over with empty sections. The previous files move to `arc42-docs/.backup/`. Only use it when the user explicitly asks for it.
 
 ---
 
@@ -140,7 +66,7 @@ Read content from a specific section, including metadata.
 | 7  | `07_deployment_view`          | Deployment View          | Infrastructure, deployment diagrams, node mapping                 |
 | 8  | `08_concepts`                 | Cross-cutting Concepts   | Security, persistence, logging, error handling patterns           |
 | 9  | `09_architecture_decisions`   | Architecture Decisions   | ADRs with context, decision, status, and consequences             |
-| 10 | `10_quality_requirements`     | Quality Requirements     | Quality tree, quality scenarios                                   |
+| 10 | `10_quality_requirements`     | Quality Requirements     | Quality requirements, quality scenarios                           |
 | 11 | `11_technical_risks`          | Risks and Technical Debt | Known risks, technical debt items                                 |
 | 12 | `12_glossary`                 | Glossary                 | Domain terms and definitions                                      |
 
@@ -167,10 +93,16 @@ Start with the most impactful sections. You do NOT need to document all 12 secti
 
 ### Before Writing Any Section
 
-1. **Generate the template first** — call `generate-template` for the section to understand the expected structure and subsections
-2. **Ask clarifying questions** — never assume project details; ask the user about their specific context, technologies, and decisions
-3. **Check existing content** — call `get-section` to see if there's already content to build upon
-4. **Respect the configured format** — call `arc42-status` to check whether the project uses AsciiDoc or Markdown, then write content in that format
+1. **Read the guidance** with `generate-template`
+2. **Ask clarifying questions**: never assume project details. Ask about context, technologies, and reasons
+3. **Read existing content** with `get-section` and keep the `revision`
+4. **Write in the language and format of the workspace**
+5. **Leave no template text behind**: replace every placeholder and example value, and delete parts that do not apply
+
+### Changing Existing Sections
+
+- Prefer `edit-section`: it changes only what you name and leaves the rest as it is
+- When you replace a whole section, pass the `revision` as `expectedRevision`. If the server refuses, someone else changed the section: read it again, merge, and retry
 
 ### Content Quality
 
@@ -182,9 +114,10 @@ Start with the most impactful sections. You do NOT need to document all 12 secti
 
 ### ADR Best Practices (Section 9)
 
-- **Always use `mode: "append"`** when adding new ADRs to avoid overwriting existing ones
-- **Always call `get-section` first** to read existing ADRs and determine the next ADR number
-- **Follow a consistent ADR structure**: Title with number, Status, Context, Decision, Consequences (positive and negative)
+- **Use `add-decision`** for new ADRs. Do not number them yourself
+- **State the reasons**: context, alternatives with the reason against them, and also the negative consequences
+- **Use `status: "proposed"`** (default) until the user confirms the decision
+- **Do not rewrite an accepted ADR** when the decision changes: add a new one and set the old one to superseded with `edit-section`
 
 ### Using Tool Responses
 
@@ -196,7 +129,7 @@ Every tool response includes:
 Successful responses additionally include:
 
 - `data` — structured response data (varies by tool)
-- `nextSteps` — array of suggested follow-up actions; use these to guide the user on what to do next
+- `nextSteps` — suggested follow-up actions
 
 On failure, follow the recovery guidance in `message` instead of retrying the same call.
 
@@ -204,7 +137,7 @@ On failure, follow the recovery guidance in `message` instead of retrying the sa
 
 ## Multi-Language Support
 
-11 languages are supported. Set the language during `arc42-init`; it persists in `config.yaml` and applies to all subsequent operations.
+11 languages are supported. Set the language during `arc42-init`; it is stored in `config.yaml`, and all tools follow it.
 
 | Code | Language | Code  | Language   |
 |------|----------|-------|------------|
@@ -222,7 +155,7 @@ On failure, follow the recovery guidance in `message` instead of retrying the sa
 | **AsciiDoc** (default) | `asciidoc`, `adoc` | `.adoc`   | Professional docs — supports includes, admonitions, cross-references, TOC generation |
 | **Markdown**           | `markdown`, `md`   | `.md`     | Simplicity — widely supported, GitHub/GitLab rendering                               |
 
-Set the format during `arc42-init`. The `update-section` tool auto-detects the format from existing files or `config.yaml`. Format aliases (`md`/`adoc`) are accepted anywhere a format parameter is used.
+Set the format during `arc42-init`. All tools follow the format of the workspace. Format aliases (`md`/`adoc`) are accepted anywhere a format parameter is used.
 
 ---
 
@@ -232,7 +165,7 @@ See [references/examples.md](references/examples.md) for detailed usage examples
 
 - Starting a new project from scratch
 - Documenting a specific section (e.g., deployment view)
-- Adding Architecture Decision Records (ADRs) with proper append mode
+- Adding Architecture Decision Records (ADRs)
 - Documenting cross-cutting concepts
 - Multi-language documentation
 - Reviewing and improving existing documentation

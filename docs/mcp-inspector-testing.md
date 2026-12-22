@@ -85,7 +85,7 @@ http://localhost:6274/?MCP_PROXY_AUTH_TOKEN=<your-session-token>
 
 > **Important**: Use the full URL with the auth token shown in the terminal. The token is required for authentication.
 
-The inspector will automatically connect to the arc42 MCP server, and you'll see the six tools available.
+The inspector will automatically connect to the arc42 MCP server, and you'll see the nine tools available.
 
 ## Option 2: Using Docker Compose
 
@@ -127,7 +127,7 @@ Click **Connect** to start the server.
 
 > ⚠️ Do NOT use your local machine paths like `/Users/yourname/...` - these don't exist inside the Docker container. The paths `/app/dist/index.js` and `/project` are mounted inside the container.
 
-Once connected, you'll see the six arc42 tools available in the "Tools" tab.
+Once connected, you'll see the nine arc42 tools available in the "Tools" tab.
 
 ## Option 3: Manual Configuration in MCP Inspector UI
 
@@ -222,7 +222,7 @@ Once connected, you'll see the arc42 MCP Server tools in the Inspector. Here's h
 1. Run `arc42-init` first (if not already done)
 2. Click on `arc42-status`
 3. Click "Run Tool"
-4. Verify you see completion percentage and section status
+4. Verify you see the state of each section
 
 **Optional**: Test with `targetFolder` to check status in a specific directory:
 ```json
@@ -290,7 +290,7 @@ Once connected, you'll see the arc42 MCP Server tools in the Inspector. Here's h
 **Test**:
 1. Run `arc42-init` first
 2. Run `update-section` with content
-3. Run `arc42-status` to see updated completion
+3. Run `arc42-status` to see the new state of the section
 4. Check the file in `test-project/arc42-docs/sections/01_introduction_and_goals.md`
 
 ### 6. get-section
@@ -315,7 +315,47 @@ Once connected, you'll see the arc42 MCP Server tools in the Inspector. Here's h
 **Test**:
 1. Run `arc42-init` first
 2. Run `get-section` with a section name
-3. Verify you receive the content of the section file
+3. Verify you receive the content of the section file and its revision
+
+### 7. edit-section
+
+**Purpose**: Replace exact text in a section
+
+**Parameters**:
+```json
+{
+  "section": "01_introduction_and_goals",
+  "edits": [{ "oldText": "This is my project overview.", "newText": "The shop sells books." }]
+}
+```
+
+**Test**:
+1. Run it once and verify that only this text changed
+2. Run it again and verify the error: the text no longer exists
+
+### 8. add-decision
+
+**Purpose**: Add an architecture decision record
+
+**Parameters**:
+```json
+{
+  "title": "Use PostgreSQL",
+  "context": "Orders need transactions.",
+  "decision": "We store orders in PostgreSQL.",
+  "positiveConsequences": ["ACID transactions"]
+}
+```
+
+**Test**: Run it twice and verify the numbers ADR-001 and ADR-002
+
+### 9. arc42-check
+
+**Purpose**: Find gaps and contradictions
+
+**Parameters**: `{}`
+
+**Test**: Verify that it reports the sections you have not written yet
 
 ## Complete Test Workflow
 
@@ -331,18 +371,21 @@ Follow this sequence to fully test the MCP server:
    → Verify: Success, directories created
    ↓
 4. Run: arc42-status
-   → Verify: 0% completion, all sections listed
+   → Verify: all 12 sections listed as "empty"
    ↓
 5. Run: generate-template { "section": "01_introduction_and_goals" }
-   → Verify: Template content returned
+   → Verify: Template and guidance returned
    ↓
 6. Run: update-section { "section": "01_introduction_and_goals", "content": "...", "mode": "replace" }
    → Verify: Success, file updated
    ↓
 7. Run: arc42-status
-   → Verify: Increased completion percentage
+   → Verify: State of the section changed
    ↓
 8. Repeat steps 5-7 for other sections
+   ↓
+9. Run: arc42-check
+   → Verify: Findings only for what is still open
 ```
 
 ## Troubleshooting

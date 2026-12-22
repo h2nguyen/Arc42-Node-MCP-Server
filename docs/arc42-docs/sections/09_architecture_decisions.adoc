@@ -555,3 +555,96 @@ createdAt: "2024-01-15"
 * (+) `arc42-status` displays configured format
 * (+) File operations use correct extensions automatically
 * (-) Existing workspaces without format field default to AsciiDoc
+
+== ADR-015: Locks, Revisions, and Backups for Section Files
+
+=== Status
+
+Proposed (Date: 2026-12-22)
+
+=== Context
+
+Agents call tools in parallel, and several MCP clients can run their own server process on the same workspace. People edit the same files. Without coordination, parallel writes overwrote each other: of 10 parallel appends to one section, 2 survived. An agent also overwrote changes that a person had made after the agent read the section.
+
+=== Decision
+
+All tools access the documentation files through `src/workspace.ts`. Writes hold a lock per section, check it again before they replace the file, and replace it in one step. `get-section` returns a revision, a hash of the content; `update-section` refuses to write if the given `expectedRevision` does not match. Without a revision, a copy of the previous content goes to `.backup/`.
+
+=== Consequences
+
+*Positive:*
+
+* Parallel writes keep all entries, also across server processes
+* An agent learns that a section changed instead of overwriting it
+* Overwritten content can be restored without Git
+
+*Negative:*
+
+* Editors do not know the lock files, so a manual save during a write can still win
+* `expectedRevision` is optional, so agents can skip the check; then only the backup protects the content
+* Backups accumulate until somebody deletes them
+
+=== Alternatives Considered
+
+* *Queue within the server process only*: does not help when two clients run their own server process
+* *Mandatory `expectedRevision`*: would make the first write of a section cumbersome and break existing prompts
+
+== ADR-016: MCP SDK v2
+
+=== Status
+
+Accepted (Date: 2026-12-22)
+
+=== Context
+
+The server used version 1 of the MCP TypeScript SDK. The protocol revision 2026-07-28 is served by version 2, which is split into packages for server and client and expects schemas with JSON Schema support, such as Zod 4.
+
+=== Decision
+
+Use `@modelcontextprotocol/server` 2.x with `serveStdio`, and Zod 4. The server answers clients of the 2025 revisions and of 2026-07-28. The client package is a development dependency for contract tests over stdio.
+
+=== Consequences
+
+*Positive:*
+
+* Existing clients keep working, and new clients get the current protocol
+* Tools declare output schemas and return structured content
+* Fewer transitive dependencies
+
+*Negative:*
+
+* Each protocol revision needs its own contract test
+
+=== Alternatives Considered
+
+* *Stay on version 1*: only speaks the older protocol revisions
+
+== ADR-017: Official Help Texts as Generated Files
+
+=== Status
+
+Accepted (Date: 2026-12-22)
+
+=== Context
+
+The arc42 template contains help texts that explain what belongs into each section. The submodule from ADR-004 holds them in 11 languages, but the npm package does not contain the submodule, and the server only used its version number.
+
+=== Decision
+
+`scripts/generate-arc42-help.ts` converts the help texts of all languages to Markdown and writes them to `src/templates/arc42-help/`, together with the template versions. `generate-template` returns them as guidance next to the template.
+
+=== Consequences
+
+*Positive:*
+
+* Agents get the official guidance in the language of the workspace, also from the npm package
+* `npm run check:arc42-help` fails when the files do not match the submodule
+
+*Negative:*
+
+* After an update of the submodule, the files must be generated again
+* The help texts are licensed under CC BY-SA 4.0, unlike the code
+
+=== Alternatives Considered
+
+* *Ship the submodule in the npm package*: adds images and build files that the server does not need, and requires AsciiDoc parsing at runtime

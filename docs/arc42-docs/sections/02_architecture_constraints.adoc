@@ -84,7 +84,7 @@
 | Use Zod for runtime type validation of tool inputs
 
 | *arc42 Structure*
-| Documentation follows arc42 template 9.0 structure
+| Documentation follows the arc42 template structure
 |===
 
 == 2.4 Dependencies
@@ -95,25 +95,17 @@
 |===
 | Package | Version | Purpose
 
-| `@modelcontextprotocol/sdk`
-| ^1.24.3
+| `@modelcontextprotocol/server`
+| ^2.6.0
 | MCP server implementation
 
 | `zod`
-| ^3.25.36
-| Schema validation for tool inputs
+| ^4.6.7
+| Schemas for tool inputs and outputs
 
 | `yaml`
 | ^2.3.4
 | YAML configuration file handling
-
-| `gray-matter`
-| ^4.0.3
-| Markdown frontmatter parsing
-
-| `chokidar`
-| ^3.5.3
-| File system watching for hot-reload
 |===
 
 === Development Dependencies
@@ -127,8 +119,12 @@
 | TypeScript compiler
 
 | `vitest`
-| ^4.0.15
+| ^4.1.11
 | Test framework
+
+| `@modelcontextprotocol/client`
+| ^2.6.0
+| Contract tests over stdio
 
 | `tsx`
 | ^4.7.0

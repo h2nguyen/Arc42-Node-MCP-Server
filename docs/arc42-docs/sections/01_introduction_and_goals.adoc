@@ -27,7 +27,7 @@ The *Arc42 Node MCP Server* is a Model Context Protocol (MCP) server that enable
 | Must
 
 | FR-5
-| Track documentation progress and completeness
+| Show the state of each section
 | Must
 
 | FR-6
@@ -45,6 +45,18 @@ The *Arc42 Node MCP Server* is a Model Context Protocol (MCP) server that enable
 | FR-9
 | Multi-language template support (11 languages)
 | Should
+
+| FR-10
+| Record architecture decisions with consecutive numbers
+| Should
+
+| FR-11
+| Find gaps and contradictions in the documentation
+| Should
+
+| FR-12
+| Never lose content through parallel or conflicting writes
+| Must
 |===
 
 === Background
