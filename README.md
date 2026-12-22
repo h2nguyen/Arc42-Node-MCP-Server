@@ -511,7 +511,7 @@ update-section {
 
 Without `expectedRevision`, replacing written content keeps a copy of the previous version in `arc42-docs/.backup/sections/`. The server never deletes backups, and the folder ignores itself in Git.
 
-The tools do not write to files that are read-only or not encoded in UTF-8. They also refuse links in `arc42-docs/` that lead out of the project, because a cloned project may contain links that somebody else placed there.
+The tools do not write to files that are read-only or not encoded in UTF-8. They also refuse to work when `arc42-docs/` or something they use in it is a link that leads out of the project, because a cloned project may contain links that somebody else placed there. For documentation in another place, pass its folder as `targetFolder`.
 
 ### edit-section
 Replace exact text in a section without sending the whole section.

@@ -41,7 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Unused dependencies `chokidar` and `gray-matter`
 
 ### Security
-- The tools refuse to work with sections, `config.yaml`, or backup folders that are links to a place outside the project. Links inside the project and a linked `arc42-docs` folder still work
+- The tools refuse to work when the `arc42-docs` folder or a file or folder they use in it is a link to a place outside the project. Links inside the project still work. For documentation in another place, pass its folder as `targetFolder`
 - `npm audit` reports no vulnerabilities (before: 11, of which 2 critical). An installation contains 5 dependency packages instead of 120
 
 ## [2.3.1] - 2026-07-29

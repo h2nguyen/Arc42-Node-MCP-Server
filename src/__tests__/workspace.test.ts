@@ -201,15 +201,59 @@ describe('workspace', () => {
       expect(readFileSync(target, 'utf-8')).toBe('theirs');
     });
 
-    it('works when the whole workspace is a link', async () => {
-      renameSync(context.workspaceRoot, join(outside, 'docs'));
-      symlinkSync(join(outside, 'docs'), context.workspaceRoot);
+    it('refuses a workspace folder that is such a link, but accepts its real location', async () => {
+      const real = join(outside, 'arc42-docs');
+      rmSync(real, { recursive: true, force: true });
+      renameSync(context.workspaceRoot, real);
+      symlinkSync(real, context.workspaceRoot);
+      const write = (args: object) => updateSectionHandler({ section: SECTION, content: 'new', ...args }, context);
+
+      for (const args of [{}, { targetFolder: context.projectPath }, { targetFolder: context.workspaceRoot }]) {
+        const refused = await write(args);
+        expect(refused.success).toBe(false);
+        expect(refused.message).toContain('targetFolder');
+      }
+      expect(readFileSync(join(real, 'sections', `${SECTION}.md`), 'utf-8')).toBe('More terms.');
+
+      expect((await write({ targetFolder: outside })).success).toBe(true);
+      expect(readFileSync(join(real, 'sections', `${SECTION}.md`), 'utf-8')).toBe('new');
+    });
+
+    it('does not create a workspace behind such a link', async () => {
+      const target = join(outside, 'other-project');
+      mkdirSync(target);
+      writeFileSync(join(target, 'README.md'), 'theirs');
+      rmSync(context.workspaceRoot, { recursive: true });
+      symlinkSync(target, context.workspaceRoot);
+
+      const result = await arc42InitHandler({ projectName: 'New', format: 'markdown' }, context);
+
+      expect(result.success).toBe(false);
+      expect(readdirSync(target)).toEqual(['README.md']);
+      expect(readFileSync(join(target, 'README.md'), 'utf-8')).toBe('theirs');
+    });
+
+    it.each(['', 'sections', 'images', '.backup', 'config.yaml', `sections/${SECTION}.md`])(
+      'creates nothing outside when the target of the link "%s" does not exist', async name => {
+        const before = readdirSync(outside);
+        rmSync(file(name), { recursive: true });
+        symlinkSync(join(outside, 'missing'), file(name));
+
+        await updateSectionHandler({ section: SECTION, content: 'new' }, context);
+        await arc42InitHandler({ projectName: 'New', format: 'markdown', force: true }, context);
+
+        expect(readdirSync(outside)).toEqual(before);
+      });
+
+    it('works when the workspace is a link inside the project', async () => {
+      mkdirSync(join(context.projectPath, 'docs'));
+      renameSync(context.workspaceRoot, join(context.projectPath, 'docs', 'architecture'));
+      symlinkSync(join('docs', 'architecture'), context.workspaceRoot);
 
       const result = await updateSectionHandler({ section: SECTION, content: 'new' }, context);
 
       expect(result.success).toBe(true);
       expect(existsSync(result.data.backupPath)).toBe(true);
-      expect(readFileSync(join(outside, 'docs', 'sections', `${SECTION}.md`), 'utf-8')).toBe('new');
     });
   });
 });

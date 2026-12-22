@@ -90,7 +90,9 @@ export function locateWorkspace(context: ToolContext, targetFolder?: string): Re
   if (!escape) return located;
   return failure(
     `${escape.path} is a link to ${escape.target}, which is outside the project, so nothing was read or written. ` +
-    'Ask the user to replace the link with a file or folder of the project.'
+    (escape.path === located.value.root
+      ? `If the user wants to work there, pass the folder that contains the real ${WORKSPACE_DIR} folder as targetFolder.`
+      : 'Ask the user to replace the link with a file or folder of the project.')
   );
 }
 
@@ -99,12 +101,13 @@ export function locateWorkspace(context: ToolContext, targetFolder?: string): Re
  * this check they would lead the tools to any file the user can access.
  */
 function findLinkOutside({ projectPath, root }: WorkspaceLocation): { path: string; target: string } | undefined {
-  const allowed = [projectPath, root].filter(path => existsSync(path)).map(path => realpathSync.native(path));
-  for (const name of ['sections', 'images', BACKUP_DIR, join(BACKUP_DIR, 'sections'), ...GENERATED_FILES]) {
+  if (!existsSync(projectPath)) return undefined;
+  const project = realpathSync.native(projectPath);
+  for (const name of ['', 'sections', 'images', BACKUP_DIR, join(BACKUP_DIR, 'sections'), ...GENERATED_FILES]) {
     const path = join(root, name);
     if (!existsSync(path)) continue;
     const target = realpathSync.native(path);
-    if (!allowed.some(base => isInside(base, target))) return { path, target };
+    if (!isInside(project, target)) return { path, target };
   }
   return undefined;
 }
