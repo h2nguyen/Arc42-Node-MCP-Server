@@ -3,10 +3,14 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { chmodSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'fs';
+import {
+  chmodSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync
+} from 'fs';
 import { join } from 'path';
 import { parse } from 'yaml';
+import { arc42CheckHandler } from '../tools/arc42-check.js';
 import { arc42InitHandler } from '../tools/arc42-init.js';
+import { arc42StatusHandler } from '../tools/arc42-status.js';
 import { arc42WorkflowGuideHandler } from '../tools/arc42-workflow-guide.js';
 import { generateTemplateHandler } from '../tools/generate-template.js';
 import { getSectionHandler } from '../tools/get-section.js';
@@ -134,5 +138,78 @@ describe('workspace', () => {
     expect(readFileSync(target, 'utf-8')).toBe('new');
     expect(statSync(target).mode & 0o777).toBe(0o640);
     expect(readdirSync(context.projectPath).sort()).toEqual(['arc42-docs', 'shared.md']);
+  });
+
+  // A cloned project may contain links that somebody else placed there.
+  describe('links that leave the project', () => {
+    let outside: string;
+    let cleanupOutside: () => void;
+
+    beforeEach(async () => {
+      const other = createTestContext();
+      outside = other.context.projectPath;
+      cleanupOutside = other.cleanup;
+      await arc42InitHandler({ projectName: 'Shop', format: 'markdown' }, context);
+      await updateSectionHandler({ section: SECTION, content: 'Terms.' }, context);
+      await updateSectionHandler({ section: SECTION, content: 'More terms.' }, context);
+    });
+
+    afterEach(() => cleanupOutside());
+
+    it.each([
+      `sections/${SECTION}.md`, `sections/${SECTION}.adoc`, 'config.yaml', 'README.md', 'arc42-documentation.md',
+      'sections', 'images', '.backup', '.backup/sections'
+    ])('refuses to work with %s as such a link', async name => {
+      const target = join(outside, 'target');
+      if (/\.\w+$/.test(name) && name !== '.backup') writeFileSync(target, 'projectName: secret');
+      else {
+        mkdirSync(target);
+        writeFileSync(join(target, '.gitignore'), 'secret');
+        writeFileSync(join(target, `${SECTION}.md`), 'secret');
+      }
+      const snapshot = () => readdirSync(outside, { recursive: true, withFileTypes: true })
+        .map(entry => [entry.name, entry.isFile() ? readFileSync(join(entry.parentPath, entry.name), 'utf-8') : '']);
+      const before = snapshot();
+      rmSync(file(name), { recursive: true, force: true });
+      symlinkSync(target, file(name));
+
+      const results = await Promise.all([
+        getSectionHandler({ section: SECTION }, context),
+        arc42StatusHandler({}, context),
+        arc42CheckHandler({}, context),
+        generateTemplateHandler({ section: SECTION }, context),
+        updateSectionHandler({ section: SECTION, content: 'new' }, context),
+        arc42InitHandler({ projectName: 'New', force: true }, context)
+      ]);
+
+      for (const result of results) {
+        expect(result.success).toBe(false);
+        expect(result.message).toContain(file(name));
+        expect(JSON.stringify(result)).not.toContain('secret');
+      }
+      expect(snapshot()).toEqual(before);
+    });
+
+    it('does not write through a linked .gitignore in the backup folder', async () => {
+      const target = join(outside, 'target');
+      writeFileSync(target, 'theirs');
+      rmSync(file('.backup', '.gitignore'));
+      symlinkSync(target, file('.backup', '.gitignore'));
+
+      expect((await updateSectionHandler({ section: SECTION, content: 'new' }, context)).success).toBe(true);
+
+      expect(readFileSync(target, 'utf-8')).toBe('theirs');
+    });
+
+    it('works when the whole workspace is a link', async () => {
+      renameSync(context.workspaceRoot, join(outside, 'docs'));
+      symlinkSync(join(outside, 'docs'), context.workspaceRoot);
+
+      const result = await updateSectionHandler({ section: SECTION, content: 'new' }, context);
+
+      expect(result.success).toBe(true);
+      expect(existsSync(result.data.backupPath)).toBe(true);
+      expect(readFileSync(join(outside, 'docs', 'sections', `${SECTION}.md`), 'utf-8')).toBe('new');
+    });
   });
 });

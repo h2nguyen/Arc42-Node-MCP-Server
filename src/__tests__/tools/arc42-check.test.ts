@@ -95,6 +95,13 @@ describe('arc42-check', () => {
     expect(result.message).toContain('comparison with the code');
   });
 
+  it.each(['//cdn.example.com/a.png', '\\\\host\\share\\a.png', '%5C%5Chost%5Cshare%5Ca.png'])(
+    'does not look for the network address %s in the file system', async address => {
+      write('04_solution_strategy', `${COMPLETE['04_solution_strategy']}\n\n![Nodes](${address})\n`);
+
+      expect((await arc42CheckHandler({}, context)).data.findings).toEqual([]);
+    });
+
   // One planted defect per rule. The rule must report it, and nothing else may react.
   it.each<[string, Arc42Section, string, string, Partial<CheckFinding>]>([
     ['no-content', '02_architecture_constraints', 'We have to run in the EU.', '', {}],

@@ -473,6 +473,7 @@ Agents call tools in parallel, several server processes can use one workspace, a
 
 * *Locks*: a write holds a lock per section, within the process and as a lock file for other processes. The holder refreshes its lock, so a lock that gets old belongs to a crashed process and may be taken over. A process that lost its lock notices this before it replaces the file, and writes nothing.
 * *Atomic writes*: content goes to a temporary file that replaces the section in one step. Read-only files and files that are not encoded in UTF-8 are refused.
+* *Links*: `locateWorkspace` refuses a workspace whose files or folders are links to a place outside the project. A cloned project could otherwise lead the tools to any file of the user.
 * *Revisions*: `get-section` returns a hash of the content. `update-section` refuses to write if `expectedRevision` does not match.
 * *Backups*: replacing written content without a revision keeps the previous version in `.backup/sections/`. `arc42-init` with `force` copies all previous files to `.backup/`, replaces them one by one, and writes `config.yaml` last, so an interruption leaves no gaps. If it is interrupted, `arc42-status` names the folder with the previous files. The server never deletes backups.
 

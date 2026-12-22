@@ -115,6 +115,8 @@ function checkLinks(workspace: Workspace, { section, path, content, format }: Lo
       // Links with a scheme, anchors, and AsciiDoc attributes are not files.
       if (!file || /^[a-z][a-z\d+.-]*:/i.test(file) || file.includes('{')) continue;
       const name = decodeURIComponentSafe(file);
+      // A network address. On Windows, looking for it would sign in to that server.
+      if (/^[\\/]{2}/.test(name)) continue;
       const candidates = isAbsolute(name)
         ? [name]
         : [dirname(path), join(workspace.root, 'images'), workspace.root].map(base => join(base, name));

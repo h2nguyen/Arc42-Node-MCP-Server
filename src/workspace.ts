@@ -4,11 +4,11 @@
  */
 
 import { createHash, randomUUID } from 'crypto';
-import { existsSync, readdirSync, readFileSync } from 'fs';
+import { existsSync, readdirSync, readFileSync, realpathSync } from 'fs';
 import {
   access, chmod, constants, copyFile, link, mkdir, open, readFile, realpath, rename, rm, stat, utimes, writeFile
 } from 'fs/promises';
-import { basename, dirname, extname, isAbsolute, join } from 'path';
+import { basename, dirname, extname, isAbsolute, join, relative, sep } from 'path';
 import { parse as parseYaml } from 'yaml';
 import {
   DEFAULT_OUTPUT_FORMAT,
@@ -55,6 +55,12 @@ export interface SectionFile {
   format: OutputFormatCode;
 }
 
+interface WorkspaceLocation {
+  projectPath: string;
+  /** The workspace folder; it may not exist yet */
+  root: string;
+}
+
 export type Result<T> = { ok: true; value: T } | { ok: false; response: ToolResponse };
 
 const FORMATS: ReadonlyArray<{ ext: string; format: OutputFormatCode }> = [
@@ -62,15 +68,53 @@ const FORMATS: ReadonlyArray<{ ext: string; format: OutputFormatCode }> = [
   { ext: '.md', format: 'markdown' }
 ];
 
+/** Files that arc42-init creates, relative to the workspace, in all formats. */
+const GENERATED_FILES = [
+  'config.yaml',
+  ...FORMATS.flatMap(({ ext }) => [
+    `README${ext}`,
+    `arc42-documentation${ext}`,
+    ...ARC42_SECTIONS.map(section => join('sections', section + ext))
+  ])
+];
+
 function failure(message: string): { ok: false; response: ToolResponse } {
   return { ok: false, response: { success: false, message } };
 }
 
 /** Locate the workspace directory for an optional targetFolder. */
-export function locateWorkspace(
-  context: ToolContext,
-  targetFolder?: string
-): Result<{ projectPath: string; root: string }> {
+export function locateWorkspace(context: ToolContext, targetFolder?: string): Result<WorkspaceLocation> {
+  const located = resolveLocation(context, targetFolder);
+  if (!located.ok) return located;
+  const escape = findLinkOutside(located.value);
+  if (!escape) return located;
+  return failure(
+    `${escape.path} is a link to ${escape.target}, which is outside the project, so nothing was read or written. ` +
+    'Ask the user to replace the link with a file or folder of the project.'
+  );
+}
+
+/**
+ * A cloned project may contain links that somebody else placed there. Without
+ * this check they would lead the tools to any file the user can access.
+ */
+function findLinkOutside({ projectPath, root }: WorkspaceLocation): { path: string; target: string } | undefined {
+  const allowed = [projectPath, root].filter(path => existsSync(path)).map(path => realpathSync.native(path));
+  for (const name of ['sections', 'images', BACKUP_DIR, join(BACKUP_DIR, 'sections'), ...GENERATED_FILES]) {
+    const path = join(root, name);
+    if (!existsSync(path)) continue;
+    const target = realpathSync.native(path);
+    if (!allowed.some(base => isInside(base, target))) return { path, target };
+  }
+  return undefined;
+}
+
+function isInside(base: string, path: string): boolean {
+  const route = relative(base, path);
+  return route !== '..' && !route.startsWith(`..${sep}`) && !isAbsolute(route);
+}
+
+function resolveLocation(context: ToolContext, targetFolder?: string): Result<WorkspaceLocation> {
   if (!targetFolder) {
     return { ok: true, value: { projectPath: context.projectPath, root: context.workspaceRoot } };
   }
@@ -432,7 +476,10 @@ export async function writeFileAtomic(
 async function backupDirectory(root: string, ...parts: string[]): Promise<string> {
   const base = join(root, BACKUP_DIR);
   await mkdir(base, { recursive: true });
-  await writeFile(join(base, '.gitignore'), '*\n');
+  // The flag keeps an existing file and does not follow a link.
+  await writeFile(join(base, '.gitignore'), '*\n', { flag: 'wx' }).catch((error: NodeJS.ErrnoException) => {
+    if (error.code !== 'EEXIST') throw error;
+  });
   const directory = join(base, ...parts);
   await mkdir(directory, { recursive: true });
   return directory;
@@ -461,14 +508,7 @@ export interface WorkspaceBackup {
  * are replaced, so an interrupted re-initialization leaves no gaps.
  */
 export async function backupWorkspace(root: string): Promise<WorkspaceBackup | undefined> {
-  const files = [
-    'config.yaml',
-    ...FORMATS.flatMap(({ ext }) => [
-      `README${ext}`,
-      `arc42-documentation${ext}`,
-      ...ARC42_SECTIONS.map(section => join('sections', section + ext))
-    ])
-  ].filter(name => existsSync(join(root, name)));
+  const files = GENERATED_FILES.filter(name => existsSync(join(root, name)));
   if (files.length === 0) return undefined;
 
   // Find out before the first change whether all files can be replaced.
