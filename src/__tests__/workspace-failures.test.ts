@@ -4,7 +4,7 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from 'fs';
+import { existsSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import type { ToolContext } from '../types.js';
 import { createTestContext } from './fixtures/test-helpers.js';
@@ -197,9 +197,13 @@ describe('interrupted writes', () => {
       hooks.beforeRename = undefined;
       writeFileSync(lock, 'faster process');
     };
+    let claimed: string | undefined;
+    hooks.afterRename = target => {
+      if (target.startsWith(`${lock}.`)) claimed ??= target;
+    };
 
     const pending = updateSectionHandler({ section: GOALS, mode: 'append', content: 'Late.' }, context);
-    await new Promise(resolve => setTimeout(resolve, 200));
+    await expect.poll(() => claimed !== undefined && !existsSync(claimed), { timeout: 8_000 }).toBe(true);
 
     expect(readFileSync(lock, 'utf-8')).toBe('faster process');
     rmSync(lock);
@@ -216,7 +220,7 @@ describe('interrupted writes', () => {
       const longAgo = new Date(Date.now() - 60_000);
       utimesSync(lock, longAgo, longAgo);
       vi.advanceTimersByTime(5_000);
-      await expect.poll(() => Date.now() - statSync(lock).mtimeMs).toBeLessThan(5_000);
+      await expect.poll(() => Date.now() - statSync(lock).mtimeMs, { timeout: 8_000 }).toBeLessThan(5_000);
     });
   });
 });
