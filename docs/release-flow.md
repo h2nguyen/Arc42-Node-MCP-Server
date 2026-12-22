@@ -60,7 +60,7 @@ The `publish` job uses [npm trusted publishing](https://docs.npmjs.com/trusted-p
 
 ### One-time setup
 
-On npmjs.com, open the package → **Settings** → **Trusted publishing**, choose **GitHub Actions**, and enter these values exactly:
+On npmjs.com, sign in as a maintainer, open the page of the package (not your account settings), and choose the **Settings** tab. In the section **Trusted Publisher**, choose **GitHub Actions** and enter these values exactly:
 
 | Field | Value |
 |---|---|
@@ -69,6 +69,14 @@ On npmjs.com, open the package → **Settings** → **Trusted publishing**, choo
 | Workflow filename | `ci.yml` |
 | Environment name | `npmjs.com` |
 | Allowed actions | allow `npm publish` (not selected by default) |
+
+Or create the same entry on your computer. This needs npm 11.15 or later and two-factor authentication on your npm account:
+
+```bash
+npm login
+npm trust github @h2nguyen/arc42-node-mcp-server --repo h2nguyen/Arc42-Node-MCP-Server --file ci.yml --env npmjs.com --allow-publish
+npm trust list @h2nguyen/arc42-node-mcp-server
+```
 
 > [!IMPORTANT]
 >
