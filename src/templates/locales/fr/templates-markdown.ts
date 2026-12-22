@@ -58,7 +58,7 @@ function getIntroductionAndGoalsTemplate(): string {
 
 **Objectif**: Les trois à cinq principaux objectifs de qualité pour l'architecture dont la réalisation est de la plus haute importance pour les principales parties prenantes.
 
-<!-- Basé sur ISO 25010, priorisez les qualités telles que : -->
+<!-- Basé sur ISO 25010:2023, priorisez les qualités telles que : -->
 <!-- Performance, Sécurité, Fiabilité, Maintenabilité, Utilisabilité, etc. -->
 
 | Priorité | Objectif de Qualité | Motivation |
@@ -695,7 +695,7 @@ function getQualityRequirementsTemplate(): string {
 
 **Objectif**: Définit les exigences de qualité avec des scénarios concrets.
 
-## Arbre de Qualité
+## Exigences de qualité - Vue d'ensemble
 
 ### Objectifs de Qualité de Haut Niveau
 
@@ -1012,7 +1012,10 @@ generate-template(section: "01_introduction_and_goals", language: "FR")
 - \`arc42-status\` - Vérifier le statut de la documentation
 - \`generate-template\` - Générer les templates de section
 - \`update-section\` - Mettre à jour le contenu des sections
+- \`edit-section\` - Modifier des parties d'une section
+- \`add-decision\` - Ajouter une décision d'architecture (ADR)
 - \`get-section\` - Lire le contenu des sections
+- \`arc42-check\` - Trouver les lacunes et les contradictions
 - \`arc42-workflow-guide\` - Afficher ce guide
 
 ## Ressources

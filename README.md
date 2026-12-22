@@ -6,7 +6,7 @@ A Model Context Protocol (MCP) server that helps you create comprehensive archit
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue.svg)](https://www.typescriptlang.org/)
-[![MCP](https://img.shields.io/badge/MCP-1.24-green.svg)](https://modelcontextprotocol.io/)
+[![MCP](https://img.shields.io/badge/MCP-2026--07--28-green.svg)](https://modelcontextprotocol.io/)
 
 ## Table of Content
 
@@ -30,8 +30,11 @@ A Model Context Protocol (MCP) server that helps you create comprehensive archit
   * [arc42-init](#arc42-init)
   * [arc42-status](#arc42-status)
   * [generate-template](#generate-template)
-  * [update-section](#update-section)
   * [get-section](#get-section)
+  * [update-section](#update-section)
+  * [edit-section](#edit-section)
+  * [add-decision](#add-decision)
+  * [arc42-check](#arc42-check)
 * [🌍 Multi-Language Support](#-multi-language-support)
   * [Supported Languages](#supported-languages)
   * [Using Languages](#using-languages)
@@ -87,13 +90,14 @@ A Model Context Protocol (MCP) server that helps you create comprehensive archit
 This MCP server brings arc42 to the age of AI-assisted development, allowing you to:
 - 🤖 Generate architecture documentation with AI assistance
 - 📊 Follow the proven structure across twelve well-defined sections
-- ✅ Track documentation progress and completeness
+- 📖 Work with the official arc42 help texts in 11 languages
+- ✅ See which sections are written, and find gaps and contradictions
 - 🔄 Maintain consistent, up-to-date architecture docs
 - 🌍 Share knowledge across worldwide development teams
 
 ### arc42 Template Reference
 
-This MCP server dynamically reads version information from the **arc42 template git submodule** at runtime.
+The help texts and version information come from the official arc42 template, which is included as a **git submodule**. The npm package contains them in generated form.
 
 | Property       | Value                                                           |
 |----------------|-----------------------------------------------------------------|
@@ -114,22 +118,24 @@ npm run show:arc42-version
 This project uses a **dynamic version loading approach**:
 - **Git submodule** (`vendor/arc42-template`) provides the upstream template
 - **Version info is read dynamically** from `vendor/arc42-template/EN/version.properties` at runtime
-- **No hardcoded values** - the version always reflects the checked-out submodule state
+- **Help texts and fallback versions are generated** from the submodule into `src/templates/arc42-help/`
 
 To update to the latest arc42 template version:
 
 ```bash
-# Update submodule and display new version
+# Update submodule, regenerate the help texts, and display the new version
 npm run update:arc42
 
 # Or manually:
 npm run submodule:update       # Pull latest from upstream
+npm run generate:arc42-help    # Regenerate src/templates/arc42-help/
+npm run check:arc42-help       # Fails if the generated files are outdated
 npm run show:arc42-version     # Display new version info
 
 # Review and test
 npm test                       # Ensure tests pass
 git diff                       # Review changes
-git add vendor/arc42-template  # Stage submodule update
+git add vendor/arc42-template src/templates/arc42-help
 ```
 
 For contributors cloning the repo, initialize the submodule:
@@ -140,7 +146,7 @@ git clone --recurse-submodules https://github.com/h2nguyen/Arc42-Node-MCP-Server
 npm run submodule:init
 ```
 
-> **Note for npm package users**: The submodule is not included in the npm package. Fallback values are used when the submodule is unavailable.
+> **Note for npm package users**: The submodule is not included in the npm package. The generated files provide the same help texts and version information.
 
 ## 🚀 Quick Start
 
@@ -240,7 +246,10 @@ Add to your Cline MCP settings file (`~/.cline/data/settings/cline_mcp_settings.
         "arc42-status",
         "update-section",
         "generate-template",
-        "get-section"
+        "get-section",
+        "edit-section",
+        "add-decision",
+        "arc42-check"
       ]
     }
   }
@@ -271,7 +280,10 @@ Add to your Cline MCP settings file (`~/.cline/data/settings/cline_mcp_settings.
         "arc42-status",
         "update-section",
         "generate-template",
-        "get-section"
+        "get-section",
+        "edit-section",
+        "add-decision",
+        "arc42-check"
       ]
     }
   }
@@ -307,7 +319,10 @@ If Node.js is installed system-wide (not via NVM), you can use the simpler confi
         "arc42-status",
         "update-section",
         "generate-template",
-        "get-section"
+        "get-section",
+        "edit-section",
+        "add-decision",
+        "arc42-check"
       ]
     }
   }
@@ -334,7 +349,10 @@ If Node.js is installed system-wide (not via NVM), you can use the simpler confi
         "arc42-status",
         "update-section",
         "generate-template",
-        "get-section"
+        "get-section",
+        "edit-section",
+        "add-decision",
+        "arc42-check"
       ]
     }
   }
@@ -405,81 +423,133 @@ This is useful when:
 
 ### First Steps
 
-1. **Start with the guide**: Ask your AI assistant to run `arc42-workflow-guide`
-2. **Initialize documentation**: Use `arc42-init` with your project name
-3. **Check status**: Run `arc42-status` to see your progress
-4. **Generate templates**: Use `generate-template` for specific sections
-5. **Document iteratively**: Use `update-section` to add content
+1. **Initialize documentation**: Ask your AI assistant to run `arc42-init` with your project name
+2. **Get a template**: `generate-template` returns the structure and the official arc42 guidance of a section
+3. **Write**: `update-section` saves a section, `edit-section` changes parts of it, `add-decision` records an ADR
+4. **Look at the state**: `arc42-status` shows which sections are written
+5. **Review**: `arc42-check` finds gaps and contradictions
 
 ## 🛠️ Available Tools
 
+Every tool returns `success`, `message`, and usually `data` and `nextSteps`, both as structured content and as JSON text. All tools accept an optional `targetFolder`: the absolute path of the folder that contains `arc42-docs/`.
+
 ### arc42-workflow-guide
-Load the complete arc42 documentation workflow guide with instructions for all 12 sections.
+Read the workflow guide: the 12 sections, the order to write them in, and best practices.
 
 ```typescript
 arc42-workflow-guide {
-  language?: "EN" | "DE" | "ES" | ...  // Optional: language code (default: EN)
-  format?: "asciidoc" | "markdown"     // Optional: output format (default: asciidoc)
+  language?: "EN" | "DE" | "ES" | ...  // Default: language of the workspace, otherwise EN
+  format?: "asciidoc" | "markdown"     // Default: format of the workspace, otherwise asciidoc
 }
 ```
 
 ### arc42-init
-Initialize arc42 documentation workspace for your project.
+Create the documentation workspace for your project.
 
 ```typescript
 arc42-init {
   projectName: "Your Project Name",
-  language?: "EN",       // Optional: language for templates (default: EN)
-  format?: "asciidoc",   // Optional: output format (default: asciidoc)
-  force?: false,         // Re-initialize even if exists
-  targetFolder?: "/path/to/project"  // Optional: specify target directory
+  language?: "EN",       // Default: EN
+  format?: "asciidoc",   // Default: asciidoc
+  force?: false          // Start over; the previous files move to arc42-docs/.backup/
 }
 ```
 
+With AsciiDoc, `arc42-documentation.adoc` includes all sections, so one Asciidoctor run renders the whole document.
+
 ### arc42-status
-Check the status of your documentation, including completion percentage and section details.
+See language, format, and the state of each section.
 
 ```typescript
 arc42-status {
-  targetFolder?: "/path/to/project"  // Optional: specify target directory
+  detail?: "concise" | "full"  // "full" adds titles, paths, revisions, and open points
 }
-// Returns: language info, format info, available languages/formats, and localized section titles
 ```
 
+| State         | Meaning                                                |
+|---------------|--------------------------------------------------------|
+| `missing`     | The file does not exist                                |
+| `empty`       | Only a heading, as created by `arc42-init`             |
+| `template`    | Template text without own content                      |
+| `in-progress` | Open placeholders, or parts that arc42 expects missing |
+| `written`     | Own content without open points                        |
+
+The state describes the structure. It does not say whether the content is correct.
+
 ### generate-template
-Generate a detailed template for any of the 12 arc42 sections.
+Get the structure of a section and the official arc42 guidance on what belongs into it.
 
 ```typescript
 generate-template {
   section: "01_introduction_and_goals" | "02_architecture_constraints" | ...,
-  language?: "EN" | "DE" | "ES" | ...  // Optional: language code (default: EN)
-  format?: "asciidoc" | "markdown"     // Optional: output format (default: asciidoc)
+  include?: "all" | "template" | "guidance",  // Default: all
+  language?: "EN" | "DE" | "ES" | ...,        // Default: language of the workspace
+  format?: "asciidoc" | "markdown"            // Default: format of the workspace
+}
+```
+
+### get-section
+Read a section with its revision and file metadata.
+
+```typescript
+get-section {
+  section: "01_introduction_and_goals"
 }
 ```
 
 ### update-section
-Update content in a specific arc42 section.
+Write a whole section, or add to its end.
 
 ```typescript
 update-section {
   section: "01_introduction_and_goals",
   content: "= Your AsciiDoc or Markdown content here",
-  mode?: "replace" | "append",       // Optional: write mode (default: replace); use "append" for ADRs
-  targetFolder?: "/path/to/project"  // Optional: specify target directory
+  mode?: "replace" | "append",  // Default: replace
+  expectedRevision?: "3f2a…"    // From get-section: refuses to write if the section changed since
 }
-// Note: Automatically detects format from existing file extension
 ```
 
-### get-section
-Read content from a specific arc42 section.
+Without `expectedRevision`, replacing written content keeps a copy of the previous version in `arc42-docs/.backup/sections/`. The server never deletes backups, and the folder ignores itself in Git.
+
+The tools do not write to files that are read-only or not encoded in UTF-8. They also refuse to work when `arc42-docs/` or something they use in it is a link that leads out of the project, because a cloned project may contain links that somebody else placed there. For documentation in another place, pass its folder as `targetFolder`.
+
+### edit-section
+Replace exact text in a section without sending the whole section.
 
 ```typescript
-get-section {
-  section: "01_introduction_and_goals",
-  targetFolder?: "/path/to/project"  // Optional: specify target directory
+edit-section {
+  section: "04_solution_strategy",
+  edits: [{ oldText: "We use Redis.", newText: "We use Valkey." }]
 }
-// Note: Supports both .md and .adoc file formats
 ```
+
+Each `oldText` must occur exactly once. Either all edits are applied or none.
+
+### add-decision
+Add an architecture decision record to section 9. The server assigns the next number and writes the headings in the language and format of the workspace.
+
+```typescript
+add-decision {
+  title: "Use PostgreSQL for order data",
+  context: "...",
+  decision: "...",
+  positiveConsequences?: ["..."],  // At least one consequence is required
+  negativeConsequences?: ["..."],
+  alternatives?: [{ name: "MongoDB", reason: "..." }],
+  status?: "proposed" | "accepted" | "deprecated" | "superseded"  // Default: proposed
+}
+```
+
+### arc42-check
+Find gaps and contradictions. The tool does not change files.
+
+```typescript
+arc42-check {
+  sections?: ["10_quality_requirements"]  // Default: all sections
+}
+```
+
+It reports missing and empty sections, open placeholders, example values left from a template, parts that arc42 expects, quality goals from section 1 that section 10 does not mention, incomplete or duplicate ADRs, broken links and images, markup of the wrong format, files that are not encoded in UTF-8, and sections that exist in both formats. It cannot tell whether the statements are true.
 
 ## 🌍 Multi-Language Support
 
@@ -540,7 +610,7 @@ format: asciidoc
 ```
 
 - `arc42-status` reads and displays the configured language
-- Templates and section titles are localized based on this setting
+- Templates, guidance, and section titles follow this setting, unless a tool call names another language
 - Language codes are case-insensitive (`de`, `DE`, `De` all work)
 
 ## 📄 Multi-Format Support
@@ -605,7 +675,8 @@ format: asciidoc
 ```
 
 - `arc42-status` reads and displays the configured format
-- `update-section` automatically detects file format from extension
+- Templates and the workflow guide follow this setting, unless a tool call names another format
+- `update-section` detects the format from the existing file
 - `get-section` supports both `.md` and `.adoc` files
 - Format codes are case-insensitive and support aliases (`adoc`, `ASCIIDOC`, `md` all work)
 
@@ -620,7 +691,7 @@ format: asciidoc
 7. **Deployment View** - Infrastructure and deployment
 8. **Cross-cutting Concepts** - Overall regulations and approaches
 9. **Architecture Decisions** - Important decisions (ADRs)
-10. **Quality Requirements** - Quality tree and scenarios
+10. **Quality Requirements** - Quality requirements and scenarios
 11. **Risks and Technical Debt** - Known problems and risks
 12. **Glossary** - Important terms
 
@@ -649,7 +720,6 @@ AI runs: update-section {
   section: "07_deployment_view",
   content: "..." 
 }
-AI runs: arc42-status
 ```
 
 ### Example 3: Add Architecture Decision
@@ -657,13 +727,18 @@ AI runs: arc42-status
 ```
 You: "Document why we chose PostgreSQL over MongoDB"
 
-AI runs: generate-template { section: "09_architecture_decisions" }
-AI creates ADR with context, decision, and consequences
-AI runs: update-section { 
-  section: "09_architecture_decisions",
-  content: "...",
-  mode: "append"
+AI asks for the reasons it cannot find in the code base
+AI runs: add-decision {
+  title: "Use PostgreSQL for order data",
+  context: "...",
+  decision: "...",
+  positiveConsequences: ["..."],
+  negativeConsequences: ["..."],
+  alternatives: [{ name: "MongoDB", reason: "..." }],
+  status: "accepted"
 }
+
+AI: "Recorded as ADR-004."
 ```
 
 ## 🏗️ Project Structure
@@ -674,7 +749,7 @@ After initialization, your project will have (`.adoc` with the default AsciiDoc 
 your-project/
 └── arc42-docs/
     ├── README.adoc                  # Getting started guide
-    ├── arc42-documentation.adoc     # Main combined document
+    ├── arc42-documentation.adoc     # Main document, includes all sections
     ├── config.yaml                  # Configuration
     ├── images/                      # Diagrams and images
     └── sections/                    # Individual section files
@@ -696,9 +771,9 @@ your-project/
 
 ### For AI Assistants
 
-1. **Always start with the guide**: Run `arc42-workflow-guide` to understand the structure
-2. **Check status regularly**: Use `arc42-status` to track progress
-3. **One section at a time**: Focus on completing one section before moving to the next
+1. **Start with the status**: `arc42-status` shows whether a workspace exists and what is missing
+2. **Read the guidance**: Run `generate-template` before writing a section for the first time
+3. **Pass the revision**: Give `update-section` the `expectedRevision` from `get-section`, so that changes by others are not lost
 4. **Use diagrams**: Generate Mermaid/PlantUML diagrams in the content
 5. **Ask clarifying questions**: Don't assume - ask the user for specific details
 
@@ -728,9 +803,9 @@ The skill is a structured knowledge package located at `.claude/skills/arc42-doc
 
 When present in a project, Claude automatically loads the skill and understands:
 
-- The correct **workflow order** for arc42 documentation (guide → init → status → template → write → review)
-- **All 6 MCP tools**, their parameters, and expected responses
-- **Best practices** such as always generating a template before writing, using append mode for ADRs, and asking clarifying questions before assuming project details
+- The correct **workflow order** for arc42 documentation (status → init → template → write → check)
+- **All 9 MCP tools**, their parameters, and expected responses
+- **Best practices** such as always generating a template before writing, recording ADRs with `add-decision`, and asking clarifying questions before assuming project details
 - The **recommended documentation order** (Section 1 → 3 → 4 → 5 → 9, then fill the remaining sections)
 
 ### Installing the Skill in Other Projects
@@ -773,10 +848,10 @@ Claude activates the arc42 skill when it detects any of the following in convers
 
 | Benefit                | Without Skill                                     | With Skill                                                                        |
 |------------------------|---------------------------------------------------|-----------------------------------------------------------------------------------|
-| **Workflow knowledge** | Must manually prompt Claude to follow arc42 order | Claude automatically follows guide → init → template → write workflow             |
+| **Workflow knowledge** | Must manually prompt Claude to follow arc42 order | Claude automatically follows status → init → template → write → check            |
 | **Tool usage**         | May call tools incorrectly or skip steps          | Calls the right tools with correct parameters in the right sequence               |
 | **Content quality**    | Generic documentation output                      | Generates templates first, asks clarifying questions, documents WHY not just WHAT |
-| **ADR handling**       | Risk of overwriting existing decisions            | Always reads existing ADRs first and uses append mode                             |
+| **ADR handling**       | Risk of overwriting existing decisions            | Uses `add-decision`, which assigns the number and keeps existing ADRs             |
 | **Format awareness**   | May mix AsciiDoc and Markdown syntax              | Checks `arc42-status` for configured format and writes consistently               |
 | **Multi-language**     | Defaults to English only                          | Respects configured language across all tool calls                                |
 | **Team consistency**   | Each developer gets different results             | Shared skill in version control ensures consistent documentation quality          |
@@ -839,10 +914,11 @@ npm run test:watch
 src/__tests__/
 ├── fixtures/
 │   └── test-helpers.ts     # Shared test utilities and constants
-├── templates/
-│   └── index.test.ts       # Tests for all twelve arc42 templates
-├── tools/
-│   └── arc42-init.test.ts  # Tests for the arc42-init tool
+├── integration/            # Contract tests against the built server over stdio
+├── templates/              # Templates, languages, formats, and help texts
+├── tools/                  # One file per tool, plus data-safety.test.ts (locks, revisions, backups)
+├── workspace.test.ts       # Configuration, location, and file choice
+├── workspace-failures.test.ts  # Interrupted writes and lost locks
 └── types.test.ts           # Tests for types and constants
 ```
 
@@ -852,10 +928,10 @@ The project enforces minimum coverage thresholds to maintain quality:
 
 | Metric     | Threshold |
 |------------|-----------|
-| Statements | 70%       |
-| Branches   | 60%       |
-| Functions  | 70%       |
-| Lines      | 70%       |
+| Statements | 80%       |
+| Branches   | 75%       |
+| Functions  | 90%       |
+| Lines      | 80%       |
 
 ### Test Categories
 

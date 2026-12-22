@@ -1,227 +1,157 @@
+import { mkdir, rm } from 'fs/promises';
+import { join } from 'path';
+import { stringify as stringifyYaml } from 'yaml';
 import { z } from 'zod';
-import { ToolContext, ToolResponse, resolveWorkspaceRoot, getErrorMessage } from '../types.js';
 import {
-  ARC42_REFERENCE,
-  getArc42ReferenceConfig,
-  templateProvider,
-  SUPPORTED_LANGUAGE_CODES,
-  isLanguageCode,
-  normalizeLanguageCode,
-  SUPPORTED_OUTPUT_FORMAT_CODES,
   DEFAULT_OUTPUT_FORMAT,
-  FORMAT_INPUT_VALUES,
+  getArc42ReferenceConfig,
+  getArc42ReferenceString,
+  normalizeOutputFormatCode,
   outputFormatFactory,
+  SUPPORTED_OUTPUT_FORMAT_CODES,
+  templateProvider,
+  type LanguageCode,
   type OutputFormatStrategy
 } from '../templates/index.js';
-import { mkdir, writeFile } from 'fs/promises';
-import { existsSync } from 'fs';
-import { join } from 'path';
-
-// Zod schema as the SINGLE SOURCE OF TRUTH for tool input
-const languageValues = SUPPORTED_LANGUAGE_CODES as unknown as [string, ...string[]];
-const formatValues = FORMAT_INPUT_VALUES as unknown as [string, ...string[]];
+import { ARC42_SECTIONS, getErrorMessage, type ToolContext, type ToolResponse } from '../types.js';
+import {
+  assertAllSectionLocks,
+  backupWorkspace,
+  canInitialize,
+  completeBackup,
+  DEFAULT_LANGUAGE,
+  locateWorkspace,
+  readConfig,
+  refreshBackup,
+  sectionStub,
+  withAllSectionLocks,
+  writeFileAtomic
+} from '../workspace.js';
+import { resolveLanguage } from './language.js';
+import { formatSchema, languageSchema, responseSchema, targetFolderSchema } from './schemas.js';
 
 export const arc42InitInputSchema = {
   projectName: z.string().describe('Name of the project being documented'),
-  force: z.boolean().optional().describe('Force re-initialization even if the workspace exists. WARNING: this overwrites ALL existing section files with fresh templates — existing content is lost. Confirm with the user first.'),
-  targetFolder: z.string().optional().describe('Optional: Absolute path to the target folder where arc42-docs will be created. If not provided, uses the default workspace configured at server startup.'),
-  language: z.enum(languageValues).optional().default('EN').describe('Language code for the documentation templates. Supported: EN (English), DE (German), ES (Spanish), FR (French), IT (Italian), NL (Dutch), PT (Portuguese), RU (Russian), CZ (Czech), UKR (Ukrainian), ZH (Chinese). Defaults to EN. Persisted in config.yaml and applied to all later operations.'),
-  format: z.enum(formatValues).optional().default(DEFAULT_OUTPUT_FORMAT).describe(`Output format for documentation files. Supported: markdown (alias: md), asciidoc (alias: adoc). Defaults to ${DEFAULT_OUTPUT_FORMAT}. Persisted in config.yaml and applied to all later operations.`)
+  language: languageSchema.optional().default(DEFAULT_LANGUAGE).describe(
+    'Language of the documentation: EN, DE, CZ (Czech), ES, FR, IT, NL, PT, RU, UKR (Ukrainian), ZH'
+  ),
+  format: formatSchema.optional().default(DEFAULT_OUTPUT_FORMAT).describe('markdown (md) or asciidoc (adoc)'),
+  force: z.boolean().optional().describe(
+    'Start over although a workspace exists. OVERWRITES all sections; the previous files move to a backup folder.'
+  ),
+  targetFolder: targetFolderSchema
 };
 
-export const arc42InitDescription = `Initialize the arc42 documentation workspace for a project.
+export const arc42InitDescription = `Initialize the arc42 documentation workspace: creates arc42-docs/ with 12 section files, config.yaml, a README, and a main document that combines the sections.
 
-This tool creates the arc42-docs/ directory with all 12 section template files, config.yaml (persisting the chosen language and format), a README, and a main documentation file.
+Run it once per project. Ask the user for language and format if they are not obvious, because all other tools follow this choice. If a workspace exists already, use arc42-status instead. Use force=true only if the user explicitly wants to start over: it OVERWRITES all sections and moves the previous files to arc42-docs/.backup/.`;
 
-Run this ONCE at the beginning of a documentation effort, after reading arc42-workflow-guide. If the workspace may already exist, check with arc42-status first — use update-section to write content, NOT re-initialization.
-
-WARNING: force=true re-initializes an existing workspace and OVERWRITES all section files with fresh templates; existing content is lost. Only use force=true when the user explicitly wants to start over, and suggest backing up arc42-docs/ first.
-
-You can optionally specify:
-- targetFolder: Create documentation in a specific directory instead of the default workspace
-- language: Language for templates (default: EN)
-- format: Output format - markdown or asciidoc (default: asciidoc)`;
+export const arc42InitOutputSchema = responseSchema({
+  workspaceRoot: z.string(),
+  projectName: z.string(),
+  language: z.string(),
+  format: z.enum(['markdown', 'asciidoc']),
+  sectionsCreated: z.number(),
+  arc42Template: z.string(),
+  backupPath: z.string().optional(),
+  warnings: z.array(z.string()).optional()
+});
 
 export async function arc42InitHandler(
   args: Record<string, unknown>,
   context: ToolContext
 ): Promise<ToolResponse> {
-  const projectNameArg = args.projectName;
-  const force = (args.force as boolean) ?? false;
-  const targetFolder = args.targetFolder as string | undefined;
-  const languageArg = (args.language as string) ?? 'EN';
-  const formatArg = (args.format as string) ?? DEFAULT_OUTPUT_FORMAT;
+  // A line break would split the document title and the headings built from it.
+  const projectName = typeof args.projectName === 'string' ? args.projectName.trim().replace(/\s+/g, ' ') : '';
+  if (!projectName) return { success: false, message: 'Project name is required' };
 
-  if (typeof projectNameArg !== 'string' || !projectNameArg) {
+  const language = resolveLanguage(args.language, DEFAULT_LANGUAGE);
+  if (typeof language !== 'string') return language;
+  const format = args.format === undefined ? DEFAULT_OUTPUT_FORMAT : normalizeOutputFormatCode(String(args.format));
+  if (!format) {
     return {
       success: false,
-      message: 'Project name is required'
+      message: `Invalid format: ${String(args.format)}. Supported formats: ${SUPPORTED_OUTPUT_FORMAT_CODES.join(', ')}`
     };
   }
+  const formatStrategy = outputFormatFactory.create(format);
 
-  // Validate and normalize language code
-  let language: string;
+  const located = locateWorkspace(context, args.targetFolder as string | undefined);
+  if (!located.ok) return located.response;
+  const { root } = located.value;
+  const sectionsDir = join(root, 'sections');
+  const alreadyExists = {
+    success: false,
+    message: `Workspace already exists at ${root}. See its state with arc42-status and write content with update-section. Use force=true only if the user explicitly wants to start over: it OVERWRITES all sections and moves the previous files to a backup.`
+  };
+  if (!args.force && !canInitialize(root)) return alreadyExists;
+
+  let backupPath: string | undefined;
   try {
-    const normalizedLanguage = normalizeLanguageCode(languageArg);
-    if (!isLanguageCode(normalizedLanguage)) {
-      return {
-        success: false,
-        message: `Unsupported language code: ${languageArg}. Supported languages: ${SUPPORTED_LANGUAGE_CODES.join(', ')}`
-      };
-    }
-    language = normalizedLanguage;
-  } catch {
-    return {
-      success: false,
-      message: `Invalid language code: ${languageArg}. Supported languages: ${SUPPORTED_LANGUAGE_CODES.join(', ')}`
-    };
-  }
+    return await withAllSectionLocks(sectionsDir, async () => {
+      // Another client may have created the workspace while this call waited.
+      if (!args.force && !canInitialize(root)) return alreadyExists;
+      await mkdir(join(root, 'images'), { recursive: true });
+      const backup = await backupWorkspace(root);
+      backupPath = backup?.path;
 
-  // Validate and get format strategy
-  let formatStrategy: OutputFormatStrategy;
-  try {
-    formatStrategy = outputFormatFactory.createWithFallback(formatArg);
-  } catch {
-    return {
-      success: false,
-      message: `Invalid format: ${formatArg}. Supported formats: ${SUPPORTED_OUTPUT_FORMAT_CODES.join(', ')}`
-    };
-  }
-
-  // Now TypeScript knows projectName is a string
-  const projectName: string = projectNameArg;
-
-  // Resolve workspace root - use targetFolder if provided, otherwise use context default
-  const { workspaceRoot } = resolveWorkspaceRoot(context, targetFolder);
-
-  // Check if workspace already exists
-  if (existsSync(workspaceRoot) && !force) {
-    return {
-      success: false,
-      message: `Workspace already exists at ${workspaceRoot}. Check its state with arc42-status and write content with update-section. Only re-run with force=true if the user explicitly wants to start over — force OVERWRITES all section files and existing content is lost.`
-    };
-  }
-
-  try {
-    // Create directories
-    await mkdir(workspaceRoot, { recursive: true });
-    await mkdir(join(workspaceRoot, 'sections'), { recursive: true });
-    await mkdir(join(workspaceRoot, 'images'), { recursive: true });
-
-    // Create configuration with arc42 template reference
-    const arc42Ref = getArc42ReferenceConfig();
-    const config = {
-      projectName,
-      version: '1.0.0',
-      created: new Date().toISOString(),
-      format: formatStrategy.code,
-      language: language,
-      // Include arc42 template reference info
-      ...arc42Ref
-    };
-
-    await writeFile(
-      join(workspaceRoot, 'config.yaml'),
-      `# arc42 Documentation Configuration
-projectName: ${projectName}
-version: ${config.version}
-created: ${config.created}
-format: ${config.format}
-language: ${language}
-
-# arc42 Template Reference
-# This documents which version of the arc42 template this documentation is based on.
-# Source: ${ARC42_REFERENCE.sourceRepo}
-arc42_template_version: ${ARC42_REFERENCE.version}
-arc42_template_date: ${ARC42_REFERENCE.date}
-arc42_template_commit: ${ARC42_REFERENCE.commitSha}
-`
-    );
-
-    // Create README with appropriate format
-    const readmeFilename = formatStrategy.getReadmeFilename();
-    await writeFile(
-      join(workspaceRoot, readmeFilename),
-      getReadmeContent(projectName, language, formatStrategy)
-    );
-
-    // Create main template file with appropriate format
-    const mainDocFilename = `arc42-documentation${formatStrategy.fileExtension}`;
-    await writeFile(
-      join(workspaceRoot, mainDocFilename),
-      getMainTemplateContent(projectName, language, formatStrategy)
-    );
-
-    // Create section files
-    const sections = [
-      '01_introduction_and_goals',
-      '02_architecture_constraints',
-      '03_context_and_scope',
-      '04_solution_strategy',
-      '05_building_block_view',
-      '06_runtime_view',
-      '07_deployment_view',
-      '08_concepts',
-      '09_architecture_decisions',
-      '10_quality_requirements',
-      '11_technical_risks',
-      '12_glossary'
-    ];
-
-    for (const section of sections) {
-      // Get localized section metadata
-      const metadata = templateProvider.getSectionMetadata(section as import('../types.js').Arc42Section, language);
-      const sectionFilename = formatStrategy.getSectionFilename(section);
-      const sectionContent = getSectionContent(metadata.title, metadata.description, formatStrategy);
-      await writeFile(
-        join(workspaceRoot, 'sections', sectionFilename),
-        sectionContent
-      );
-    }
-
-    return {
-      success: true,
-      message: `arc42 workspace initialized successfully for project: ${projectName} (language: ${language}, format: ${formatStrategy.name})`,
-      data: {
-        workspaceRoot,
+      const settings = stringifyYaml({
         projectName,
-        language,
-        format: formatStrategy.code,
-        sectionsCreated: sections.length,
-        config
-      },
-      nextSteps: [
-        'Check workspace status with: arc42-status',
-        'Generate section templates with: generate-template',
-        'Start with Section 1: Introduction and Goals',
-        'Read the workflow guide again if needed: arc42-workflow-guide'
-      ]
-    };
+        version: '1.0.0',
+        created: new Date().toISOString(),
+        format,
+        language
+      });
+      // The configuration comes last: until then, the old files stay in use.
+      const written = new Set<string>();
+      const beforeChange = async (name: string) => {
+        // This process may have been suspended, and another one may have written since.
+        await assertAllSectionLocks(sectionsDir);
+        if (backup) await refreshBackup(root, backup, name);
+      };
+      const write = async (name: string, content: string) => {
+        await writeFileAtomic(join(root, name), content, () => beforeChange(name));
+        written.add(name);
+      };
+      await write(formatStrategy.getReadmeFilename(), getReadmeContent(projectName, formatStrategy));
+      await write(
+        `arc42-documentation${formatStrategy.fileExtension}`,
+        getMainTemplateContent(projectName, language, formatStrategy)
+      );
+      for (const section of ARC42_SECTIONS) {
+        await write(join('sections', formatStrategy.getSectionFilename(section)), sectionStub(section, language, format));
+      }
+      await write(
+        'config.yaml',
+        `# arc42 Documentation Configuration\n${settings}\n# Version of the arc42 template this documentation is based on.\n${stringifyYaml(getArc42ReferenceConfig(language))}`
+      );
+      for (const name of backup?.files ?? []) {
+        if (written.has(name)) continue;
+        await beforeChange(name);
+        await rm(join(root, name));
+      }
+      if (backup) await completeBackup(backup);
+      const { problem } = readConfig(root);
 
+      return {
+        success: true,
+        message: `arc42 workspace initialized successfully for project: ${projectName} (language: ${language}, format: ${format})`,
+        data: {
+          workspaceRoot: root,
+          projectName,
+          language,
+          format,
+          sectionsCreated: ARC42_SECTIONS.length,
+          arc42Template: getArc42ReferenceString(language),
+          ...(backupPath && { backupPath }),
+          ...(problem && { warnings: [problem] })
+        },
+        nextSteps: ['Start with section 01_introduction_and_goals: get its template and guidance with generate-template']
+      };
+    });
   } catch (error: unknown) {
-    return {
-      success: false,
-      message: `Failed to initialize workspace: ${getErrorMessage(error)}`
-    };
-  }
-}
-
-/**
- * Generate section content using the format strategy
- */
-function getSectionContent(
-  title: string,
-  description: string,
-  formatStrategy: OutputFormatStrategy
-): string {
-  const heading = formatStrategy.formatHeading(title, 1);
-
-  if (formatStrategy.code === 'asciidoc') {
-    // AsciiDoc uses // for comments
-    return `${heading}\n\n// ${description}\n`;
-  } else {
-    // Markdown uses <!-- --> for comments
-    return `${heading}\n\n<!-- ${description} -->\n`;
+    const recovery = backupPath ? ` The workspace may be incomplete. All previous files are in ${backupPath}` : '';
+    return { success: false, message: `Failed to initialize workspace: ${getErrorMessage(error).replace(/\.$/, '')}.${recovery}` };
   }
 }
 
@@ -230,13 +160,11 @@ function getSectionContent(
  */
 function getReadmeContent(
   projectName: string,
-  _language: string,
   formatStrategy: OutputFormatStrategy
 ): string {
-  const name = projectName || 'Project';
   const ext = formatStrategy.fileExtension;
 
-  const heading = formatStrategy.formatHeading(`${name} - Architecture Documentation`, 1);
+  const heading = formatStrategy.formatHeading(`${projectName} - Architecture Documentation`, 1);
   const structureHeading = formatStrategy.formatHeading('Structure', 2);
   const sectionsHeading = formatStrategy.formatHeading('The 12 arc42 Sections', 2);
   const gettingStartedHeading = formatStrategy.formatHeading('Getting Started', 2);
@@ -260,7 +188,7 @@ function getReadmeContent(
     `${formatStrategy.formatBold('Deployment View')} - Infrastructure and deployment`,
     `${formatStrategy.formatBold('Cross-cutting Concepts')} - Overall regulations and approaches`,
     `${formatStrategy.formatBold('Architecture Decisions')} - Important decisions (ADRs)`,
-    `${formatStrategy.formatBold('Quality Requirements')} - Quality tree and scenarios`,
+    `${formatStrategy.formatBold('Quality Requirements')} - Quality requirements and scenarios`,
     `${formatStrategy.formatBold('Risks and Technical Debt')} - Known problems and risks`,
     `${formatStrategy.formatBold('Glossary')} - Important terms`
   ]);
@@ -275,7 +203,9 @@ function getReadmeContent(
   const toolsList = formatStrategy.formatUnorderedList([
     `Check status: ${formatStrategy.formatInlineCode('arc42-status')}`,
     `Generate templates: ${formatStrategy.formatInlineCode('generate-template')}`,
-    `Update sections: ${formatStrategy.formatInlineCode('update-section')}`
+    `Write and edit sections: ${formatStrategy.formatInlineCode('update-section')}, ${formatStrategy.formatInlineCode('edit-section')}`,
+    `Record decisions: ${formatStrategy.formatInlineCode('add-decision')}`,
+    `Find gaps: ${formatStrategy.formatInlineCode('arc42-check')}`
   ]);
 
   const resourcesList = formatStrategy.formatUnorderedList([
@@ -286,7 +216,7 @@ function getReadmeContent(
 
   return `${heading}
 
-This directory contains the architecture documentation for ${name}, following the arc42 template.
+This directory contains the architecture documentation for ${projectName}, following the arc42 template.
 
 ${structureHeading}
 
@@ -313,78 +243,65 @@ ${resourcesList}
 }
 
 /**
- * Generate main documentation content using the format strategy
+ * Generate the main document. In AsciiDoc it includes the sections, so that
+ * it renders as one document; Markdown has no include and gets a linked list.
  */
 function getMainTemplateContent(
   projectName: string,
-  language: string,
+  language: LanguageCode,
   formatStrategy: OutputFormatStrategy
 ): string {
   const date = new Date().toISOString().split('T')[0];
-
-  // Get localized section titles for table of contents
-  const sections = [
-    '01_introduction_and_goals',
-    '02_architecture_constraints',
-    '03_context_and_scope',
-    '04_solution_strategy',
-    '05_building_block_view',
-    '06_runtime_view',
-    '07_deployment_view',
-    '08_concepts',
-    '09_architecture_decisions',
-    '10_quality_requirements',
-    '11_technical_risks',
-    '12_glossary'
-  ] as const;
-
   const heading = formatStrategy.formatHeading(`${projectName} - Architecture Documentation`, 1);
-
-  // Build metadata section
-  let metadataSection: string;
-  if (formatStrategy.code === 'asciidoc') {
-    metadataSection = `:version: 1.0.0
-:date: ${date}
-:status: Draft
-:lang: ${language}`;
-  } else {
-    metadataSection = `${formatStrategy.formatBold('Version')}: 1.0.0
-${formatStrategy.formatBold('Date')}: ${date}
-${formatStrategy.formatBold('Status')}: Draft
-${formatStrategy.formatBold('Language')}: ${language}`;
-  }
-
-  // Build table of contents
-  const tocHeading = formatStrategy.formatHeading('Table of Contents', 2);
-  const tocEntries = sections.map((section, index) => {
-    const metadata = templateProvider.getSectionMetadata(section, language);
-    const sectionFile = `sections/${formatStrategy.getSectionFilename(section)}`;
-    return `${index + 1}. ${formatStrategy.formatLink(metadata.title, sectionFile)}`;
-  }).join('\n');
-
-  const aboutHeading = formatStrategy.formatHeading('About arc42', 2);
-
-  return `${heading}
-
-${metadataSection}
-
-${formatStrategy.formatHorizontalRule()}
-
-This document describes the architecture of ${projectName} following the arc42 template.
-
-${tocHeading}
-
-${tocEntries}
-
-${formatStrategy.formatHorizontalRule()}
-
-${aboutHeading}
+  const intro = `This document describes the architecture of ${projectName} following the arc42 template.`;
+  const about = `${formatStrategy.formatHeading('About arc42', 2)}
 
 arc42, the template for documentation of software and system architectures, was created by Dr. Gernot Starke and Dr. Peter Hruschka.
 
-${formatStrategy.formatBold('Template Reference')}: arc42 v${ARC42_REFERENCE.version} (${ARC42_REFERENCE.date})
-${formatStrategy.formatBold('Source')}: ${formatStrategy.formatLink(ARC42_REFERENCE.sourceRepo, ARC42_REFERENCE.sourceRepo)}
+${formatStrategy.formatBold('Template Reference')}: ${getArc42ReferenceString(language)}
 
 © We acknowledge that this document uses material from the arc42 architecture template, https://arc42.org. Created by Dr. Gernot Starke, Dr. Peter Hruschka and contributors.
 `;
+  const files = ARC42_SECTIONS.map(section => ({
+    title: templateProvider.getSectionMetadata(section, language).title,
+    path: `sections/${formatStrategy.getSectionFilename(section)}`
+  }));
+
+  if (formatStrategy.code === 'asciidoc') {
+    // Attributes only take effect directly below the title.
+    return `${heading}
+:version: 1.0.0
+:date: ${date}
+:status: Draft
+:lang: ${language.toLowerCase()}
+:toc: left
+:toc-title: Table of Contents
+:toclevels: 2
+:imagesdir: images
+
+${intro}
+
+${files.map(({ path }) => `include::${path}[leveloffset=+1]`).join('\n\n')}
+
+${about}`;
+  }
+
+  return `${heading}
+
+${formatStrategy.formatBold('Version')}: 1.0.0
+${formatStrategy.formatBold('Date')}: ${date}
+${formatStrategy.formatBold('Status')}: Draft
+${formatStrategy.formatBold('Language')}: ${language}
+
+${formatStrategy.formatHorizontalRule()}
+
+${intro}
+
+${formatStrategy.formatHeading('Table of Contents', 2)}
+
+${files.map(({ title, path }, index) => `${index + 1}. ${formatStrategy.formatLink(title, path)}`).join('\n')}
+
+${formatStrategy.formatHorizontalRule()}
+
+${about}`;
 }

@@ -30,11 +30,7 @@ describe('arc42-workflow-guide', () => {
     it('should have optional language parameter with enum values', () => {
       expect(arc42WorkflowGuideInputSchema.language).toBeDefined();
       expect(arc42WorkflowGuideInputSchema.language.isOptional()).toBe(true);
-      // Check the enum values - schema is ZodDefault<ZodOptional<ZodEnum>>
-      // Navigate through: default -> optional -> enum
-      const optionalType = arc42WorkflowGuideInputSchema.language._def.innerType;
-      const enumType = optionalType._def.innerType;
-      const languageOptions = enumType._def.values;
+      const languageOptions = arc42WorkflowGuideInputSchema.language.unwrap().options;
       expect(languageOptions).toContain('EN');
       expect(languageOptions).toContain('DE');
     });
@@ -162,7 +158,7 @@ describe('arc42-workflow-guide', () => {
 
         // Assert
         expect(result.success).toBe(true);
-        expect(result.data.language.code).toBe('EN');
+        expect(result.data.language).toBe('EN');
       });
 
       it('should accept valid language code', async () => {
@@ -171,7 +167,7 @@ describe('arc42-workflow-guide', () => {
 
         // Assert
         expect(result.success).toBe(true);
-        expect(result.data.language.code).toBe('DE');
+        expect(result.data.language).toBe('DE');
         expect(result.message).toContain('DE');
       });
 
@@ -192,7 +188,7 @@ describe('arc42-workflow-guide', () => {
 
         // Assert
         expect(result.success).toBe(true);
-        expect(result.data.language.code).toBe('DE');
+        expect(result.data.language).toBe('DE');
       });
 
       it('should reject invalid language code', async () => {
@@ -204,27 +200,6 @@ describe('arc42-workflow-guide', () => {
         expect(result.message).toContain('Supported languages');
       });
 
-      it('should include available languages in response', async () => {
-        // Arrange & Act
-        const result = await arc42WorkflowGuideHandler({}, context);
-
-        // Assert
-        expect(result.success).toBe(true);
-        expect(result.data.availableLanguages).toBeDefined();
-        expect(Array.isArray(result.data.availableLanguages)).toBe(true);
-        expect(result.data.availableLanguages.length).toBe(11);
-      });
-
-      it('should include language name and native name', async () => {
-        // Arrange & Act
-        const result = await arc42WorkflowGuideHandler({ language: 'DE' }, context);
-
-        // Assert
-        expect(result.success).toBe(true);
-        expect(result.data.language.name).toBe('German');
-        expect(result.data.language.nativeName).toBe('Deutsch');
-      });
-
       it.each(['EN', 'DE', 'ES', 'FR', 'IT', 'NL', 'PT', 'RU', 'CZ', 'UKR', 'ZH'])(
         'should return guide in %s language',
         async (langCode) => {
@@ -233,7 +208,7 @@ describe('arc42-workflow-guide', () => {
 
           // Assert
           expect(result.success).toBe(true);
-          expect(result.data.language.code).toBe(langCode);
+          expect(result.data.language).toBe(langCode);
           expect(result.data.guide).toBeDefined();
           expect((result.data.guide as string).length).toBeGreaterThan(100);
         }
@@ -306,34 +281,13 @@ describe('arc42-workflow-guide', () => {
         expect(guide).toMatch(/^=/);
       });
 
-      it('should include supported formats in response', async () => {
-        // Arrange & Act
-        const result = await arc42WorkflowGuideHandler({}, context);
-
-        // Assert
-        expect(result.success).toBe(true);
-        expect(result.data.supportedFormats).toBeDefined();
-        expect(Array.isArray(result.data.supportedFormats)).toBe(true);
-        expect(result.data.supportedFormats).toContain('markdown');
-        expect(result.data.supportedFormats).toContain('asciidoc');
-      });
-
-      it('should include default format in response', async () => {
-        // Arrange & Act
-        const result = await arc42WorkflowGuideHandler({}, context);
-
-        // Assert
-        expect(result.success).toBe(true);
-        expect(result.data.defaultFormat).toBe('asciidoc');
-      });
-
       it('should work with both language and format parameters', async () => {
         // Arrange & Act
         const result = await arc42WorkflowGuideHandler({ language: 'DE', format: 'markdown' }, context);
 
         // Assert
         expect(result.success).toBe(true);
-        expect(result.data.language.code).toBe('DE');
+        expect(result.data.language).toBe('DE');
         expect(result.data.format).toBe('markdown');
         expect(result.message).toContain('DE');
         expect(result.message).toContain('markdown');

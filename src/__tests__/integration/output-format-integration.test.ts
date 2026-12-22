@@ -90,8 +90,7 @@ describe('Output Format Integration', () => {
       const result = await arc42StatusHandler({}, context);
 
       expect(result.success).toBe(true);
-      expect(result.data.format.code).toBe('asciidoc');
-      expect(result.data.format.name).toBe('AsciiDoc');
+      expect(result.data.format).toBe('asciidoc');
     });
   });
 
@@ -157,8 +156,7 @@ describe('Output Format Integration', () => {
       const result = await arc42StatusHandler({}, context);
 
       expect(result.success).toBe(true);
-      expect(result.data.format.code).toBe('markdown');
-      expect(result.data.format.name).toBe('Markdown');
+      expect(result.data.format).toBe('markdown');
     });
   });
 
@@ -243,8 +241,7 @@ describe('Output Format Integration', () => {
 
       expect(result.success).toBe(true);
       expect(result.data.format).toBe('asciidoc');
-      expect(result.data.formatName).toBe('AsciiDoc');
-      expect(result.data.fileExtension).toBe('.adoc');
+      expect(result.data.template).toMatch(/^= /);
     });
 
     it('should default to AsciiDoc format in template generation', async () => {
@@ -270,7 +267,7 @@ describe('Output Format Integration', () => {
       // 2. Check status
       const statusResult = await arc42StatusHandler({}, context);
       expect(statusResult.success).toBe(true);
-      expect(statusResult.data.format.code).toBe('asciidoc');
+      expect(statusResult.data.format).toBe('asciidoc');
 
       // 3. Get a section
       const getResult = await getSectionHandler({
@@ -305,7 +302,7 @@ describe('Output Format Integration', () => {
       // 2. Check status
       const statusResult = await arc42StatusHandler({}, context);
       expect(statusResult.success).toBe(true);
-      expect(statusResult.data.format.code).toBe('markdown');
+      expect(statusResult.data.format).toBe('markdown');
 
       // 3. Get a section
       const getResult = await getSectionHandler({

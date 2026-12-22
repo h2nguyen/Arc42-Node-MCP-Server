@@ -89,7 +89,7 @@ We require Node.js 24+. If this version reaches EOL or users can't upgrade, it c
 === R-3: Dependency Vulnerabilities
 
 *Description:*
-Runtime dependencies (zod, yaml, gray-matter) may have security vulnerabilities discovered.
+Runtime dependencies (MCP SDK, zod, yaml) may have security vulnerabilities discovered.
 
 *Indicators:*
 
@@ -101,7 +101,7 @@ Runtime dependencies (zod, yaml, gray-matter) may have security vulnerabilities 
 
 * Run `npm audit` in CI pipeline
 * Keep dependencies updated regularly
-* Minimize dependency count (4 runtime deps)
+* Minimize dependency count (3 runtime deps)
 * Use well-maintained, popular packages
 
 *Contingency:*

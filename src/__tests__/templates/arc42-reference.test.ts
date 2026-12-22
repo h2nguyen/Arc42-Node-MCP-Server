@@ -1,3 +1,4 @@
+import { TEMPLATE_VERSIONS } from '../../templates/arc42-help/version.js';
 import { describe, it, expect } from 'vitest';
 import {
   ARC42_REFERENCE,
@@ -15,7 +16,7 @@ describe('arc42-reference', () => {
     it('should have a valid version format', () => {
       expect(ARC42_REFERENCE.version).toBeDefined();
       // Version format: X.X-LANG (e.g., "9.0-EN")
-      expect(ARC42_REFERENCE.version).toMatch(/^\d+\.\d+-[A-Z]+$/);
+      expect(ARC42_REFERENCE.version).toMatch(/^\d+\.\d+(\.\d+)?-[A-Z]+$/);
     });
 
     it('should have a valid date', () => {
@@ -72,7 +73,7 @@ describe('arc42-reference', () => {
       const result = getArc42ReferenceString();
       
       // Expected format: "arc42 Template v9.0-EN (July 2025)"
-      expect(result).toMatch(/arc42 Template v\d+\.\d+-[A-Z]+ \([A-Za-z]+ \d{4}\)/);
+      expect(result).toMatch(/arc42 Template v\d+\.\d+(\.\d+)?-[A-Z]+ \([A-Za-z]+ \d{4}\)/);
     });
   });
 
@@ -245,19 +246,19 @@ describe('arc42-reference', () => {
   });
 
   describe('dynamic loading from submodule', () => {
-    it('should load version 9.0-EN when submodule is available', () => {
+    it('should load the version of the generated guidance when submodule is available', () => {
       // This test verifies the current submodule version
       // It may need updating when the submodule is updated
       if (ARC42_REFERENCE.submoduleAvailable) {
-        expect(ARC42_REFERENCE.version).toBe('9.0-EN');
-        expect(ARC42_REFERENCE.date).toBe('July 2025');
+        expect(ARC42_REFERENCE.version).toBe(TEMPLATE_VERSIONS.EN.version);
+        expect(ARC42_REFERENCE.date).toBe(TEMPLATE_VERSIONS.EN.date);
       }
     });
 
     it('should use fallback when submodule is not available', () => {
       if (!ARC42_REFERENCE.submoduleAvailable) {
         // Fallback values should still be valid
-        expect(ARC42_REFERENCE.version).toMatch(/^\d+\.\d+-[A-Z]+$/);
+        expect(ARC42_REFERENCE.version).toMatch(/^\d+\.\d+(\.\d+)?-[A-Z]+$/);
         expect(ARC42_REFERENCE.notes).toContain('Fallback values used - submodule not available');
       }
     });

@@ -60,7 +60,7 @@ function getIntroductionAndGoalsTemplate(): string {
 
 *Propósito*: Define os 3-5 principais objetivos de qualidade que são mais importantes para as partes interessadas.
 
-// Com base na ISO 25010, priorize qualidades como:
+// Com base na ISO 25010:2023, priorize qualidades como:
 // Desempenho, Segurança, Confiabilidade, Manutenibilidade, Usabilidade, etc.
 
 [options="header",cols="1,2,3"]
@@ -715,7 +715,10 @@ generate-template(section: "01_introduction_and_goals", language: "PT")
 * \`arc42-status\` - Verificar status da documentação
 * \`generate-template\` - Gerar templates de seção
 * \`update-section\` - Atualizar conteúdo da seção
+* \`edit-section\` - Alterar partes de uma seção
+* \`add-decision\` - Adicionar uma decisão de arquitetura (ADR)
 * \`get-section\` - Ler conteúdo da seção
+* \`arc42-check\` - Encontrar lacunas e contradições
 * \`arc42-workflow-guide\` - Mostrar este guia
 
 == Recursos

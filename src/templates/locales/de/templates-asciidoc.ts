@@ -32,14 +32,14 @@ export function getTemplate(section: Arc42Section): string {
 }
 
 function getIntroductionAndGoalsTemplate(): string {
-  return `= 1. Einfuehrung und Ziele
+  return `= 1. Einführung und Ziele
 
 == Aufgabenstellung
 
-*Inhalt*: Kurzbeschreibung der fachlichen Aufgabenstellung, treibenden Kraefte, Extrakt (oder Abstract) der Anforderungen.
+*Inhalt*: Kurzbeschreibung der fachlichen Aufgabenstellung, treibenden Kräfte, Extrakt (oder Abstract) der Anforderungen.
 Verweis auf (hoffentlich vorliegende) Anforderungsdokumente (mit Versionsbezeichnungen und Ablageorten).
 
-*Motivation*: Aus Sicht der spaeteren Nutzung ist die Unterstuetzung einer fachlichen Aufgabe oder Verbesserung der Qualitaet der eigentliche Beweggrund, ein neues System zu schaffen oder ein bestehendes zu modifizieren.
+*Motivation*: Aus Sicht der späteren Nutzung ist die Unterstützung einer fachlichen Aufgabe oder Verbesserung der Qualität der eigentliche Beweggrund, ein neues System zu schaffen oder ein bestehendes zu modifizieren.
 
 === Wesentliche Anforderungen
 
@@ -47,7 +47,7 @@ Verweis auf (hoffentlich vorliegende) Anforderungsdokumente (mit Versionsbezeich
 
 [options="header",cols="1,3,1"]
 |===
-|ID |Anforderung |Prioritaet
+|ID |Anforderung |Priorität
 |ANF-1 |[Kurze Beschreibung] |Hoch
 |ANF-2 |[Kurze Beschreibung] |Mittel
 |===
@@ -59,17 +59,17 @@ Verweis auf (hoffentlich vorliegende) Anforderungsdokumente (mit Versionsbezeich
 * Feature 1: [Beschreibung]
 * Feature 2: [Beschreibung]
 
-== Qualitaetsziele
+== Qualitätsziele
 
-*Inhalt*: Die Top-3 bis Top-5 der Qualitaetsanforderungen fuer die Architektur, deren Erfuellung oder Einhaltung den massgeblichen Stakeholdern besonders wichtig sind.
-Gemeint sind hier wirklich Qualitaetsziele, die nicht unbedingt mit den Zielen des Projekts uebereinstimmen.
+*Inhalt*: Die Top-3 bis Top-5 der Qualitätsanforderungen für die Architektur, deren Erfüllung oder Einhaltung den maßgeblichen Stakeholdern besonders wichtig sind.
+Gemeint sind hier wirklich Qualitätsziele, die nicht unbedingt mit den Zielen des Projekts übereinstimmen.
 
-// Basierend auf ISO 25010, priorisieren Sie Qualitaeten wie:
-// Performance, Sicherheit, Zuverlaessigkeit, Wartbarkeit, Benutzbarkeit, etc.
+// Basierend auf ISO 25010:2023, priorisieren Sie Qualitäten wie:
+// Performance, Sicherheit, Zuverlässigkeit, Wartbarkeit, Benutzbarkeit, etc.
 
 [options="header",cols="1,2,3"]
 |===
-|Prioritaet |Qualitaetsziel |Motivation
+|Priorität |Qualitätsziel |Motivation
 |1 |[z.B. Performance] |[Warum dies kritisch ist]
 |2 |[z.B. Sicherheit] |[Warum dies kritisch ist]
 |3 |[z.B. Wartbarkeit] |[Warum dies kritisch ist]
@@ -77,36 +77,36 @@ Gemeint sind hier wirklich Qualitaetsziele, die nicht unbedingt mit den Zielen d
 
 == Stakeholder
 
-*Inhalt*: Expliziter Ueberblick ueber die Stakeholder des Systems - ueber alle Personen, Rollen oder Organisationen -, die die Architektur kennen sollten oder von der Architektur ueberzeugt werden muessen, mit der Architektur oder dem Code arbeiten, die Dokumentation der Architektur fuer ihre eigene Arbeit benoetigen, oder Entscheidungen ueber das System und dessen Entwicklung treffen.
+*Inhalt*: Expliziter Überblick über die Stakeholder des Systems - über alle Personen, Rollen oder Organisationen -, die die Architektur kennen sollten oder von der Architektur überzeugt werden müssen, mit der Architektur oder dem Code arbeiten, die Dokumentation der Architektur für ihre eigene Arbeit benötigen, oder Entscheidungen über das System und dessen Entwicklung treffen.
 
 [options="header",cols="1,1,2"]
 |===
 |Rolle |Kontakt |Erwartungshaltung
 |Product Owner |[Name/Email] |[Was sie von der Architektur erwarten]
-|Entwicklungsteam |[Teamname] |[Was sie wissen muessen]
+|Entwicklungsteam |[Teamname] |[Was sie wissen müssen]
 |Betrieb |[Team/Person] |[Deployment- und Betriebsbelange]
 |Endbenutzer |[Typ] |[User-Experience-Erwartungen]
 |===
 
-.Weiterfuehrende Informationen
-Siehe https://docs.arc42.org/section-1/[Einfuehrung und Ziele] in der arc42 Dokumentation.
+.Weiterführende Informationen
+Siehe https://docs.arc42.org/section-1/[Einführung und Ziele] in der arc42 Dokumentation.
 `;
 }
 
 function getArchitectureConstraintsTemplate(): string {
   return `= 2. Randbedingungen
 
-*Inhalt*: Randbedingungen und Vorgaben, die ihre Freiheiten bezueglich Entwurf, Implementierung oder Ihres Entwicklungsprozesses einschraenken.
-Diese Randbedingungen gelten manchmal organisations- oder firmenweit ueber die Grenzen einzelner Systeme hinweg.
+*Inhalt*: Randbedingungen und Vorgaben, die ihre Freiheiten bezüglich Entwurf, Implementierung oder Ihres Entwicklungsprozesses einschränken.
+Diese Randbedingungen gelten manchmal organisations- oder firmenweit über die Grenzen einzelner Systeme hinweg.
 
-*Motivation*: Fuer eine tragfaehige Architektur sollten Sie genau wissen, wo Ihre Freiheitsgrade bezueglich der Entwurfsentscheidungen liegen und wo Sie Randbedingungen beachten muessen.
+*Motivation*: Für eine tragfähige Architektur sollten Sie genau wissen, wo Ihre Freiheitsgrade bezüglich der Entwurfsentscheidungen liegen und wo Sie Randbedingungen beachten müssen.
 
 == Technische Randbedingungen
 
 [options="header",cols="1,3"]
 |===
-|Randbedingung |Erlaeuterung
-|[z.B. Muss auf Linux laufen] |[Warum diese Einschraenkung existiert]
+|Randbedingung |Erläuterung
+|[z.B. Muss auf Linux laufen] |[Warum diese Einschränkung existiert]
 |[z.B. Java 17 minimum] |[Organisatorische Anforderung]
 |===
 
@@ -114,21 +114,21 @@ Diese Randbedingungen gelten manchmal organisations- oder firmenweit ueber die G
 
 [options="header",cols="1,3"]
 |===
-|Randbedingung |Erlaeuterung
-|[z.B. Teamgroesse: 5 Entwickler] |[Auswirkung auf die Architektur]
-|[z.B. Zeitrahmen: 6 Monate] |[Liefereinschraenkungen]
+|Randbedingung |Erläuterung
+|[z.B. Teamgröße: 5 Entwickler] |[Auswirkung auf die Architektur]
+|[z.B. Zeitrahmen: 6 Monate] |[Liefereinschränkungen]
 |===
 
 == Konventionen
 
 [options="header",cols="1,3"]
 |===
-|Konvention |Erlaeuterung
+|Konvention |Erläuterung
 |[z.B. Code-Stil: Google Java Style] |[Link zur Style-Guide]
 |[z.B. Dokumentation: arc42] |[Dokumentationsanforderungen]
 |===
 
-.Weiterfuehrende Informationen
+.Weiterführende Informationen
 Siehe https://docs.arc42.org/section-2/[Randbedingungen] in der arc42 Dokumentation.
 `;
 }
@@ -141,9 +141,9 @@ Sie legt damit die externen Schnittstellen fest und zeigt damit auch die Verantw
 
 == Fachlicher Kontext
 
-*Inhalt*: Festlegung *aller* Kommunikationsbeziehungen (Nutzer, IT-Systeme, ...) mit Erklaerung der fachlichen Ein- und Ausgabedaten oder Schnittstellen.
+*Inhalt*: Festlegung *aller* Kommunikationsbeziehungen (Nutzer, IT-Systeme, ...) mit Erklärung der fachlichen Ein- und Ausgabedaten oder Schnittstellen.
 
-// Fuegen Sie hier ein Kontextdiagramm ein (PlantUML, Mermaid, oder Bild)
+// Fügen Sie hier ein Kontextdiagramm ein (PlantUML, Mermaid, oder Bild)
 
 [plantuml, fachlicher-kontext, svg]
 ----
@@ -167,7 +167,7 @@ Rel(system, extern, "Ruft auf")
 
 == Technischer Kontext
 
-*Inhalt*: Technische Schnittstellen (Kanaele, Uebertragungsmedien) zwischen dem System und seiner Umwelt.
+*Inhalt*: Technische Schnittstellen (Kanäle, Übertragungsmedien) zwischen dem System und seiner Umwelt.
 
 // Technische Infrastruktur mit Protokollen
 
@@ -178,28 +178,28 @@ Rel(system, extern, "Ruft auf")
 |[Systemname] |[z.B. Message Queue] |[z.B. AMQP]
 |===
 
-.Weiterfuehrende Informationen
+.Weiterführende Informationen
 Siehe https://docs.arc42.org/section-3/[Kontextabgrenzung] in der arc42 Dokumentation.
 `;
 }
 
 function getSolutionStrategyTemplate(): string {
-  return `= 4. Loesungsstrategie
+  return `= 4. Lösungsstrategie
 
-*Inhalt*: Kurzer Ueberblick ueber die grundlegenden Entscheidungen und Loesungsansaetze, die Entwurf und Implementierung des Systems praegen.
+*Inhalt*: Kurzer Überblick über die grundlegenden Entscheidungen und Lösungsansätze, die Entwurf und Implementierung des Systems prägen.
 
-Hierzu gehoeren:
+Hierzu gehören:
 
 * Technologieentscheidungen
-* Entscheidungen ueber die Top-Level-Zerlegung des Systems
-* Entscheidungen zur Erreichung der wichtigsten Qualitaetsanforderungen
+* Entscheidungen über die Top-Level-Zerlegung des Systems
+* Entscheidungen zur Erreichung der wichtigsten Qualitätsanforderungen
 * Relevante organisatorische Entscheidungen
 
 == Technologieentscheidungen
 
 [options="header",cols="1,2,2"]
 |===
-|Entscheidung |Wahl |Begruendung
+|Entscheidung |Wahl |Begründung
 |Programmiersprache |[z.B. TypeScript] |[Warum diese Wahl]
 |Framework |[z.B. NestJS] |[Warum diese Wahl]
 |Datenbank |[z.B. PostgreSQL] |[Warum diese Wahl]
@@ -213,25 +213,25 @@ Beschreiben Sie die High-Level-Struktur:
 * [z.B. Microservices]
 * [z.B. Event-driven]
 
-== Strategien zur Erreichung der Qualitaetsziele
+== Strategien zur Erreichung der Qualitätsziele
 
 [options="header",cols="1,2"]
 |===
-|Qualitaetsziel |Erreichungsstrategie
+|Qualitätsziel |Erreichungsstrategie
 |[Performance] |[z.B. Caching, asynchrone Verarbeitung]
-|[Sicherheit] |[z.B. OAuth2, Verschluesselung]
+|[Sicherheit] |[z.B. OAuth2, Verschlüsselung]
 |[Wartbarkeit] |[z.B. Clean Architecture, umfassende Tests]
 |===
 
-.Weiterfuehrende Informationen
-Siehe https://docs.arc42.org/section-4/[Loesungsstrategie] in der arc42 Dokumentation.
+.Weiterführende Informationen
+Siehe https://docs.arc42.org/section-4/[Lösungsstrategie] in der arc42 Dokumentation.
 `;
 }
 
 function getBuildingBlockViewTemplate(): string {
   return `= 5. Bausteinsicht
 
-*Inhalt*: Die Bausteinsicht zeigt die statische Zerlegung des Systems in Bausteine (Module, Komponenten, Subsysteme, Klassen, Schnittstellen, Pakete, Bibliotheken, Frameworks, Schichten, Partitionen, Tiers, Funktionen, Makros, Operationen, Datenstrukturen, ...) sowie deren Abhaengigkeiten.
+*Inhalt*: Die Bausteinsicht zeigt die statische Zerlegung des Systems in Bausteine (Module, Komponenten, Subsysteme, Klassen, Schnittstellen, Pakete, Bibliotheken, Frameworks, Schichten, Partitionen, Tiers, Funktionen, Makros, Operationen, Datenstrukturen, ...) sowie deren Abhängigkeiten.
 
 Diese Sicht sollte in jeder Architekturdokumentation vorhanden sein.
 In der Analogie zum Hausbau bildet die Bausteinsicht den _Grundrissplan_.
@@ -242,15 +242,15 @@ In der Analogie zum Hausbau bildet die Bausteinsicht den _Grundrissplan_.
 
 === Whitebox-Beschreibung
 
-// Fuegen Sie hier ein Komponentendiagramm ein
+// Fügen Sie hier ein Komponentendiagramm ein
 
 [plantuml, bausteine-e1, svg]
 ----
 @startuml
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
 
-Container(web, "Webanwendung", "React", "Benutzeroberflaeche")
-Container(api, "API Server", "Node.js", "Geschaeftslogik")
+Container(web, "Webanwendung", "React", "Benutzeroberfläche")
+Container(api, "API Server", "Node.js", "Geschäftslogik")
 ContainerDb(db, "Datenbank", "PostgreSQL", "Datenspeicherung")
 
 Rel(web, api, "Ruft auf", "REST/JSON")
@@ -273,7 +273,7 @@ _<Zweck/Verantwortung>_
 
 _<Schnittstelle(n)>_
 
-_<(Optional) Qualitaets-/Leistungsmerkmale>_
+_<(Optional) Qualitäts-/Leistungsmerkmale>_
 
 ==== <Name Blackbox 2>
 
@@ -296,7 +296,7 @@ _<Blackbox-Template>_
 
 _<Whitebox-Template>_
 
-.Weiterfuehrende Informationen
+.Weiterführende Informationen
 Siehe https://docs.arc42.org/section-5/[Bausteinsicht] in der arc42 Dokumentation.
 `;
 }
@@ -304,16 +304,16 @@ Siehe https://docs.arc42.org/section-5/[Bausteinsicht] in der arc42 Dokumentatio
 function getRuntimeViewTemplate(): string {
   return `= 6. Laufzeitsicht
 
-*Inhalt*: Diese Sicht erklaert konkrete Ablaeufe und Beziehungen zwischen Bausteinen in Form von Szenarien aus den folgenden Bereichen:
+*Inhalt*: Diese Sicht erklärt konkrete Abläufe und Beziehungen zwischen Bausteinen in Form von Szenarien aus den folgenden Bereichen:
 
-* Wichtige Ablaeufe oder _Features_: Wie fuehren die Bausteine der Architektur die wichtigsten Ablaeufe durch?
+* Wichtige Abläufe oder _Features_: Wie führen die Bausteine der Architektur die wichtigsten Abläufe durch?
 * Interaktionen an kritischen externen Schnittstellen: Wie arbeiten Bausteine mit Nutzern und Nachbarsystemen zusammen?
 * Betrieb und Administration: Inbetriebnahme, Start, Stop.
 * Fehler- und Ausnahmeszenarien
 
 == Szenario 1: [z.B. Benutzeranmeldung]
 
-// Beschreiben Sie das Laufzeitverhalten fuer ein wichtiges Szenario
+// Beschreiben Sie das Laufzeitverhalten für ein wichtiges Szenario
 
 [plantuml, laufzeit-anmeldung, svg]
 ----
@@ -340,7 +340,7 @@ Web --> Benutzer: Dashboard
 . Benutzer gibt Anmeldedaten in der Webanwendung ein
 . Webanwendung sendet Login-Anfrage an API Server
 . API validiert Anmeldedaten gegen Auth-Service
-. Bei Erfolg wird JWT Token zurueckgegeben
+. Bei Erfolg wird JWT Token zurückgegeben
 
 == Szenario 2: [z.B. Datenverarbeitung]
 
@@ -350,7 +350,7 @@ Web --> Benutzer: Dashboard
 
 [Beschreiben Sie die Schritte und Interaktionen]
 
-.Weiterfuehrende Informationen
+.Weiterführende Informationen
 Siehe https://docs.arc42.org/section-6/[Laufzeitsicht] in der arc42 Dokumentation.
 `;
 }
@@ -358,11 +358,11 @@ Siehe https://docs.arc42.org/section-6/[Laufzeitsicht] in der arc42 Dokumentatio
 function getDeploymentViewTemplate(): string {
   return `= 7. Verteilungssicht
 
-*Inhalt*: Die Verteilungssicht beschreibt die technische Infrastruktur, auf der Ihr System ausgefuehrt wird, mit Infrastrukturelementen wie Standorten, Umgebungen, Rechnern, Prozessoren, Kanaelen und Netztopologien sowie sonstigen Bestandteilen, und die Abbildung von (Software-)Bausteinen auf diese Infrastruktur.
+*Inhalt*: Die Verteilungssicht beschreibt die technische Infrastruktur, auf der Ihr System ausgeführt wird, mit Infrastrukturelementen wie Standorten, Umgebungen, Rechnern, Prozessoren, Kanälen und Netztopologien sowie sonstigen Bestandteilen, und die Abbildung von (Software-)Bausteinen auf diese Infrastruktur.
 
 == Infrastruktur Ebene 1
 
-*Inhalt*: Ueberblick ueber die Deployment-Infrastruktur.
+*Inhalt*: Überblick über die Deployment-Infrastruktur.
 
 [plantuml, verteilung-e1, svg]
 ----
@@ -374,22 +374,22 @@ Deployment_Node(cloud, "Cloud Provider", "AWS/Azure/GCP") {
         Container(web, "Web Server", "nginx", "Statische Dateien + Reverse Proxy")
     }
     Deployment_Node(app_tier, "Application Tier") {
-        Container(api, "API Server", "Node.js", "Geschaeftslogik")
+        Container(api, "API Server", "Node.js", "Geschäftslogik")
     }
     Deployment_Node(data_tier, "Data Tier") {
-        ContainerDb(db, "Datenbank", "PostgreSQL", "Primaerspeicher")
+        ContainerDb(db, "Datenbank", "PostgreSQL", "Primärspeicher")
     }
 }
 @enduml
 ----
 
-=== Begruendung
+=== Begründung
 
-[Warum diese Deployment-Architektur gewaehlt wurde]
+[Warum diese Deployment-Architektur gewählt wurde]
 
-=== Qualitaets- und/oder Leistungsmerkmale
+=== Qualitäts- und/oder Leistungsmerkmale
 
-[Wie dieses Deployment die Qualitaetsziele unterstuetzt]
+[Wie dieses Deployment die Qualitätsziele unterstützt]
 
 === Zuordnung von Bausteinen zu Infrastruktur
 
@@ -409,7 +409,7 @@ Deployment_Node(cloud, "Cloud Provider", "AWS/Azure/GCP") {
 |Netzwerk |[z.B. VPC, Security Groups]
 |===
 
-.Weiterfuehrende Informationen
+.Weiterführende Informationen
 Siehe https://docs.arc42.org/section-7/[Verteilungssicht] in der arc42 Dokumentation.
 `;
 }
@@ -417,13 +417,13 @@ Siehe https://docs.arc42.org/section-7/[Verteilungssicht] in der arc42 Dokumenta
 function getConceptsTemplate(): string {
   return `= 8. Querschnittliche Konzepte
 
-*Inhalt*: Dieser Abschnitt beschreibt uebergreifende, prinzipielle Regelungen und Loesungsansaetze, die an mehreren Stellen (=_querschnittlich_) relevant sind.
+*Inhalt*: Dieser Abschnitt beschreibt übergreifende, prinzipielle Regelungen und Lösungsansätze, die an mehreren Stellen (=_querschnittlich_) relevant sind.
 
 Solche Konzepte betreffen oft mehrere Bausteine.
 
-== Domaenenmodell
+== Domänenmodell
 
-// Kern-Domaenenkonzepte und ihre Beziehungen
+// Kern-Domänenkonzepte und ihre Beziehungen
 
 [plantuml, domaenenmodell, svg]
 ----
@@ -477,10 +477,10 @@ Benutzer "1" -- "*" Bestellung : erteilt
 |Typ |Umfang |Abdeckungsziel
 |Unit Tests |Einzelne Funktionen/Klassen |80%
 |Integrationstests |Komponenteninteraktionen |Wichtige Pfade
-|E2E Tests |Vollstaendige User Journeys |Kritische Ablaeufe
+|E2E Tests |Vollständige User Journeys |Kritische Abläufe
 |===
 
-.Weiterfuehrende Informationen
+.Weiterführende Informationen
 Siehe https://docs.arc42.org/section-8/[Querschnittliche Konzepte] in der arc42 Dokumentation.
 `;
 }
@@ -488,7 +488,7 @@ Siehe https://docs.arc42.org/section-8/[Querschnittliche Konzepte] in der arc42 
 function getArchitectureDecisionsTemplate(): string {
   return `= 9. Architekturentscheidungen
 
-*Inhalt*: Wichtige, teure, grosse oder riskante Architektur- oder Entwurfsentscheidungen inklusive der jeweiligen Begruendungen.
+*Inhalt*: Wichtige, teure, große oder riskante Architektur- oder Entwurfsentscheidungen inklusive der jeweiligen Begründungen.
 Mit "Entscheidungen" meinen wir hier die Auswahl einer von mehreren Alternativen unter vorgegebenen Kriterien.
 
 == ADR-001: [Entscheidungstitel]
@@ -530,27 +530,27 @@ Mit "Entscheidungen" meinen wir hier die Auswahl einer von mehreren Alternativen
 
 == ADR-002: [Entscheidungstitel]
 
-// Verwenden Sie dasselbe Template fuer weitere Entscheidungen
+// Verwenden Sie dasselbe Template für weitere Entscheidungen
 
-.Weiterfuehrende Informationen
+.Weiterführende Informationen
 Siehe https://docs.arc42.org/section-9/[Architekturentscheidungen] in der arc42 Dokumentation.
 `;
 }
 
 function getQualityRequirementsTemplate(): string {
-  return `= 10. Qualitaetsanforderungen
+  return `= 10. Qualitätsanforderungen
 
-*Inhalt*: Dieser Abschnitt enthaelt alle relevanten Qualitaetsanforderungen.
-Die wichtigsten davon haben Sie bereits in Abschnitt 1.2 (Qualitaetsziele) hervorgehoben.
+*Inhalt*: Dieser Abschnitt enthält alle relevanten Qualitätsanforderungen.
+Die wichtigsten davon haben Sie bereits in Abschnitt 1.2 (Qualitätsziele) hervorgehoben.
 
-== Uebersicht der Qualitaetsanforderungen
+== Übersicht der Qualitätsanforderungen
 
-// Visuelle Darstellung der Qualitaetsziele und ihrer Verfeinerungen
+// Visuelle Darstellung der Qualitätsziele und ihrer Verfeinerungen
 
 [plantuml, qualitaetsbaum, svg]
 ----
 @startmindmap
-* Qualitaet
+* Qualität
 ** Performance
 *** Antwortzeit
 *** Durchsatz
@@ -558,18 +558,18 @@ Die wichtigsten davon haben Sie bereits in Abschnitt 1.2 (Qualitaetsziele) hervo
 *** Authentifizierung
 *** Autorisierung
 ** Wartbarkeit
-*** Modularitaet
+*** Modularität
 *** Testbarkeit
 @endmindmap
 ----
 
-== Qualitaetsszenarien
+== Qualitätsszenarien
 
 === Performance-Szenarien
 
 [options="header",cols="1,2,1,1"]
 |===
-|ID |Szenario |Erwartete Antwort |Prioritaet
+|ID |Szenario |Erwartete Antwort |Priorität
 |PERF-1 |Benutzer fordert Dashboard unter normaler Last an |< 200ms |Hoch
 |PERF-2 |System verarbeitet 1000 gleichzeitige Benutzer |Keine Verschlechterung |Mittel
 |===
@@ -578,8 +578,8 @@ Die wichtigsten davon haben Sie bereits in Abschnitt 1.2 (Qualitaetsziele) hervo
 
 [options="header",cols="1,2,1,1"]
 |===
-|ID |Szenario |Erwartetes Verhalten |Prioritaet
-|SEC-1 |Ungueltiger Anmeldeversuch |Kontosperre nach 5 Versuchen |Hoch
+|ID |Szenario |Erwartetes Verhalten |Priorität
+|SEC-1 |Ungültiger Anmeldeversuch |Kontosperre nach 5 Versuchen |Hoch
 |SEC-2 |Unautorisierter API-Zugriff |401 Antwort, Audit protokolliert |Hoch
 |===
 
@@ -587,30 +587,30 @@ Die wichtigsten davon haben Sie bereits in Abschnitt 1.2 (Qualitaetsziele) hervo
 
 [options="header",cols="1,2,1,1"]
 |===
-|ID |Szenario |Erwarteter Aufwand |Prioritaet
-|MAINT-1 |Neuen Entity-Typ hinzufuegen |< 2 Tage Entwicklung |Mittel
-|MAINT-2 |Abhaengigkeitsversion aktualisieren |< 4 Stunden inkl. Tests |Mittel
+|ID |Szenario |Erwarteter Aufwand |Priorität
+|MAINT-1 |Neuen Entity-Typ hinzufügen |< 2 Tage Entwicklung |Mittel
+|MAINT-2 |Abhängigkeitsversion aktualisieren |< 4 Stunden inkl. Tests |Mittel
 |===
 
-.Weiterfuehrende Informationen
-Siehe https://docs.arc42.org/section-10/[Qualitaetsanforderungen] in der arc42 Dokumentation.
+.Weiterführende Informationen
+Siehe https://docs.arc42.org/section-10/[Qualitätsanforderungen] in der arc42 Dokumentation.
 `;
 }
 
 function getTechnicalRisksTemplate(): string {
   return `= 11. Risiken und technische Schulden
 
-*Inhalt*: Eine nach Prioritaeten geordnete Liste der erkannten Architekturrisiken und/oder technischen Schulden.
+*Inhalt*: Eine nach Prioritäten geordnete Liste der erkannten Architekturrisiken und/oder technischen Schulden.
 
-"Risikomanagement ist Projektmanagement fuer Erwachsene."
+"Risikomanagement ist Projektmanagement für Erwachsene."
 -- Tim Lister, Atlantic Systems Guild
 
 == Technische Risiken
 
 [options="header",cols="1,2,1,2"]
 |===
-|Risiko |Beschreibung |Wahrscheinlichkeit |Massnahme
-|[z.B. Ausfall externer API] |[Externer Service, von dem wir abhaengen] |Mittel |[Circuit Breaker, Fallback]
+|Risiko |Beschreibung |Wahrscheinlichkeit |Maßnahme
+|[z.B. Ausfall externer API] |[Externer Service, von dem wir abhängen] |Mittel |[Circuit Breaker, Fallback]
 |[z.B. Datenverlust] |[Datenbankkorruption] |Niedrig |[Backups, Replikation]
 |===
 
@@ -618,19 +618,19 @@ function getTechnicalRisksTemplate(): string {
 
 [options="header",cols="1,2,1,1"]
 |===
-|Element |Beschreibung |Auswirkung |Prioritaet
+|Element |Beschreibung |Auswirkung |Priorität
 |[z.B. Legacy-Authentifizierung] |[Altes Auth-System muss ersetzt werden] |Hoch |Mittel
 |[z.B. Fehlende Tests] |[Abdeckung unter Ziel in Modul X] |Mittel |Niedrig
 |===
 
 == Risiko-Monitoring
 
-[Beschreiben Sie, wie Risiken ueberwacht und ueberprueft werden]
+[Beschreiben Sie, wie Risiken überwacht und überprüft werden]
 
-* [z.B. Woechentliche Risiko-Review-Meetings]
+* [z.B. Wöchentliche Risiko-Review-Meetings]
 * [z.B. Automatisierte Monitoring-Alarme]
 
-.Weiterfuehrende Informationen
+.Weiterführende Informationen
 Siehe https://docs.arc42.org/section-11/[Risiken und technische Schulden] in der arc42 Dokumentation.
 `;
 }
@@ -640,15 +640,15 @@ function getGlossaryTemplate(): string {
 
 *Inhalt*: Die wesentlichen fachlichen und technischen Begriffe, die Stakeholder im Zusammenhang mit dem System verwenden.
 
-Nutzen Sie das Glossar ebenfalls als Uebersetzungsreferenz, falls Sie in mehrsprachigen Teams arbeiten.
+Nutzen Sie das Glossar ebenfalls als Übersetzungsreferenz, falls Sie in mehrsprachigen Teams arbeiten.
 
 == Fachliche Begriffe
 
 [options="header",cols="1,3"]
 |===
 |Begriff |Definition
-|[Fachbegriff 1] |[Klare, praegnante Definition]
-|[Fachbegriff 2] |[Klare, praegnante Definition]
+|[Fachbegriff 1] |[Klare, prägnante Definition]
+|[Fachbegriff 2] |[Klare, prägnante Definition]
 |===
 
 == Technische Begriffe
@@ -656,21 +656,21 @@ Nutzen Sie das Glossar ebenfalls als Uebersetzungsreferenz, falls Sie in mehrspr
 [options="header",cols="1,3"]
 |===
 |Begriff |Definition
-|[Technischer Begriff 1] |[Klare, praegnante Definition]
-|[Technischer Begriff 2] |[Klare, praegnante Definition]
+|[Technischer Begriff 1] |[Klare, prägnante Definition]
+|[Technischer Begriff 2] |[Klare, prägnante Definition]
 |===
 
-== Abkuerzungen
+== Abkürzungen
 
 [options="header",cols="1,3"]
 |===
-|Abkuerzung |Bedeutung
+|Abkürzung |Bedeutung
 |API |Application Programming Interface
 |JWT |JSON Web Token
 |REST |Representational State Transfer
 |===
 
-.Weiterfuehrende Informationen
+.Weiterführende Informationen
 Siehe https://docs.arc42.org/section-12/[Glossar] in der arc42 Dokumentation.
 `;
 }
@@ -681,13 +681,13 @@ Siehe https://docs.arc42.org/section-12/[Glossar] in der arc42 Dokumentation.
 export function getWorkflowGuide(): string {
   return `= arc42 Architektur-Dokumentation Workflow-Leitfaden
 
-== Uebersicht
+== Übersicht
 
-Dieser Leitfaden hilft Ihnen, Ihre Softwarearchitektur mit dem arc42-Template zu dokumentieren. Das arc42-Template ist ein praktisches, bewaehrtes Template fuer die Dokumentation von Software- und Systemarchitekturen.
+Dieser Leitfaden hilft Ihnen, Ihre Softwarearchitektur mit dem arc42-Template zu dokumentieren. Das arc42-Template ist ein praktisches, bewährtes Template für die Dokumentation von Software- und Systemarchitekturen.
 
-== Verfuegbare Sprachen
+== Verfügbare Sprachen
 
-Dieser arc42 MCP Server unterstuetzt mehrere Sprachen fuer die Dokumentation:
+Dieser arc42 MCP Server unterstützt mehrere Sprachen für die Dokumentation:
 
 [options="header",cols="1,2,2"]
 |===
@@ -696,9 +696,9 @@ Dieser arc42 MCP Server unterstuetzt mehrere Sprachen fuer die Dokumentation:
 |DE |Deutsch |Deutsch
 |CZ |Tschechisch |Čeština
 |ES |Spanisch |Español
-|FR |Franzoesisch |Français
+|FR |Französisch |Français
 |IT |Italienisch |Italiano
-|NL |Niederlaendisch |Nederlands
+|NL |Niederländisch |Nederlands
 |PT |Portugiesisch |Português
 |RU |Russisch |Русский
 |UKR |Ukrainisch |Українська
@@ -716,9 +716,9 @@ Verwenden Sie das \`arc42-init\`-Tool, um Ihren Dokumentations-Workspace zu erst
 arc42-init(projectName: "Mein Projekt", language: "DE")
 ----
 
-Sie koennen eine andere Sprache mit dem ISO-Sprachcode angeben.
+Sie können eine andere Sprache mit dem ISO-Sprachcode angeben.
 
-=== Schritt 2: Status pruefen
+=== Schritt 2: Status prüfen
 
 Verwenden Sie \`arc42-status\`, um den aktuellen Stand Ihrer Dokumentation zu sehen:
 
@@ -729,7 +729,7 @@ arc42-status()
 
 === Schritt 3: Abschnitts-Templates generieren
 
-Verwenden Sie \`generate-template\`, um detaillierte Templates fuer jeden Abschnitt zu erhalten:
+Verwenden Sie \`generate-template\`, um detaillierte Templates für jeden Abschnitt zu erhalten:
 
 [source]
 ----
@@ -738,34 +738,37 @@ generate-template(section: "01_introduction_and_goals", language: "DE")
 
 == Die 12 arc42-Abschnitte
 
-. *Einfuehrung und Ziele* - Beginnen Sie hier! Definieren Sie, was Sie bauen und warum.
-. *Randbedingungen* - Was duerfen Sie NICHT tun?
-. *Kontextabgrenzung* - Was ist drin und was ist draussen?
-. *Loesungsstrategie* - High-Level Ansatz zur Problemloesung.
+. *Einführung und Ziele* - Beginnen Sie hier! Definieren Sie, was Sie bauen und warum.
+. *Randbedingungen* - Was dürfen Sie NICHT tun?
+. *Kontextabgrenzung* - Was ist drin und was ist draußen?
+. *Lösungsstrategie* - High-Level Ansatz zur Problemlösung.
 . *Bausteinsicht* - Statische Struktur Ihres Systems.
 . *Laufzeitsicht* - Dynamisches Verhalten und Szenarien.
 . *Verteilungssicht* - Wie wird es deployed und betrieben?
 . *Querschnittliche Konzepte* - Muster, die im gesamten System verwendet werden.
-. *Architekturentscheidungen* - Wichtige Entscheidungen und ihre Begruendung.
-. *Qualitaetsanforderungen* - Konkrete Qualitaetsszenarien.
-. *Risiken und technische Schulden* - Was koennte schiefgehen?
+. *Architekturentscheidungen* - Wichtige Entscheidungen und ihre Begründung.
+. *Qualitätsanforderungen* - Konkrete Qualitätsszenarien.
+. *Risiken und technische Schulden* - Was könnte schiefgehen?
 . *Glossar* - Definieren Sie Ihre Begriffe.
 
 == Best Practices
 
-. *Beginnen Sie mit Abschnitt 1* - Das Verstaendnis der Ziele ist fundamental
-. *Halten Sie es kurz* - arc42 ist pragmatisch, nicht buerokratisch
+. *Beginnen Sie mit Abschnitt 1* - Das Verständnis der Ziele ist fundamental
+. *Halten Sie es kurz* - arc42 ist pragmatisch, nicht bürokratisch
 . *Verwenden Sie Diagramme* - Ein Bild sagt mehr als tausend Worte
-. *Dokumentieren Sie Entscheidungen* - Ihr zukuenftiges Ich wird Ihnen danken
+. *Dokumentieren Sie Entscheidungen* - Ihr zukünftiges Ich wird Ihnen danken
 . *Iterieren Sie* - Architekturdokumentation ist nie "fertig"
 
-== Verfuegbare Tools
+== Verfügbare Tools
 
 * \`arc42-init\` - Dokumentations-Workspace initialisieren
-* \`arc42-status\` - Dokumentationsstatus pruefen
+* \`arc42-status\` - Dokumentationsstatus prüfen
 * \`generate-template\` - Abschnitts-Templates generieren
 * \`update-section\` - Abschnittsinhalte aktualisieren
+* \`edit-section\` - Einzelne Stellen eines Abschnitts ändern
+* \`add-decision\` - Architekturentscheidung (ADR) ergänzen
 * \`get-section\` - Abschnittsinhalte lesen
+* \`arc42-check\` - Lücken und Widersprüche finden
 * \`arc42-workflow-guide\` - Diesen Leitfaden anzeigen
 
 == Ressourcen
@@ -783,7 +786,7 @@ export function getReadmeContent(projectName?: string): string {
   const name = projectName || 'Projekt';
   return `= ${name} - Architektur-Dokumentation
 
-Dieses Verzeichnis enthaelt die Architekturdokumentation fuer ${name}, basierend auf dem arc42-Template.
+Dieses Verzeichnis enthält die Architekturdokumentation für ${name}, basierend auf dem arc42-Template.
 
 == Struktur
 
@@ -794,31 +797,31 @@ Dieses Verzeichnis enthaelt die Architekturdokumentation fuer ${name}, basierend
 
 == Die 12 arc42-Abschnitte
 
-. *Einfuehrung und Ziele* - Anforderungen, Qualitaetsziele, Stakeholder
+. *Einführung und Ziele* - Anforderungen, Qualitätsziele, Stakeholder
 . *Randbedingungen* - Technische und organisatorische Randbedingungen
 . *Kontextabgrenzung* - Fachlicher und technischer Kontext
-. *Loesungsstrategie* - Grundlegende Entscheidungen und Strategien
+. *Lösungsstrategie* - Grundlegende Entscheidungen und Strategien
 . *Bausteinsicht* - Statische Zerlegung
 . *Laufzeitsicht* - Dynamisches Verhalten
 . *Verteilungssicht* - Infrastruktur und Deployment
-. *Querschnittliche Konzepte* - Uebergreifende Regelungen und Ansaetze
+. *Querschnittliche Konzepte* - Übergreifende Regelungen und Ansätze
 . *Architekturentscheidungen* - Wichtige Entscheidungen (ADRs)
-. *Qualitaetsanforderungen* - Qualitaetsbaum und Szenarien
+. *Qualitätsanforderungen* - Qualitätsbaum und Szenarien
 . *Risiken und technische Schulden* - Bekannte Probleme und Risiken
 . *Glossar* - Wichtige Begriffe
 
 == Erste Schritte
 
-. Beginnen Sie mit Abschnitt 1: Einfuehrung und Ziele
+. Beginnen Sie mit Abschnitt 1: Einführung und Ziele
 . Arbeiten Sie die Abschnitte iterativ durch
 . Verwenden Sie Diagramme zur Veranschaulichung von Konzepten
 . Konzentrieren Sie sich auf Entscheidungen, nicht auf Implementierungsdetails
 
 == Dokumentation generieren
 
-Verwenden Sie die MCP-Tools fuer:
+Verwenden Sie die MCP-Tools für:
 
-* Status pruefen: \`arc42-status\`
+* Status prüfen: \`arc42-status\`
 * Templates generieren: \`generate-template\`
 * Abschnitte aktualisieren: \`update-section\`
 

@@ -42,30 +42,30 @@ function getIntroductionAndGoalsTemplate(): string {
 
 <!-- Elenca i top 3-5 requisiti funzionali -->
 
-| ID | Requisito | Priorita |
+| ID | Requisito | Priorità |
 |----|-----------|----------|
 | REQ-1 | [Breve descrizione] | Alta |
 | REQ-2 | [Breve descrizione] | Media |
 
-### Funzionalita
+### Funzionalità
 
-<!-- Funzionalita essenziali del sistema -->
+<!-- Funzionalità essenziali del sistema -->
 
-- Funzionalita 1: [Descrizione]
-- Funzionalita 2: [Descrizione]
+- Funzionalità 1: [Descrizione]
+- Funzionalità 2: [Descrizione]
 
-## Obiettivi di Qualita
+## Obiettivi di Qualità
 
-**Scopo**: I top-3 o top-5 obiettivi di qualita per l'architettura, il cui raggiungimento e di massima importanza per i principali stakeholder.
+**Scopo**: I top-3 o top-5 obiettivi di qualità per l'architettura, il cui raggiungimento è di massima importanza per i principali stakeholder.
 
-<!-- Basandosi su ISO 25010, dare priorita a qualita come: -->
-<!-- Prestazioni, Sicurezza, Affidabilita, Manutenibilita, Usabilita, ecc. -->
+<!-- Basandosi su ISO 25010:2023, dare priorità a qualità come: -->
+<!-- Prestazioni, Sicurezza, Affidabilità, Manutenibilità, Usabilità, ecc. -->
 
-| Priorita | Obiettivo di Qualita | Motivazione |
+| Priorità | Obiettivo di Qualità | Motivazione |
 |----------|---------------------|-------------|
-| 1 | [es. Prestazioni] | [Perche e critico] |
-| 2 | [es. Sicurezza] | [Perche e critico] |
-| 3 | [es. Manutenibilita] | [Perche e critico] |
+| 1 | [es. Prestazioni] | [Perché è critico] |
+| 2 | [es. Sicurezza] | [Perché è critico] |
+| 3 | [es. Manutenibilità] | [Perché è critico] |
 
 ## Stakeholder
 
@@ -97,14 +97,14 @@ function getArchitectureConstraintsTemplate(): string {
 
 | Vincolo | Contesto/Motivazione |
 |---------|---------------------|
-| [es. Piattaforma cloud] | [Perche esiste questo vincolo] |
+| [es. Piattaforma cloud] | [Perché esiste questo vincolo] |
 
 **Vincoli Software/Tecnologia**
 
 | Vincolo | Contesto/Motivazione |
 |---------|---------------------|
 | [es. Java 17+ richiesto] | [Motivo del vincolo] |
-| [es. PostgreSQL richiesto] | [Perche e stato scelto] |
+| [es. PostgreSQL richiesto] | [Perché è stato scelto] |
 
 **Linee Guida di Programmazione**
 
@@ -141,11 +141,11 @@ function getArchitectureConstraintsTemplate(): string {
 - Documentazione: [Standard di documentazione]
 - Test: [Requisiti di testing]
 
-**Requisiti di Conformita**
+**Requisiti di Conformità**
 
-- [es. Conformita GDPR]
+- [es. Conformità GDPR]
 - [es. Regolamenti specifici del settore]
-- [es. Standard di accessibilita]
+- [es. Standard di accessibilità]
 `;
 }
 
@@ -179,7 +179,7 @@ Puoi usare:
 <!-- Quali processi di business supporta questo sistema? -->
 
 1. **Processo 1**: [Descrizione]
-   - Attori: [Chi e coinvolto]
+   - Attori: [Chi è coinvolto]
    - Flusso: [Flusso di alto livello]
 
 2. **Processo 2**: [Descrizione]
@@ -221,47 +221,47 @@ function getSolutionStrategyTemplate(): string {
 
 | Pattern | Motivazione | Conseguenze |
 |---------|-------------|-------------|
-| [es. Microservices] | [Perche e stato scelto questo pattern] | [Benefici e compromessi] |
+| [es. Microservices] | [Perché è stato scelto questo pattern] | [Benefici e compromessi] |
 
 ### Decisioni Tecnologiche
 
 | Componente | Tecnologia | Motivazione |
 |------------|------------|-------------|
-| Backend | [es. Node.js] | [Perche e stato scelto] |
+| Backend | [es. Node.js] | [Perché è stato scelto] |
 | Frontend | [es. React] | [Motivazioni] |
 | Database | [es. PostgreSQL] | [Motivazioni] |
 
 ### Decomposizione di Alto Livello
 
-<!-- Come e strutturato il sistema al livello piu alto? -->
+<!-- Come è strutturato il sistema al livello più alto? -->
 
 \`\`\`
 [Diagramma dei componenti di alto livello]
 \`\`\`
 
 Descrizione:
-- Componente 1: [Scopo e responsabilita]
-- Componente 2: [Scopo e responsabilita]
+- Componente 1: [Scopo e responsabilità]
+- Componente 2: [Scopo e responsabilità]
 
-## Raggiungimento degli Obiettivi di Qualita
+## Raggiungimento degli Obiettivi di Qualità
 
-### Mappatura: Obiettivi di Qualita agli Approcci
+### Mappatura: Obiettivi di Qualità agli Approcci
 
-| Obiettivo di Qualita | Approccio alla Soluzione |
+| Obiettivo di Qualità | Approccio alla Soluzione |
 |---------------------|-------------------------|
 | [Prestazioni] | [Strategia di caching, elaborazione asincrona, CDN] |
 | [Sicurezza] | [Autenticazione, autorizzazione, crittografia] |
-| [Scalabilita] | [Scaling orizzontale, load balancing] |
+| [Scalabilità] | [Scaling orizzontale, load balancing] |
 
 ### Decisioni di Design Chiave
 
 1. **Decisione 1**: [es. Architettura event-driven]
-   - Motivazione: [Perche questo approccio]
-   - Impatto: [Come aiuta a raggiungere gli obiettivi di qualita]
+   - Motivazione: [Perché questo approccio]
+   - Impatto: [Come aiuta a raggiungere gli obiettivi di qualità]
 
 2. **Decisione 2**: [Descrizione]
    - Motivazione: [Ragionamento]
-   - Impatto: [Impatto sugli obiettivi di qualita]
+   - Impatto: [Impatto sugli obiettivi di qualità]
 
 ## Strategia di Sviluppo
 
@@ -288,7 +288,7 @@ function getBuildingBlockViewTemplate(): string {
 
 **Building Block Contenuti**:
 
-| Componente | Responsabilita |
+| Componente | Responsabilità |
 |------------|----------------|
 | [Componente 1] | [Cosa fa] |
 | [Componente 2] | [Cosa fa] |
@@ -317,7 +317,7 @@ function getBuildingBlockViewTemplate(): string {
 
 **Elementi Contenuti**:
 
-| Elemento | Responsabilita |
+| Elemento | Responsabilità |
 |----------|----------------|
 | [Modulo A] | [Scopo] |
 | [Modulo B] | [Scopo] |
@@ -370,7 +370,7 @@ sequenceDiagram
 2. Il frontend invia la richiesta di login
 3. L'API valida con il database
 4. Il token viene generato e restituito
-5. L'utente e autenticato
+5. L'utente è autenticato
 
 ### Scenario 2: [Nome]
 
@@ -394,7 +394,7 @@ sequenceDiagram
 
 ## Macchine a Stati
 
-### Macchina a Stati per [Entita]
+### Macchina a Stati per [Entità]
 
 **Stati**:
 - Stato 1: [Descrizione]
@@ -493,7 +493,7 @@ function getDeploymentViewTemplate(): string {
 function getConceptsTemplate(): string {
   return `# 8. Concetti Trasversali
 
-**Scopo**: Regole e idee di soluzione trasversali, rilevanti in piu parti del sistema.
+**Scopo**: Regole e idee di soluzione trasversali, rilevanti in più parti del sistema.
 
 ## Modelli di Dominio
 
@@ -503,11 +503,11 @@ function getConceptsTemplate(): string {
 [Diagramma del modello di dominio o diagramma delle classi]
 \`\`\`
 
-**Entita Chiave**:
+**Entità Chiave**:
 
-| Entita | Responsabilita | Relazioni |
+| Entità | Responsabilità | Relazioni |
 |--------|----------------|-----------|
-| [Entita 1] | [Scopo] | [Entita correlate] |
+| [Entità 1] | [Scopo] | [Entità correlate] |
 
 ## Sicurezza
 
@@ -625,9 +625,9 @@ function getArchitectureDecisionsTemplate(): string {
 ## Formato ADR
 
 Ogni decisione segue questa struttura:
-- **Contesto**: Qual e il problema che stiamo affrontando?
+- **Contesto**: Qual è il problema che stiamo affrontando?
 - **Decisione**: Cosa abbiamo deciso di fare
-- **Conseguenze**: Cosa diventa piu facile o piu difficile
+- **Conseguenze**: Cosa diventa più facile o più difficile
 
 ## Registro delle Decisioni
 
@@ -668,11 +668,11 @@ Rischi:
 
 | Decisione | Motivazione | Data |
 |-----------|-------------|------|
-| [Microservices vs Monolith] | [Perche scelto] | [Data] |
+| [Microservices vs Monolith] | [Perché scelto] | [Data] |
 
 ### Decisioni Tecnologiche
 
-| Componente | Tecnologia | Alternative Considerate | Perche Scelta |
+| Componente | Tecnologia | Alternative Considerate | Perché Scelta |
 |------------|------------|------------------------|---------------|
 | [Backend] | [Node.js] | [Python, Java] | [Motivazioni] |
 
@@ -686,18 +686,18 @@ Rischi:
 
 | Decisione | Data Deprecazione | Motivo | Sostituita Da |
 |-----------|-------------------|--------|---------------|
-| [Vecchia decisione] | [Data] | [Perche deprecata] | [ADR-XXX] |
+| [Vecchia decisione] | [Data] | [Perché deprecata] | [ADR-XXX] |
 `;
 }
 
 function getQualityRequirementsTemplate(): string {
-  return `# 10. Requisiti di Qualita
+  return `# 10. Requisiti di Qualità
 
-**Scopo**: Definisce i requisiti di qualita con scenari concreti.
+**Scopo**: Definisce i requisiti di qualità con scenari concreti.
 
-## Albero della Qualita
+## Albero della Qualità
 
-### Obiettivi di Qualita di Alto Livello
+### Obiettivi di Qualità di Alto Livello
 
 \`\`\`
 Qualita
@@ -715,7 +715,7 @@ Qualita
     +-- Modificabilita
 \`\`\`
 
-## Scenari di Qualita
+## Scenari di Qualità
 
 ### Scenari di Prestazioni
 
@@ -754,7 +754,7 @@ Qualita
 | Risposta | Il sistema nega l'accesso |
 | Misura | Restituisce 401, registra il tentativo, nessun dato esposto |
 
-### Scenari di Affidabilita
+### Scenari di Affidabilità
 
 **Scenario 4: Recupero da Guasto del Servizio**
 
@@ -767,9 +767,9 @@ Qualita
 | Risposta | Il sistema continua a operare con dati in cache |
 | Misura | Degradazione del servizio < 5%, recupero < 30s |
 
-### Scenari di Manutenibilita
+### Scenari di Manutenibilità
 
-**Scenario 5: Aggiunta di Nuova Funzionalita**
+**Scenario 5: Aggiunta di Nuova Funzionalità**
 
 | Aspetto | Descrizione |
 |---------|-------------|
@@ -777,18 +777,18 @@ Qualita
 | Sorgente | Team di sviluppo |
 | Stimolo | Nuovo requisito |
 | Ambiente | Sviluppo |
-| Risposta | La funzionalita viene aggiunta |
+| Risposta | La funzionalità viene aggiunta |
 | Misura | < 2 giorni, < 5 file modificati, i test passano |
 
-## Prioritizzazione dei Requisiti di Qualita
+## Prioritizzazione dei Requisiti di Qualità
 
-| Attributo di Qualita | Priorita | Target |
+| Attributo di Qualità | Priorità | Target |
 |---------------------|----------|--------|
-| Disponibilita | Alta | 99.9% uptime |
+| Disponibilità | Alta | 99.9% uptime |
 | Tempo di risposta | Alta | < 200ms (p95) |
 | Sicurezza | Critica | Zero violazioni dati |
-| Manutenibilita | Media | Copertura test > 80% |
-| Usabilita | Media | Successo task utente > 95% |
+| Manutenibilità | Media | Copertura test > 80% |
+| Usabilità | Media | Successo task utente > 95% |
 `;
 }
 
@@ -801,7 +801,7 @@ function getTechnicalRisksTemplate(): string {
 
 ### Matrice di Valutazione dei Rischi
 
-| Rischio | Probabilita | Impatto | Severita | Stato |
+| Rischio | Probabilità | Impatto | Severità | Stato |
 |---------|-------------|---------|----------|-------|
 | [Rischio 1] | [Alta/Media/Bassa] | [Alta/Media/Bassa] | [Critica/Alta/Media/Bassa] | [Aperto/Mitigato] |
 
@@ -809,12 +809,12 @@ function getTechnicalRisksTemplate(): string {
 
 **Rischio 1: [Titolo del Rischio]**
 
-- **Descrizione**: [Qual e il rischio]
-- **Probabilita**: [Alta/Media/Bassa]
+- **Descrizione**: [Qual è il rischio]
+- **Probabilità**: [Alta/Media/Bassa]
 - **Impatto**: [Alta/Media/Bassa - e cosa succede]
 - **Mitigazione**: [Cosa stiamo facendo al riguardo]
 - **Piano di contingenza**: [Piano se il rischio si materializza]
-- **Responsabile**: [Chi e responsabile]
+- **Responsabile**: [Chi è responsabile]
 - **Stato**: [Aperto/In mitigazione/Chiuso]
 
 **Rischio 2: [Titolo]**
@@ -825,7 +825,7 @@ function getTechnicalRisksTemplate(): string {
 
 ### Registro del Debito
 
-| Voce | Tipo | Impatto | Sforzo | Priorita |
+| Voce | Tipo | Impatto | Sforzo | Priorità |
 |------|------|---------|--------|----------|
 | [Debito 1] | [Codice/Architettura/Testing] | [Alta/Media/Bassa] | [Giorni] | [1-5] |
 
@@ -834,11 +834,11 @@ function getTechnicalRisksTemplate(): string {
 **Debito 1: [Titolo]**
 
 - **Descrizione**: [Cosa deve essere sistemato]
-- **Perche esiste**: [Come e successo]
+- **Perché esiste**: [Come è successo]
 - **Impatto**: [Quali problemi causa]
 - **Soluzione proposta**: [Come sistemarlo]
 - **Stima dello sforzo**: [Tempo necessario]
-- **Priorita**: [Quando dovremmo sistemarlo]
+- **Priorità**: [Quando dovremmo sistemarlo]
 
 ### Piano di Riduzione del Debito
 
@@ -850,7 +850,7 @@ function getTechnicalRisksTemplate(): string {
 
 ### Problemi Aperti
 
-| Problema | Severita | Workaround | Data Target di Risoluzione |
+| Problema | Severità | Workaround | Data Target di Risoluzione |
 |----------|----------|------------|---------------------------|
 | [Problema 1] | [Alta/Media/Bassa] | [Se disponibile] | [Data] |
 
@@ -858,13 +858,13 @@ function getTechnicalRisksTemplate(): string {
 
 | Limitazione | Impatto | Motivazione | Piani Futuri |
 |-------------|---------|-------------|--------------|
-| [Limitazione 1] | [Effetto] | [Perche esiste] | [Quando/se affrontarla] |
+| [Limitazione 1] | [Effetto] | [Perché esiste] | [Quando/se affrontarla] |
 
-## Vulnerabilita di Sicurezza
+## Vulnerabilità di Sicurezza
 
-### Vulnerabilita Note
+### Vulnerabilità Note
 
-| CVE | Componente | Severita | Stato | Mitigazione |
+| CVE | Componente | Severità | Stato | Mitigazione |
 |-----|------------|----------|-------|-------------|
 | [CVE-ID] | [Libreria] | [Critica/Alta/Media] | [Aperta/Risolta] | [Azioni intraprese] |
 
@@ -919,7 +919,7 @@ function getGlossaryTemplate(): string {
 
 | Vecchio Termine | Sostituito Da | Motivo |
 |-----------------|---------------|--------|
-| [Vecchio termine] | [Nuovo termine] | [Perche cambiato] |
+| [Vecchio termine] | [Nuovo termine] | [Perché cambiato] |
 
 ---
 
@@ -935,25 +935,25 @@ export function getWorkflowGuide(): string {
 
 ## Panoramica
 
-Questa guida ti aiuta a documentare la tua architettura software usando il template arc42. Il template arc42 e un template pratico e collaudato per documentare architetture software e di sistema.
+Questa guida ti aiuta a documentare la tua architettura software usando il template arc42. Il template arc42 è un template pratico e collaudato per documentare architetture software e di sistema.
 
 ## Lingue Disponibili
 
-Questo arc42 MCP Server supporta piu lingue per la documentazione:
+Questo arc42 MCP Server supporta più lingue per la documentazione:
 
 | Codice | Lingua | Nome Nativo |
 |--------|--------|-------------|
 | EN | Inglese | English |
 | DE | Tedesco | Deutsch |
-| CZ | Ceco | Cestina |
-| ES | Spagnolo | Espanol |
-| FR | Francese | Francais |
+| CZ | Ceco | Čeština |
+| ES | Spagnolo | Español |
+| FR | Francese | Français |
 | IT | Italiano | Italiano |
 | NL | Olandese | Nederlands |
-| PT | Portoghese | Portugues |
-| RU | Russo | Russkiy |
-| UKR | Ucraino | Ukrayinska |
-| ZH | Cinese | Zhongwen |
+| PT | Portoghese | Português |
+| RU | Russo | Русский |
+| UKR | Ucraino | Українська |
+| ZH | Cinese | 中文 |
 
 ## Per Iniziare
 
@@ -985,26 +985,26 @@ generate-template(section: "01_introduction_and_goals", language: "IT")
 
 ## Le 12 Sezioni arc42
 
-1. **Introduzione e Obiettivi** - Inizia da qui! Definisci cosa stai costruendo e perche.
+1. **Introduzione e Obiettivi** - Inizia da qui! Definisci cosa stai costruendo e perché.
 2. **Vincoli dell'Architettura** - Cosa NON puoi fare?
-3. **Contesto e Ambito** - Cosa e dentro e cosa e fuori?
+3. **Contesto e Ambito** - Cosa è dentro e cosa è fuori?
 4. **Strategia di Soluzione** - Approccio di alto livello per risolvere il problema.
 5. **Vista dei Building Block** - Struttura statica del tuo sistema.
 6. **Vista Runtime** - Comportamento dinamico e scenari.
 7. **Vista di Deployment** - Come viene deployato e operato?
 8. **Concetti Trasversali** - Pattern usati in tutto il sistema.
 9. **Decisioni Architetturali** - Decisioni importanti e le loro motivazioni.
-10. **Requisiti di Qualita** - Scenari di qualita concreti.
+10. **Requisiti di Qualità** - Scenari di qualità concreti.
 11. **Rischi e Debito Tecnico** - Cosa potrebbe andare storto?
 12. **Glossario** - Definisci i tuoi termini.
 
 ## Best Practice
 
-1. **Inizia dalla Sezione 1** - Comprendere gli obiettivi e fondamentale
-2. **Mantienilo conciso** - arc42 e pragmatico, non burocratico
-3. **Usa diagrammi** - Un'immagine vale piu di mille parole
-4. **Documenta le decisioni** - Il te stesso del futuro ti ringraziera
-5. **Itera** - La documentazione dell'architettura non e mai "finita"
+1. **Inizia dalla Sezione 1** - Comprendere gli obiettivi è fondamentale
+2. **Mantienilo conciso** - arc42 è pragmatico, non burocratico
+3. **Usa diagrammi** - Un'immagine vale più di mille parole
+4. **Documenta le decisioni** - Il te stesso del futuro ti ringrazierà
+5. **Itera** - La documentazione dell'architettura non è mai "finita"
 
 ## Strumenti Disponibili
 
@@ -1012,7 +1012,10 @@ generate-template(section: "01_introduction_and_goals", language: "IT")
 - \`arc42-status\` - Controlla lo stato della documentazione
 - \`generate-template\` - Genera template per le sezioni
 - \`update-section\` - Aggiorna il contenuto delle sezioni
+- \`edit-section\` - Modifica parti di una sezione
+- \`add-decision\` - Aggiungi una decisione architetturale (ADR)
 - \`get-section\` - Leggi il contenuto delle sezioni
+- \`arc42-check\` - Trova lacune e contraddizioni
 - \`arc42-workflow-guide\` - Mostra questa guida
 
 ## Risorse
@@ -1041,7 +1044,7 @@ Questa directory contiene la documentazione dell'architettura per ${name}, basat
 
 ## Le 12 Sezioni arc42
 
-1. **Introduzione e Obiettivi** - Requisiti, obiettivi di qualita, stakeholder
+1. **Introduzione e Obiettivi** - Requisiti, obiettivi di qualità, stakeholder
 2. **Vincoli dell'Architettura** - Vincoli tecnici e organizzativi
 3. **Contesto e Ambito** - Contesto di business e tecnico
 4. **Strategia di Soluzione** - Decisioni e strategie fondamentali
@@ -1050,7 +1053,7 @@ Questa directory contiene la documentazione dell'architettura per ${name}, basat
 7. **Vista di Deployment** - Infrastruttura e deployment
 8. **Concetti Trasversali** - Regole e approcci trasversali
 9. **Decisioni Architetturali** - Decisioni importanti (ADR)
-10. **Requisiti di Qualita** - Albero della qualita e scenari
+10. **Requisiti di Qualità** - Albero della qualità e scenari
 11. **Rischi e Debito Tecnico** - Problemi noti e rischi
 12. **Glossario** - Termini importanti
 

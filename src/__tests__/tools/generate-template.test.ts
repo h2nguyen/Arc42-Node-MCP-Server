@@ -29,7 +29,7 @@ describe('generate-template', () => {
 
     it('should have section parameter with all 12 sections', () => {
       expect(generateTemplateInputSchema.section).toBeDefined();
-      const sectionOptions = generateTemplateInputSchema.section._def.values;
+      const sectionOptions = generateTemplateInputSchema.section.options;
       expect(sectionOptions).toHaveLength(12);
       ALL_SECTIONS.forEach(section => {
         expect(sectionOptions).toContain(section);
@@ -39,11 +39,7 @@ describe('generate-template', () => {
     it('should have optional language parameter with enum values', () => {
       expect(generateTemplateInputSchema.language).toBeDefined();
       expect(generateTemplateInputSchema.language.isOptional()).toBe(true);
-      // Check the enum values - schema is ZodDefault<ZodOptional<ZodEnum>>
-      // Navigate through: default -> optional -> enum
-      const optionalType = generateTemplateInputSchema.language._def.innerType;
-      const enumType = optionalType._def.innerType;
-      const languageOptions = enumType._def.values;
+      const languageOptions = generateTemplateInputSchema.language.unwrap().options;
       expect(languageOptions).toContain('EN');
       expect(languageOptions).toContain('DE');
     });
@@ -65,7 +61,7 @@ describe('generate-template', () => {
       expect(result.message).toContain('Template');
       expect(result.message).toContain('Introduction');
       expect(result.data.section).toBe('01_introduction_and_goals');
-      expect(result.data.metadata).toBeDefined();
+      expect(result.data.title).toContain('Introduction');
       expect(result.data.template).toBeDefined();
     });
 
@@ -179,12 +175,12 @@ describe('generate-template', () => {
       expect(result.data.template).toContain('Glossary');
     });
 
-    it('should include metadata with title for each section', async () => {
+    it('should include a title for each section', async () => {
       for (const section of ALL_SECTIONS) {
         const result = await generateTemplateHandler({ section }, context);
         expect(result.success).toBe(true);
-        expect(result.data.metadata.title).toBeDefined();
-        expect(typeof result.data.metadata.title).toBe('string');
+        expect(result.data.title).toBeDefined();
+        expect(typeof result.data.title).toBe('string');
       }
     });
 
@@ -207,30 +203,26 @@ describe('generate-template', () => {
       }
     });
 
-    it('should handle error when invalid section causes runtime error', async () => {
-      // Pass an invalid section to trigger a runtime error when accessing metadata.title
+    it('should list the valid sections when the section is unknown', async () => {
       const result = await generateTemplateHandler({
         section: 'invalid_section_that_does_not_exist'
       }, context);
 
       expect(result.success).toBe(false);
-      expect(result.message).toContain('Failed to generate template');
+      expect(result.message).toContain('Valid sections: 01_introduction_and_goals');
     });
 
-    it('should convert Error instance to message string', async () => {
-      // Pass invalid section to trigger error - Error instance path
+    it('should name the unknown section in the message', async () => {
       const result = await generateTemplateHandler({
         section: '99_nonexistent'
       }, context);
 
       expect(result.success).toBe(false);
-      expect(result.message).toContain('Failed to generate template');
-      // Error message should be a string
-      expect(typeof result.message).toBe('string');
+      expect(result.message).toContain('Valid sections: 01_introduction_and_goals');
+      expect(result.message).toContain('99_nonexistent');
     });
 
     it('should handle error gracefully for malformed section input', async () => {
-      // Test with various invalid section values to ensure catch block is executed
       const invalidSections = [
         'not_a_valid_section',
         '00_invalid',
@@ -245,7 +237,7 @@ describe('generate-template', () => {
 
         expect(result.success).toBe(false);
         expect(result.message).toBeDefined();
-        expect(result.message).toContain('Failed to generate template');
+        expect(result.message).toContain('Valid sections: 01_introduction_and_goals');
       }
     });
 
@@ -283,7 +275,7 @@ describe('generate-template', () => {
 
         // Assert
         expect(result.success).toBe(true);
-        expect(result.data.metadata.title).toContain('Einführung');
+        expect(result.data.title).toContain('Einführung');
       });
 
       it('should normalize lowercase language codes', async () => {
@@ -308,18 +300,6 @@ describe('generate-template', () => {
         // Assert
         expect(result.success).toBe(false);
         expect(result.message).toContain('Invalid language code');
-      });
-
-      it('should include languageCode in metadata', async () => {
-        // Arrange & Act
-        const result = await generateTemplateHandler({
-          section: '01_introduction_and_goals',
-          language: 'FR'
-        }, context);
-
-        // Assert
-        expect(result.success).toBe(true);
-        expect(result.data.metadata.languageCode).toBe('FR');
       });
 
       it.each(['EN', 'DE', 'ES', 'FR', 'IT', 'NL', 'PT', 'RU', 'CZ', 'UKR', 'ZH'])(
@@ -358,7 +338,7 @@ describe('generate-template', () => {
 
         expect(result.success).toBe(true);
         expect(result.data.format).toBe('markdown');
-        expect(result.data.fileExtension).toBe('.md');
+        expect(result.data.template).toMatch(/^# /);
       });
 
       it('should accept the md alias and normalize it to markdown', async () => {

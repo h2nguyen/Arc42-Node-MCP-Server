@@ -1,110 +1,79 @@
 import { z } from 'zod';
-import { ToolContext, ToolResponse, Arc42Section, SECTION_METADATA, ARC42_SECTIONS, getErrorMessage } from '../types.js';
+import { getGuidanceSource, getSectionGuidance } from '../templates/arc42-help/index.js';
+import { getSectionMetadata, getTemplateForFormat, normalizeOutputFormatCode } from '../templates/index.js';
+import { getErrorMessage, type ToolContext, type ToolResponse } from '../types.js';
+import { resolveDefaults } from '../workspace.js';
 import {
-  getSectionMetadata,
-  getTemplateForFormat,
-  SUPPORTED_LANGUAGE_CODES,
-  isLanguageCode,
-  normalizeLanguageCode
-} from '../templates/index.js';
-import {
-  DEFAULT_OUTPUT_FORMAT,
-  FORMAT_INPUT_VALUES,
-  getOutputFormatStrategyWithFallback
-} from '../templates/formats/index.js';
-
-// Zod schema as the SINGLE SOURCE OF TRUTH for tool input
-const sectionValues = ARC42_SECTIONS as unknown as [Arc42Section, ...Arc42Section[]];
-const languageValues = SUPPORTED_LANGUAGE_CODES as unknown as [string, ...string[]];
-const formatValues = FORMAT_INPUT_VALUES as unknown as [string, ...string[]];
+  formatSchema,
+  languageSchema,
+  requireSection,
+  responseSchema,
+  sectionSchema,
+  targetFolderSchema
+} from './schemas.js';
+import { resolveLanguage } from './language.js';
 
 export const generateTemplateInputSchema = {
-  section: z.enum(sectionValues).describe('The section to generate the template for (e.g., "01_introduction_and_goals")'),
-  language: z.enum(languageValues).optional().default('EN').describe('Language code for the template. Supported: EN, DE, ES, FR, IT, NL, PT, RU, CZ, UKR, ZH. Defaults to EN.'),
-  format: z.enum(formatValues).optional().default(DEFAULT_OUTPUT_FORMAT)
-    .describe(`Output format for the template. Supported: markdown (alias: md), asciidoc (alias: adoc). Defaults to ${DEFAULT_OUTPUT_FORMAT}.`)
+  section: sectionSchema.describe('The section to get the template for'),
+  include: z.enum(['all', 'template', 'guidance']).optional().default('all').describe(
+    '"template" is the structure to fill in, "guidance" the official arc42 help: what belongs into the section, why, and in which form'
+  ),
+  language: languageSchema.optional().describe('Default: the language of the workspace, otherwise EN'),
+  format: formatSchema.optional().describe('Default: the format of the workspace, otherwise asciidoc'),
+  targetFolder: targetFolderSchema
 };
 
-export const generateTemplateDescription = `Generate a detailed content template for a specific arc42 section.
+export const generateTemplateDescription = `Generate a template for an arc42 section, together with the official arc42 guidance on what belongs into it.
 
-This tool provides the expected structure, subsections, guidance, and examples for any of the 12 arc42 sections. ALWAYS call this before writing a section with update-section, so the content follows the arc42 structure.
+Call it before you write a section for the first time. Language and format follow the workspace. Replace every [placeholder] and every example value with facts about the system, and remove parts that do not apply. This tool does not write files.`;
 
-This tool is read-only: it returns the template text but does NOT write any files. Use update-section to save content afterwards. Match the workspace's configured format (check with arc42-status) when requesting the template.`;
+export const generateTemplateOutputSchema = responseSchema({
+  section: sectionSchema,
+  title: z.string(),
+  language: z.string(),
+  format: z.enum(['markdown', 'asciidoc']),
+  template: z.string().optional(),
+  guidance: z.string().optional(),
+  guidanceSource: z.string().optional()
+});
 
 export async function generateTemplateHandler(
   args: Record<string, unknown>,
-  _context: ToolContext
+  context: ToolContext
 ): Promise<ToolResponse> {
-  const section = args.section as string | undefined;
-  const languageArg = (args.language as string) ?? 'EN';
-  const formatArg = (args.format as string) ?? DEFAULT_OUTPUT_FORMAT;
+  const section = requireSection(args.section);
+  if (typeof section !== 'string') return section;
+  const include = args.include ?? 'all';
 
-  if (!section) {
-    return {
-      success: false,
-      message: 'Section parameter is required'
-    };
-  }
-
-  // Validate and normalize language code
-  let language: string;
-  try {
-    const normalizedLanguage = normalizeLanguageCode(languageArg);
-    if (!isLanguageCode(normalizedLanguage)) {
-      return {
-        success: false,
-        message: `Unsupported language code: ${languageArg}. Supported languages: ${SUPPORTED_LANGUAGE_CODES.join(', ')}`
-      };
-    }
-    language = normalizedLanguage;
-  } catch {
-    return {
-      success: false,
-      message: `Invalid language code: ${languageArg}. Supported languages: ${SUPPORTED_LANGUAGE_CODES.join(', ')}`
-    };
-  }
-
-  // Get the output format strategy (with fallback to default)
-  const formatStrategy = getOutputFormatStrategyWithFallback(formatArg);
-  const format = formatStrategy.code;
+  const defaults = resolveDefaults(context, args.targetFolder as string | undefined);
+  if (!defaults.ok) return defaults.response;
+  const language = resolveLanguage(args.language, defaults.value.language);
+  if (typeof language !== 'string') return language;
+  const format = normalizeOutputFormatCode(String(args.format ?? '')) ?? defaults.value.format;
 
   try {
-    // Get localized metadata and format-specific template
-    const localizedMetadata = getSectionMetadata(section as Arc42Section, language);
-    const template = getTemplateForFormat(section as Arc42Section, language, format);
-
-    // Also include the standard metadata for reference
-    const standardMetadata = SECTION_METADATA[section as Arc42Section];
-
+    const { title } = getSectionMetadata(section, language);
     return {
       success: true,
-      message: `Template for ${localizedMetadata.title} generated (language: ${language}, format: ${formatStrategy.name})`,
+      message: `Template for ${title} generated (language: ${language}, format: ${format})`,
       data: {
         section,
+        title,
         language,
         format,
-        formatName: formatStrategy.name,
-        fileExtension: formatStrategy.fileExtension,
-        metadata: {
-          ...standardMetadata,
-          title: localizedMetadata.title,
-          description: localizedMetadata.description,
-          languageCode: localizedMetadata.languageCode
-        },
-        template
+        ...(include !== 'guidance' && { template: getTemplateForFormat(section, language, format) }),
+        ...(include !== 'template' && {
+          guidance: await getSectionGuidance(section, language),
+          guidanceSource: getGuidanceSource(language)
+        })
       },
       nextSteps: [
-        'Review the template structure and guidance',
-        'Create content based on the template',
-        'Use update-section to save your content',
-        'Check status with arc42-status'
+        section === '09_architecture_decisions'
+          ? 'Record each decision with add-decision'
+          : 'Collect the facts from the code base and the user, then save the section with update-section'
       ]
     };
-
   } catch (error: unknown) {
-    return {
-      success: false,
-      message: `Failed to generate template: ${getErrorMessage(error)}`
-    };
+    return { success: false, message: `Failed to generate template: ${getErrorMessage(error)}` };
   }
 }

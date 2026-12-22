@@ -16,11 +16,16 @@ rectangle "Arc42 MCP Server" {
     component "Templates Layer" as TPL
     component "Locales Module" as LM
     component "Formats Module" as FM
+    component "Workspace\n(src/workspace.ts)" as WS
+    component "Content Analysis" as CA
     rectangle "Types & Utilities\n(src/types.ts)" as TU
     
     EP --> SC
     SC --> TL
     TL --> TPL
+    TL --> WS
+    TL --> CA
+    CA --> TPL
     TPL --> LM
     TPL --> FM
     EP --> TU
@@ -61,6 +66,14 @@ rectangle "Arc42 MCP Server" {
 | Multi-format output support
 | `src/templates/formats/`
 
+| *Workspace*
+| The only access to the documentation files: configuration, locks, revisions, atomic writes, backups
+| `src/workspace.ts`
+
+| *Content Analysis*
+| Tells template text from own content; reads headings and ADRs
+| `src/content-analysis.ts`, `src/section-reference.ts`, `src/decisions.ts`
+
 | *Types & Utilities*
 | Shared types, constants, helpers
 | `src/types.ts`
@@ -82,6 +95,9 @@ package "Tools Layer" {
     component "generate-template" as GT
     component "update-section" as US
     component "get-section" as GS
+    component "edit-section" as ES
+    component "add-decision" as AD
+    component "arc42-check" as CHECK
 }
 
 note bottom of WG
@@ -99,15 +115,13 @@ note bottom of INIT
 end note
 
 note bottom of STATUS
-  Reports progress
-  + language info
-  + format info
-  + available langs
+  Reports the state
+  of each section
 end note
 
 note bottom of GT
-  Creates section
-  template content
+  Returns template
+  and arc42 guidance
   + language param
   + format param
 end note
@@ -120,8 +134,20 @@ end note
 
 note bottom of GS
   Reads section
-  content + lang
-  format-aware
+  content + revision
+end note
+
+note bottom of ES
+  Replaces exact text
+end note
+
+note bottom of AD
+  Adds a numbered ADR
+end note
+
+note bottom of CHECK
+  Finds gaps and
+  contradictions
 end note
 @enduml
 ----
@@ -134,32 +160,47 @@ end note
 
 | `arc42-workflow-guide`
 | `src/tools/arc42-workflow-guide.ts`
-| Types, Locales
-| ✅ `language` + `format` params
+| Workspace, Locales
+| ✅ `language` + `format` params, default from config
 
 | `arc42-init`
 | `src/tools/arc42-init.ts`
-| Types, Templates, Locales
+| Workspace, Templates, Locales
 | ✅ `language` + `format` params
 
 | `arc42-status`
 | `src/tools/arc42-status.ts`
-| Types, Locales
+| Workspace, Content Analysis, Locales
 | ✅ displays config
 
 | `generate-template`
 | `src/tools/generate-template.ts`
-| Types, Templates, Locales
-| ✅ `language` + `format` params
+| Workspace, Templates, Locales
+| ✅ `language` + `format` params, default from config
 
 | `update-section`
 | `src/tools/update-section.ts`
-| Types
+| Workspace, Content Analysis
 | ✅ format-aware
 
 | `get-section`
 | `src/tools/get-section.ts`
-| Types, Locales
+| Workspace, Locales
+| ✅ reads config
+
+| `edit-section`
+| `src/tools/edit-section.ts`
+| Workspace
+| ✅ format-aware
+
+| `add-decision`
+| `src/tools/add-decision.ts`
+| Workspace, Content Analysis, Templates
+| ✅ labels in the configured language
+
+| `arc42-check`
+| `src/tools/arc42-check.ts`
+| Workspace, Content Analysis
 | ✅ reads config
 |===
 
@@ -341,21 +382,32 @@ package "Facade Pattern" {
 ----
 src/
 ├── index.ts                 # Entry point, CLI handling
-├── server.ts                # Arc42MCPServer class
+├── server.ts                # Server instructions, tool registration, stdio
 ├── types.ts                 # Types, constants, utilities
+├── workspace.ts             # Config, locks, revisions, atomic writes, backups
+├── content-analysis.ts      # Tells template text from own content
+├── section-reference.ts     # Expected headings of a section, per language
+├── decisions.ts             # Reads ADRs from section 9
 │
 ├── tools/
-│   ├── index.ts             # Tool exports
+│   ├── index.ts             # Tool registry
+│   ├── schemas.ts           # Shared schemas
+│   ├── language.ts          # Language parameter
 │   ├── arc42-workflow-guide.ts  # + format param
 │   ├── arc42-init.ts            # + format param
-│   ├── arc42-status.ts          # displays format config
+│   ├── arc42-status.ts          # state of each section
 │   ├── generate-template.ts     # + format param
 │   ├── update-section.ts        # format-aware file handling
-│   └── get-section.ts           # format-aware file reading
+│   ├── get-section.ts           # format-aware file reading
+│   ├── edit-section.ts          # exact text replacement
+│   ├── add-decision.ts          # numbered ADRs
+│   └── arc42-check.ts           # gaps and contradictions
 │
 ├── templates/
 │   ├── index.ts             # Template functions (facade)
 │   ├── arc42-reference.ts   # arc42 template reference
+│   ├── adr-labels.ts        # ADR labels in 11 languages
+│   ├── arc42-help/          # Official help texts, generated from the submodule
 │   │
 │   ├── formats/             # Output format support
 │   │   ├── index.ts                    # Barrel export + utilities

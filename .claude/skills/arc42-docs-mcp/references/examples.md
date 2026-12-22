@@ -10,26 +10,27 @@ Practical examples showing how to use the arc42 MCP tools in real scenarios.
 
 **Steps:**
 
-1. Load the workflow guide to understand the arc42 structure:
+1. Look at the current state:
    ```
-   arc42-workflow-guide { language: "EN", format: "asciidoc" }
+   arc42-status {}
    ```
-2. Initialize the workspace:
+2. No workspace exists: agree on language and format, then create it:
    ```
    arc42-init { projectName: "E-Commerce Platform", language: "EN", format: "asciidoc" }
    ```
-3. Generate the template for Section 1 to understand what's needed:
+3. Get structure and guidance for Section 1:
    ```
    generate-template { section: "01_introduction_and_goals" }
    ```
-4. **Ask the user** about their quality goals, stakeholders, and key requirements — do not assume
+4. **Ask the user** about quality goals, stakeholders, and key requirements. Do not assume
 5. Write the content:
    ```
    update-section { section: "01_introduction_and_goals", content: "..." }
    ```
-6. Verify progress:
+   The response shows the new state of the section and what is still open
+6. Check the section:
    ```
-   arc42-status {}
+   arc42-check { sections: ["01_introduction_and_goals"] }
    ```
 7. Continue with the recommended order: Section 3 (Context), Section 4 (Strategy), etc.
 
@@ -103,76 +104,20 @@ Practical examples showing how to use the arc42 MCP tools in real scenarios.
 
 **Steps:**
 
-1. Read existing ADRs to determine the next ADR number:
+1. Find out why. The code shows the choice, not the reasons: ask the user what the alternatives were and what spoke against them
+2. Record the decision:
    ```
-   get-section { section: "09_architecture_decisions" }
-   ```
-2. Create the ADR content — **always use `mode: "append"`** to preserve existing ADRs
-
-3. Write using append mode:
-   ```
-   update-section {
-     section: "09_architecture_decisions",
-     content: "...",
-     mode: "append"
+   add-decision {
+     title: "Use PostgreSQL as Primary Database",
+     context: "Orders, products, and customers have strong relationships. Reports need complex queries, and payments need transactions.",
+     decision: "We use PostgreSQL as the primary database.",
+     positiveConsequences: ["ACID transactions for payments", "Joins for reports"],
+     negativeConsequences: ["Schema changes need migrations"],
+     alternatives: [{ name: "MongoDB", reason: "transactions across documents would need extra work" }],
+     status: "accepted"
    }
    ```
-
-**AsciiDoc ADR format:**
-```asciidoc
-=== ADR-001: Use PostgreSQL as Primary Database
-
-*Status:* Accepted
-
-*Date:* 2025-01-15
-
-*Context:*
-We need a database for our e-commerce platform that handles complex queries,
-transactions, and relational data. Our domain model has strong relationships
-between entities (orders, products, customers, inventory).
-
-*Decision:*
-Use PostgreSQL as the primary database instead of MongoDB.
-
-*Consequences:*
-
-Positive::
-* Strong ACID compliance for financial transactions
-* Rich query capabilities with JOINs for complex reporting
-* Mature ecosystem with excellent tooling (pgAdmin, pg_dump)
-* PostGIS extension available for future geolocation features
-
-Negative::
-* Less flexible schema evolution compared to MongoDB
-* Horizontal scaling requires more effort (read replicas, partitioning)
-* Team needs to maintain migration scripts
-```
-
-**Markdown ADR format:**
-```markdown
-### ADR-001: Use PostgreSQL as Primary Database
-
-**Status:** Accepted
-
-**Date:** 2025-01-15
-
-**Context:**
-We need a database for our e-commerce platform that handles complex queries,
-transactions, and relational data. Our domain model has strong relationships
-between entities (orders, products, customers, inventory).
-
-**Decision:**
-Use PostgreSQL as the primary database instead of MongoDB.
-
-**Consequences:**
-- (+) Strong ACID compliance for financial transactions
-- (+) Rich query capabilities with JOINs for complex reporting
-- (+) Mature ecosystem with excellent tooling (pgAdmin, pg_dump)
-- (+) PostGIS extension available for future geolocation features
-- (-) Less flexible schema evolution compared to MongoDB
-- (-) Horizontal scaling requires more effort (read replicas, partitioning)
-- (-) Team needs to maintain migration scripts
-```
+3. The server assigns the next number and adds the ADR behind the last one, with headings in the language and format of the workspace
 
 ---
 
@@ -212,12 +157,8 @@ Use PostgreSQL as the primary database instead of MongoDB.
    ```
    arc42-init { projectName: "Mein Projekt", language: "DE", format: "asciidoc" }
    ```
-2. Generate templates in German:
-   ```
-   generate-template { section: "01_introduction_and_goals", language: "DE" }
-   ```
-3. The section files, titles, and template guidance will all be in German
-4. Continue writing content in German — the language is stored in `config.yaml`
+2. Templates and guidance follow the workspace, so `generate-template` returns German text without a `language` parameter
+3. Write the content in German
 
 ---
 
@@ -231,19 +172,22 @@ Use PostgreSQL as the primary database instead of MongoDB.
    ```
    arc42-status {}
    ```
-   This returns per-section completeness (0–100%), word counts, last modified dates, and overall progress.
+   It returns the state of each section: `missing`, `empty`, `template`, `in-progress`, or `written`.
 
-2. Read specific sections the user wants to review:
+2. Find gaps and contradictions:
    ```
-   get-section { section: "01_introduction_and_goals" }
+   arc42-check {}
    ```
+   It reports, for example, open placeholders, quality goals without a requirement in Section 10, incomplete ADRs, and broken links.
 
-3. Based on the status, suggest which sections need attention:
-   - Sections with 0% completeness → need initial content
-   - Sections with low word counts → may need expansion
-   - Sections not modified recently → may be outdated
-
-4. Generate templates for incomplete sections and help the user fill them in.
+3. Read the affected sections and compare their statements with the code. The check cannot tell whether they are true
+4. Fix single passages:
+   ```
+   edit-section {
+     section: "04_solution_strategy",
+     edits: [{ oldText: "Sessions are stored in Redis.", newText: "Sessions are stored in Valkey." }]
+   }
+   ```
 
 ---
 
@@ -262,7 +206,7 @@ Use PostgreSQL as the primary database instead of MongoDB.
    }
    ```
 
-**Note:** This overwrites all existing section files. Warn the user that existing content will be lost. If they want to preserve content, suggest backing up the `arc42-docs/` directory first.
+**Note:** All sections are empty afterwards. The previous files move to `arc42-docs/.backup/`, and the response names the folder. Confirm with the user first. To change only the format, convert the previous sections and write them with `update-section`.
 
 ---
 

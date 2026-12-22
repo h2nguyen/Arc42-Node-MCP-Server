@@ -60,7 +60,7 @@ function getIntroductionAndGoalsTemplate(): string {
 
 *Scopo*: Definire i principali 3-5 obiettivi di qualità più importanti per gli stakeholder.
 
-// Basato su ISO 25010, dare priorità a qualità come:
+// Basato su ISO 25010:2023, dare priorità a qualità come:
 // Prestazioni, Sicurezza, Affidabilità, Manutenibilità, Usabilità, ecc.
 
 [options="header",cols="1,2,3"]
@@ -715,7 +715,10 @@ generate-template(section: "01_introduction_and_goals", language: "IT")
 * \`arc42-status\` - Controlla lo stato della documentazione
 * \`generate-template\` - Genera template delle sezioni
 * \`update-section\` - Aggiorna il contenuto delle sezioni
+* \`edit-section\` - Modifica parti di una sezione
+* \`add-decision\` - Aggiungi una decisione architetturale (ADR)
 * \`get-section\` - Leggi il contenuto delle sezioni
+* \`arc42-check\` - Trova lacune e contraddizioni
 * \`arc42-workflow-guide\` - Mostra questa guida
 
 == Risorse

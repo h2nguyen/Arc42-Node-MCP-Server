@@ -58,7 +58,7 @@ function getIntroductionAndGoalsTemplate(): string {
 
 **Propósito**: Las tres a cinco metas de calidad principales para la arquitectura, cuyo cumplimiento es de la mayor importancia para las principales partes interesadas.
 
-<!-- Basado en ISO 25010, priorice cualidades como: -->
+<!-- Basado en ISO 25010:2023, priorice cualidades como: -->
 <!-- Rendimiento, Seguridad, Fiabilidad, Mantenibilidad, Usabilidad, etc. -->
 
 | Prioridad | Meta de Calidad | Motivación |
@@ -1012,7 +1012,10 @@ generate-template(section: "01_introduction_and_goals", language: "ES")
 - \`arc42-status\` - Verificar estado de documentación
 - \`generate-template\` - Generar plantillas de secciones
 - \`update-section\` - Actualizar contenido de secciones
+- \`edit-section\` - Modificar partes de una sección
+- \`add-decision\` - Añadir una decisión de arquitectura (ADR)
 - \`get-section\` - Leer contenido de secciones
+- \`arc42-check\` - Encontrar lagunas y contradicciones
 - \`arc42-workflow-guide\` - Mostrar esta guía
 
 ## Recursos

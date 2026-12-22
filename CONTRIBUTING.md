@@ -65,6 +65,8 @@ Arc42-Node-MCP-Server/
 ├── src/
 │   ├── types.ts              # Core type definitions
 │   ├── server.ts             # MCP server implementation
+│   ├── workspace.ts          # Workspace files: config, locks, revisions, backups
+│   ├── content-analysis.ts   # Tells template text from own content
 │   ├── index.ts              # Entry point
 │   ├── tools/                # MCP tools
 │   │   ├── index.ts          # Tool registry
@@ -73,9 +75,13 @@ Arc42-Node-MCP-Server/
 │   │   ├── arc42-status.ts
 │   │   ├── get-section.ts
 │   │   ├── update-section.ts
+│   │   ├── edit-section.ts
+│   │   ├── add-decision.ts
+│   │   ├── arc42-check.ts
 │   │   └── generate-template.ts
 │   ├── templates/            # arc42 section templates
 │   │   ├── index.ts
+│   │   ├── arc42-help/       # Generated from the arc42 submodule
 │   │   └── arc42-reference.ts
 │   └── __tests__/            # Test files
 │       ├── types.test.ts
@@ -118,40 +124,33 @@ Arc42-Node-MCP-Server/
 ### Adding a New Tool
 
 1. Create a new file in `src/tools/` (e.g., `my-tool.ts`)
-2. Define the tool schema and handler:
+2. Define schemas, description, and handler:
    ```typescript
-   import { Tool } from '@modelcontextprotocol/sdk/types.js';
-   import { ToolContext, ToolResponse } from '../types.js';
+   import { z } from 'zod';
+   import type { ToolContext, ToolResponse } from '../types.js';
+   import { responseSchema, targetFolderSchema } from './schemas.js';
 
-   export const myTool: Tool = {
-     name: 'my-tool',
-     description: 'Description of what this tool does',
-     inputSchema: {
-       type: 'object',
-       properties: {
-         param: { type: 'string', description: 'Parameter description' }
-       },
-       required: ['param']
-     }
+   export const myToolDescription = 'What the tool does and when to use it';
+
+   export const myToolInputSchema = {
+     param: z.string().describe('What the parameter means'),
+     targetFolder: targetFolderSchema
    };
 
+   export const myToolOutputSchema = responseSchema({ result: z.string() });
+
    export async function myToolHandler(
-     args: any,
+     args: { param: string; targetFolder?: string },
      context: ToolContext
    ): Promise<ToolResponse> {
-     // Implementation
-     return {
-       success: true,
-       message: 'Success message',
-       data: {},
-       nextSteps: []
-     };
+     // Read and write workspace files only through src/workspace.ts
+     return { success: true, message: 'What happened', data: { result: args.param } };
    }
    ```
 
-3. Register in `src/tools/index.ts`
+3. Add it to `TOOL_REGISTRY` in `src/tools/index.ts` with title and annotations
 4. Add tests in `src/__tests__/tools/`
-5. Update documentation
+5. Update README, skill, and `docs/mcp-inspector-testing.md`
 
 ### Adding a New Template
 

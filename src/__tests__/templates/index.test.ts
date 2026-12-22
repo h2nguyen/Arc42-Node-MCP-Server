@@ -180,8 +180,8 @@ describe('templates', () => {
     describe('Section 10: Quality Requirements', () => {
       const template = getTemplateForFormat('10_quality_requirements', 'EN', 'markdown');
 
-      it('should include Quality Tree', () => {
-        expect(template).toContain('Quality Tree');
+      it('should include the requirements overview of arc42 9.x', () => {
+        expect(template).toContain('Quality Requirements Overview');
       });
 
       it('should include Quality Scenarios', () => {

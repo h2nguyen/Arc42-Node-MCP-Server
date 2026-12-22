@@ -60,7 +60,7 @@ function getIntroductionAndGoalsTemplate(): string {
 
 *Doel*: Definieer de top 3-5 kwaliteits doelen die het meest van belang zijn voor belanghebbenden.
 
-// Gebaseerd op ISO 25010, prioriteer kwaliteiten zoals:
+// Gebaseerd op ISO 25010:2023, prioriteer kwaliteiten zoals:
 // Performance, Security, Betrouwbaarheid, Onderhoudbaarheid, Bruikbaarheid, etc.
 
 [options="header",cols="1,2,3"]
@@ -644,15 +644,15 @@ Deze arc42 MCP Server ondersteunt meerdere talen voor documentatie:
 |Code |Taal |Native Naam
 |EN |Engels |English
 |DE |Duits |Deutsch
-|CZ |Tsjechisch |Ceština
-|ES |Spaans |Espanol
-|FR |Frans |Francais
+|CZ |Tsjechisch |Čeština
+|ES |Spaans |Español
+|FR |Frans |Français
 |IT |Italiaans |Italiano
 |NL |Nederlands |Nederlands
-|PT |Portugees |Portugues
-|RU |Russisch |Russkiy
-|UKR |Oekraiens |Ukrayinska
-|ZH |Chinees |Zhongwen
+|PT |Portugees |Português
+|RU |Russisch |Русский
+|UKR |Oekraiens |Українська
+|ZH |Chinees |中文
 |===
 
 == Aan de Slag
@@ -715,7 +715,10 @@ generate-template(section: "01_introduction_and_goals", language: "NL")
 * \`arc42-status\` - Controleer documentatie status
 * \`generate-template\` - Genereer sectie templates
 * \`update-section\` - Update sectie inhoud
+* \`edit-section\` - Delen van een sectie wijzigen
+* \`add-decision\` - Een architectuurbeslissing (ADR) toevoegen
 * \`get-section\` - Lees sectie inhoud
+* \`arc42-check\` - Hiaten en tegenstrijdigheden vinden
 * \`arc42-workflow-guide\` - Toon deze gids
 
 == Bronnen

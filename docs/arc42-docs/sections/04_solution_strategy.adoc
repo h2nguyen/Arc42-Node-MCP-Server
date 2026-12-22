@@ -54,7 +54,7 @@ package "Entry Point" {
     component "src/index.ts" as Entry
 }
 
-package "Arc42MCPServer" {
+package "MCP Server" {
     component "src/server.ts" as Server
     note right of Server
       • MCP server initialization
@@ -66,6 +66,7 @@ package "Arc42MCPServer" {
 package "Modules" {
     component "Tools\n(src/tools/)" as Tools
     component "Templates\n(src/templates/)" as Templates
+    component "Workspace\n(src/workspace.ts)" as Workspace
     component "Types\n(src/types.ts)" as Types
 }
 
@@ -74,6 +75,7 @@ Server --> Tools
 Server --> Templates
 Server --> Types
 Tools --> Templates
+Tools --> Workspace
 Tools --> Types
 Templates --> Types
 @enduml
@@ -97,7 +99,7 @@ Templates --> Types
 | `arc42-workflow-guide` tool for process overview
 
 | *Progress tracking*
-| `arc42-status` tool for documentation completeness
+| `arc42-status` for the state of each section, `arc42-check` for gaps and contradictions
 
 | *Sensible defaults*
 | Default paths, optional parameters with fallbacks

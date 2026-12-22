@@ -1,113 +1,56 @@
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { readFileSync } from 'fs';
-import { join, dirname } from 'path';
+import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
-import type { ToolContext, ToolResponse } from './types.js';
-import { toMCPResponse } from './types.js';
+import { McpServer } from '@modelcontextprotocol/server';
+import { serveStdio, type StdioServerHandle } from '@modelcontextprotocol/server/stdio';
+import { z } from 'zod';
+import { handleToolCall, TOOL_REGISTRY } from './tools/index.js';
+import type { ToolContext } from './types.js';
 
-// Import the tool registry (Single Source of Truth for all tools)
-import { TOOL_REGISTRY } from './tools/index.js';
+/**
+ * What an agent needs to know across tools. Clients show it before any tool
+ * description, and often load the tools only when it seems to fit the task.
+ */
+export const SERVER_INSTRUCTIONS = `Create, maintain, and review software architecture documentation with the arc42 template (12 sections, stored as AsciiDoc or Markdown files in arc42-docs/). Use this server when the user wants to document an architecture, record an architecture decision (ADR), or check existing arc42 documentation.
 
-export class Arc42MCPServer {
-  private mcpServer: McpServer;
-  private projectPath!: string;
-  private context!: ToolContext;
-  private isStopping = false;
+Workflow
+1. arc42-status shows whether a workspace exists, its language and format, and the state of each section. Without a workspace, agree on language and format with the user and call arc42-init.
+2. For each section: generate-template returns the structure and the official arc42 guidance. Collect the facts from the code base and the user, then write with update-section.
+3. Change existing sections with edit-section. Record decisions with add-decision, which assigns the number.
+4. arc42-check finds gaps and contradictions. Run it before you call the documentation complete.
 
-  constructor() {
-    // Get version from package.json
-    const __dirname = dirname(fileURLToPath(import.meta.url));
-    const packageJsonPath = join(__dirname, '..', 'package.json');
-    const packageJson = JSON.parse(readFileSync(packageJsonPath, 'utf-8'));
+Rules
+- Write in the language and format of the workspace.
+- Document only what the code or the user confirms. Ask for missing facts, and never leave invented values or [placeholders].
+- State why something was decided, not only what. Keep sections short and leave out parts that do not apply.
+- Before you replace a section, read it with get-section and pass its revision as expectedRevision.`;
 
-    this.mcpServer = new McpServer({
-      name: '@arc42/mcp-server',
-      version: packageJson.version
-    });
+function readVersion(): string {
+  const packageJson = join(dirname(fileURLToPath(import.meta.url)), '..', 'package.json');
+  return JSON.parse(readFileSync(packageJson, 'utf-8')).version;
+}
+
+export function createServer(context: ToolContext): McpServer {
+  const server = new McpServer(
+    { name: '@arc42/mcp-server', title: 'arc42 Architecture Documentation', version: readVersion() },
+    { instructions: SERVER_INSTRUCTIONS }
+  );
+  for (const { name, title, description, inputSchema, outputSchema, annotations } of TOOL_REGISTRY) {
+    server.registerTool(
+      name,
+      // Strict, because a misspelled parameter such as expectedRevision must not be ignored.
+      { title, description, inputSchema: z.strictObject(inputSchema), outputSchema, annotations },
+      args => handleToolCall(name, args, context)
+    );
   }
+  return server;
+}
 
-  async initialize(projectPath: string): Promise<void> {
-    this.projectPath = projectPath;
-
-    // Create context for tools
-    this.context = {
-      projectPath: this.projectPath,
-      workspaceRoot: join(this.projectPath, 'arc42-docs')
-    };
-
-    // Register all tools
-    this.registerTools();
-
-    // Connect to stdio transport
-    const transport = new StdioServerTransport();
-
-    // Handle client disconnection - exit gracefully when transport closes
-    transport.onclose = async () => {
-      await this.stop();
-      process.exit(0);
-    };
-
-    await this.mcpServer.connect(transport);
-
-    // Monitor stdin for client disconnection (additional safety net)
-    process.stdin.on('end', async () => {
-      await this.stop();
-      process.exit(0);
-    });
-
-    // Handle stdin errors
-    // NOTE: Using console.error because stdout is reserved for MCP protocol messages
-    process.stdin.on('error', async (error: Error) => {
-      console.error('stdin error:', error);
-      await this.stop();
-      process.exit(1);
-    });
-  }
-
-  private registerTools(): void {
-    const context = this.context;
-
-    // Helper to convert ToolResponse to CallToolResult
-    const toCallToolResult = (response: ToolResponse): CallToolResult => {
-      const mcpResponse = toMCPResponse(response, !response.success);
-      return {
-        content: mcpResponse.content,
-        isError: mcpResponse.isError
-      };
-    };
-
-    // Register every tool from the registry (Single Source of Truth)
-    for (const tool of TOOL_REGISTRY) {
-      this.mcpServer.registerTool(
-        tool.name,
-        {
-          description: tool.description,
-          inputSchema: tool.inputSchema
-        },
-        async (args) => {
-          const response = await tool.handler(args as Record<string, unknown>, context);
-          return toCallToolResult(response);
-        }
-      );
-    }
-  }
-
-  async stop(): Promise<void> {
-    // Prevent re-entrant shutdown calls (avoids infinite loop)
-    if (this.isStopping) {
-      return;
-    }
-    this.isStopping = true;
-
-    try {
-      // Stop MCP server
-      await this.mcpServer.close();
-    } catch (error) {
-      // NOTE: Using console.error because stdout is reserved for MCP protocol
-      console.error('Error during shutdown:', error);
-      // Continue with shutdown even if there are errors
-    }
-  }
+/** Serve clients of the 2025 protocol revisions and of 2026-07-28 over stdio. */
+export function startServer(projectPath: string): StdioServerHandle {
+  const context: ToolContext = { projectPath, workspaceRoot: join(projectPath, 'arc42-docs') };
+  return serveStdio(() => createServer(context), {
+    // NOTE: stdout is reserved for MCP protocol messages
+    onerror: error => console.error('MCP connection error:', error)
+  });
 }

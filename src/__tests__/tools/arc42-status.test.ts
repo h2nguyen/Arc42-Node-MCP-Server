@@ -6,8 +6,11 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { writeFile, mkdir } from 'fs/promises';
 import { join } from 'path';
 import { arc42StatusHandler, arc42StatusInputSchema, arc42StatusDescription } from '../../tools/arc42-status.js';
-import { createTestContext, createInitializedWorkspace, createWorkspaceWithContent, ALL_SECTIONS } from '../fixtures/test-helpers.js';
-import type { ToolContext } from '../../types.js';
+import { arc42InitHandler } from '../../tools/arc42-init.js';
+import { generateTemplateHandler } from '../../tools/generate-template.js';
+import { updateSectionHandler } from '../../tools/update-section.js';
+import { createTestContext, createWorkspaceWithContent, ALL_SECTIONS } from '../fixtures/test-helpers.js';
+import type { Arc42Section, ToolContext } from '../../types.js';
 
 describe('arc42-status', () => {
   let context: ToolContext;
@@ -36,316 +39,167 @@ describe('arc42-status', () => {
   });
 
   describe('arc42StatusHandler', () => {
+    const SECTION = '01_introduction_and_goals';
+
+    async function initialize(config = 'projectName: my-project\nlanguage: EN\nformat: markdown\n'): Promise<void> {
+      await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
+      await writeFile(join(context.workspaceRoot, 'config.yaml'), config);
+    }
+
+    async function writeSection(section: Arc42Section, content: string): Promise<void> {
+      await writeFile(join(context.workspaceRoot, 'sections', `${section}.md`), content);
+    }
+
+    async function stateOf(section: Arc42Section): Promise<{ state: string; wordCount?: number }> {
+      return (await arc42StatusHandler({}, context)).data.sections[section];
+    }
+
     it('should fail if workspace is not initialized', async () => {
       const result = await arc42StatusHandler({}, context);
       expect(result.success).toBe(false);
       expect(result.message).toContain('not initialized');
+      expect(result.message).toContain('arc42-init');
     });
 
-    it('should return status for initialized workspace', async () => {
-      await mkdir(context.workspaceRoot, { recursive: true });
-      await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
+    it('should report project, language, format, and location', async () => {
+      await initialize('projectName: my-project\nlanguage: DE\nformat: markdown\n');
 
       const result = await arc42StatusHandler({}, context);
 
       expect(result.success).toBe(true);
-      expect(result.data.initialized).toBe(true);
-      expect(result.data.workspaceRoot).toBe(context.workspaceRoot);
-      expect(result.data.sections).toBeDefined();
+      expect(result.message).toBe('0/12 sections written');
+      expect(result.data).toMatchObject({
+        projectName: 'my-project', language: 'DE', format: 'markdown', workspaceRoot: context.workspaceRoot
+      });
+      expect(result.data.warnings).toBeUndefined();
     });
 
-    it('should show 0/12 sections with content for empty workspace', async () => {
-      await mkdir(context.workspaceRoot, { recursive: true });
-      await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
+    it('should stay small, because agents call it often', async () => {
+      await arc42InitHandler({ projectName: 'my-project' }, context);
 
       const result = await arc42StatusHandler({}, context);
 
-      expect(result.success).toBe(true);
-      expect(result.message).toContain('0/12 sections');
+      expect(JSON.stringify(result).length).toBeLessThan(1200);
     });
 
-    it('should report section exists as false when section file is missing', async () => {
-      await mkdir(context.workspaceRoot, { recursive: true });
-      await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
+    it('should report missing section files', async () => {
+      await initialize();
 
       const result = await arc42StatusHandler({}, context);
 
-      expect(result.success).toBe(true);
+      expect(result.data.progress).toEqual({ missing: 12 });
+      ALL_SECTIONS.forEach(section => expect(result.data.sections[section]).toEqual({ state: 'missing' }));
+    });
 
-      const sections = result.data.sections as Record<string, { exists: boolean }>;
-      ALL_SECTIONS.forEach(section => {
-        expect(sections[section].exists).toBe(false);
+    it('should report a fresh workspace as empty', async () => {
+      await arc42InitHandler({ projectName: 'my-project' }, context);
+
+      expect((await arc42StatusHandler({}, context)).data.progress).toEqual({ empty: 12 });
+    });
+
+    it.each(['markdown', 'asciidoc'] as const)('should not count untouched %s templates as written', async format => {
+      await arc42InitHandler({ projectName: 'my-project', format }, context);
+      for (const section of ALL_SECTIONS) {
+        const { data } = await generateTemplateHandler({ section }, context);
+        await updateSectionHandler({ section, content: data.template }, context);
+      }
+
+      const result = await arc42StatusHandler({}, context);
+
+      expect(result.message).toBe('0/12 sections written');
+      expect(result.data.progress).toEqual({ template: 12 });
+    });
+
+    it('should count a short but finished section as written', async () => {
+      await initialize();
+      await writeSection('12_glossary', '# Glossary\n\n| Term | Definition |\n|---|---|\n| Order | A confirmed cart |\n');
+
+      expect(await stateOf('12_glossary')).toMatchObject({ state: 'written' });
+      expect((await arc42StatusHandler({}, context)).message).toBe('1/12 sections written');
+    });
+
+    it('should report open placeholders and missing parts as in progress', async () => {
+      await initialize();
+      await writeSection('04_solution_strategy', '# Solution Strategy\n\nWe use a modular monolith. TODO: justify it.\n');
+      await writeSection(SECTION, '# Introduction and Goals\n\n## Requirements Overview\n\nThe shop sells books.\n');
+
+      expect((await stateOf('04_solution_strategy')).state).toBe('in-progress');
+      const { data } = await arc42StatusHandler({ detail: 'full' }, context);
+      expect(data.sections['04_solution_strategy'].openPlaceholders).toEqual(['line 3: TODO']);
+      expect(data.sections[SECTION].missingParts).toEqual(['Quality Goals', 'Stakeholders']);
+    });
+
+    it('should add file details on request', async () => {
+      await initialize('projectName: my-project\nlanguage: DE\nformat: markdown\n');
+      await writeSection('02_architecture_constraints', 'word1 word2 word3 word4 word5');
+
+      const { data } = await arc42StatusHandler({ detail: 'full' }, context);
+
+      expect(data.arc42Template).toContain('arc42 Template v');
+      expect(data.sections[SECTION].title).toContain('Einführung');
+      expect(data.sections['02_architecture_constraints']).toMatchObject({
+        wordCount: 5,
+        format: 'markdown',
+        path: join(context.workspaceRoot, 'sections', '02_architecture_constraints.md'),
+        revision: expect.stringMatching(/^[0-9a-f]{12}$/),
+        lastModified: expect.stringMatching(/^\d{4}-/)
       });
     });
 
-    it('should report section exists as true when section file is present', async () => {
-      await mkdir(context.workspaceRoot, { recursive: true });
-      await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
-
-      const sectionName = '01_introduction_and_goals';
-      const sectionPath = join(context.workspaceRoot, 'sections', `${sectionName}.md`);
-      await writeFile(sectionPath, '# Introduction\n\nSome content here.');
-
-      const result = await arc42StatusHandler({}, context);
-
-      expect(result.success).toBe(true);
-
-      const sections = result.data.sections as Record<string, { exists: boolean }>;
-      expect(sections[sectionName].exists).toBe(true);
+    it('should name the next section to work on', async () => {
+      await initialize();
+      expect((await arc42StatusHandler({}, context)).nextSteps).toEqual([`Continue with ${SECTION} (missing)`]);
     });
 
-    it('should calculate word count for existing sections', async () => {
-      await mkdir(context.workspaceRoot, { recursive: true });
-      await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
-
-      const sectionName = '02_architecture_constraints';
-      const sectionPath = join(context.workspaceRoot, 'sections', `${sectionName}.md`);
-      const content = 'word1 word2 word3 word4 word5'; // 5 words
-      await writeFile(sectionPath, content);
-
-      const result = await arc42StatusHandler({}, context);
-
-      expect(result.success).toBe(true);
-
-      const sections = result.data.sections as Record<string, { wordCount: number }>;
-      expect(sections[sectionName].wordCount).toBe(5);
-    });
-
-    it('should calculate completeness based on word count', async () => {
-      await mkdir(context.workspaceRoot, { recursive: true });
-      await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
-
-      const sectionName = '03_context_and_scope';
-      const sectionPath = join(context.workspaceRoot, 'sections', `${sectionName}.md`);
-      // 50 words = 50% completeness
-      const content = Array(50).fill('word').join(' ');
-      await writeFile(sectionPath, content);
-
-      const result = await arc42StatusHandler({}, context);
-
-      expect(result.success).toBe(true);
-
-      const sections = result.data.sections as Record<string, { completeness: number }>;
-      expect(sections[sectionName].completeness).toBe(50);
-    });
-
-    it('should cap completeness at 100%', async () => {
-      await mkdir(context.workspaceRoot, { recursive: true });
-      await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
-
-      const sectionName = '04_solution_strategy';
-      const sectionPath = join(context.workspaceRoot, 'sections', `${sectionName}.md`);
-      // 150 words should cap at 100%
-      const content = Array(150).fill('word').join(' ');
-      await writeFile(sectionPath, content);
-
-      const result = await arc42StatusHandler({}, context);
-
-      expect(result.success).toBe(true);
-
-      const sections = result.data.sections as Record<string, { completeness: number }>;
-      expect(sections[sectionName].completeness).toBe(100);
-    });
-
-    it('should calculate overall completeness', async () => {
-      await mkdir(context.workspaceRoot, { recursive: true });
-      await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
-
-      const result = await arc42StatusHandler({}, context);
-
-      expect(result.success).toBe(true);
-      expect(result.data.overallCompleteness).toBeDefined();
-      expect(typeof result.data.overallCompleteness).toBe('number');
-    });
-
-    it('should include lastModified timestamp', async () => {
-      await mkdir(context.workspaceRoot, { recursive: true });
-      await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
-
-      const sectionPath = join(context.workspaceRoot, 'sections', '01_introduction_and_goals.md');
-      await writeFile(sectionPath, 'Content');
-
-      const result = await arc42StatusHandler({}, context);
-
-      expect(result.success).toBe(true);
-      expect(result.data.lastModified).toBeDefined();
-    });
-
-    it('should include metadata for each section', async () => {
-      await mkdir(context.workspaceRoot, { recursive: true });
-      await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
-
-      const result = await arc42StatusHandler({}, context);
-
-      expect(result.success).toBe(true);
-
-      const sections = result.data.sections as Record<string, { metadata: { title: string } }>;
-      expect(sections['01_introduction_and_goals'].metadata).toBeDefined();
-      expect(sections['01_introduction_and_goals'].metadata.title).toContain('Introduction');
-    });
-
-    it('should include nextSteps in response', async () => {
-      await mkdir(context.workspaceRoot, { recursive: true });
-      await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
-
-      const result = await arc42StatusHandler({}, context);
-
-      expect(result.success).toBe(true);
-      expect(result.nextSteps).toBeDefined();
-      expect(result.nextSteps?.length).toBeGreaterThan(0);
-    });
-
-    it('should work with targetFolder parameter', async () => {
-      const { context: customContext, cleanup: customCleanup } = createInitializedWorkspace();
-
+    it('should recommend a check when every section is written', async () => {
+      const { context: written, cleanup: remove } = createWorkspaceWithContent();
       try {
-        const result = await arc42StatusHandler({
-          targetFolder: customContext.projectPath
-        }, context);
+        const parts: Partial<Record<Arc42Section, string>> = {
+          [SECTION]: '## Requirements Overview\n\n## Quality Goals\n\n## Stakeholders\n',
+          '03_context_and_scope': '## Business Context\n\n## Technical Context\n',
+          '10_quality_requirements': '## Quality Scenarios\n'
+        };
+        for (const section of ALL_SECTIONS) {
+          await writeFile(
+            join(written.workspaceRoot, 'sections', `${section}.md`),
+            `# Title\n\nOwn text about the system.\n\n${parts[section] ?? ''}`
+          );
+        }
 
-        expect(result.success).toBe(true);
-        expect(result.data.initialized).toBe(true);
+        const result = await arc42StatusHandler({ targetFolder: written.projectPath }, context);
+
+        expect(result.message).toBe('12/12 sections written');
+        expect(result.nextSteps?.[0]).toContain('arc42-check');
       } finally {
-        customCleanup();
+        remove();
       }
     });
 
-    it('should correctly count sections with content', async () => {
-      const { context: contentContext, cleanup: contentCleanup } = createWorkspaceWithContent();
-
-      try {
-        const result = await arc42StatusHandler({
-          targetFolder: contentContext.projectPath
-        }, context);
-
-        expect(result.success).toBe(true);
-        // createWorkspaceWithContent creates 3 sections with content
-        expect(result.message).toMatch(/\d\/12 sections/);
-      } finally {
-        contentCleanup();
-      }
-    });
-
-    it('should include arc42 template reference information', async () => {
-      await mkdir(context.workspaceRoot, { recursive: true });
-      await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
-
-      const result = await arc42StatusHandler({}, context);
-
-      expect(result.success).toBe(true);
-      expect(result.data.arc42TemplateReference).toBeDefined();
-      expect(result.data.arc42TemplateReference.version).toBeDefined();
-      expect(result.data.arc42TemplateReference.date).toBeDefined();
-      expect(result.data.arc42TemplateReference.source).toBeDefined();
-    });
-
-    describe('language display', () => {
-      it('should default to EN when config.yaml has no language', async () => {
-        // Arrange
-        await mkdir(context.workspaceRoot, { recursive: true });
+    describe('config.yaml problems', () => {
+      it('should fall back to EN and AsciiDoc without a config', async () => {
         await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
 
-        // Act
-        const result = await arc42StatusHandler({}, context);
+        const { data } = await arc42StatusHandler({}, context);
 
-        // Assert
-        expect(result.success).toBe(true);
-        expect(result.data.language).toBeDefined();
-        expect(result.data.language.code).toBe('EN');
-        expect(result.data.language.name).toBe('English');
+        expect(data).toMatchObject({ language: 'EN', format: 'asciidoc' });
       });
 
-      it('should read language from config.yaml', async () => {
-        // Arrange
-        await mkdir(context.workspaceRoot, { recursive: true });
-        await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
-        await writeFile(
-          join(context.workspaceRoot, 'config.yaml'),
-          'projectName: test\nlanguage: DE\n'
-        );
+      it('should warn about an unsupported language', async () => {
+        await initialize('projectName: test\nlanguage: INVALID\nformat: markdown\n');
 
-        // Act
-        const result = await arc42StatusHandler({}, context);
+        const { data } = await arc42StatusHandler({}, context);
 
-        // Assert
-        expect(result.success).toBe(true);
-        expect(result.data.language.code).toBe('DE');
-        expect(result.data.language.name).toBe('German');
-        expect(result.data.language.nativeName).toBe('Deutsch');
+        expect(data.language).toBe('EN');
+        expect(data.warnings[0]).toContain('INVALID');
       });
 
-      it('should include available languages list', async () => {
-        // Arrange
-        await mkdir(context.workspaceRoot, { recursive: true });
-        await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
+      it('should keep language and format of a config that version 2.x broke', async () => {
+        await initialize('projectName: Shop: Checkout\nversion: 1.0.0\nformat: markdown\nlanguage: DE\n');
 
-        // Act
-        const result = await arc42StatusHandler({}, context);
+        const { data } = await arc42StatusHandler({}, context);
 
-        // Assert
-        expect(result.success).toBe(true);
-        expect(result.data.availableLanguages).toBeDefined();
-        expect(Array.isArray(result.data.availableLanguages)).toBe(true);
-        expect(result.data.availableLanguages.length).toBe(11);
-
-        // Check that all 11 languages are present
-        const codes = result.data.availableLanguages.map((lang: { code: string }) => lang.code);
-        expect(codes).toContain('EN');
-        expect(codes).toContain('DE');
-        expect(codes).toContain('FR');
-      });
-
-      it('should display localized section titles based on language', async () => {
-        // Arrange
-        await mkdir(context.workspaceRoot, { recursive: true });
-        await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
-        await writeFile(
-          join(context.workspaceRoot, 'config.yaml'),
-          'projectName: test\nlanguage: DE\n'
-        );
-
-        // Act
-        const result = await arc42StatusHandler({}, context);
-
-        // Assert
-        expect(result.success).toBe(true);
-        const sections = result.data.sections as Record<string, { metadata: { title: string } }>;
-        // German title for section 1
-        expect(sections['01_introduction_and_goals'].metadata.title).toContain('Einführung');
-      });
-
-      it('should handle invalid language in config gracefully', async () => {
-        // Arrange
-        await mkdir(context.workspaceRoot, { recursive: true });
-        await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
-        await writeFile(
-          join(context.workspaceRoot, 'config.yaml'),
-          'projectName: test\nlanguage: INVALID\n'
-        );
-
-        // Act
-        const result = await arc42StatusHandler({}, context);
-
-        // Assert - should fallback to EN
-        expect(result.success).toBe(true);
-        expect(result.data.language.code).toBe('EN');
-      });
-
-      it('should read projectName from config.yaml', async () => {
-        // Arrange
-        await mkdir(context.workspaceRoot, { recursive: true });
-        await mkdir(join(context.workspaceRoot, 'sections'), { recursive: true });
-        await writeFile(
-          join(context.workspaceRoot, 'config.yaml'),
-          'projectName: my-project\nlanguage: EN\n'
-        );
-
-        // Act
-        const result = await arc42StatusHandler({}, context);
-
-        // Assert
-        expect(result.success).toBe(true);
-        expect(result.data.projectName).toBe('my-project');
+        expect(data).toMatchObject({ projectName: 'Shop: Checkout', language: 'DE', format: 'markdown' });
+        expect(data.warnings[0]).toContain('not valid YAML');
       });
     });
   });

@@ -5,6 +5,45 @@ All notable changes to the arc42 MCP Server will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2026-12-22
+
+### Breaking
+- **Leaner responses**: `language` and `format` are codes instead of objects. `arc42-status` reports a `state` per section instead of `exists` and `completeness`; `detail: "full"` adds title, path, revision, and open points. `availableLanguages`, `supportedFormats`, `metadata.title`, and similar repetitions are gone; `generate-template` returns `title` directly
+- **No more completeness percentage**: it counted words, so an untouched template reached 97% and a finished glossary 18%. The new states tell template text from own content
+- `arc42-workflow-guide` and `generate-template` follow language and format of the workspace; they used to return English AsciiDoc unless told otherwise
+- Unknown parameters are rejected instead of ignored, and a relative `targetFolder` is refused
+
+### Added
+- **`edit-section`**: replace exact text without sending the whole section
+- **`add-decision`**: adds an ADR with the next number and localized headings
+- **`arc42-check`**: finds open placeholders, leftover template examples, missing parts, quality goals without a requirement, incomplete or duplicate ADRs, broken links, and markup of the wrong format
+- **Official arc42 help texts** in all 11 languages, returned by `generate-template` and included in the npm package. They are generated from the submodule (`npm run generate:arc42-help`, `npm run check:arc42-help`)
+- Server instructions, tool titles, read-only and destructive hints, output schemas, and structured content
+- `update-section` accepts `expectedRevision` and refuses to overwrite a section that changed since it was read
+- The AsciiDoc main document includes all sections and renders as one document
+- Complete Markdown templates for Czech, Ukrainian, and Chinese
+
+### Changed
+- MCP SDK 1.x → `@modelcontextprotocol/server` 2.6, Zod 3 → 4. The server speaks the 2025 protocol revisions and 2026-07-28
+- arc42 template 9.0 → 9.1.3 (EN; other languages as published upstream). Section 10 starts with "Quality Requirements Overview" where upstream does, and refers to ISO 25010:2023
+- Russian AsciiDoc templates have the same structure as the Markdown ones; the help texts moved into the guidance
+
+### Fixed
+- **Lost updates**: parallel writes to a section overwrote each other (of 10 parallel appends, 2 survived). Writes are now atomic and locked, also across several server processes
+- Replacing written content without `expectedRevision` keeps a backup of the previous version
+- Files that are not encoded in UTF-8 are no longer damaged by a write; the tools refuse and say why
+- `arc42-init` with `force: true` moves the previous files to a backup and no longer leaves section files of the old format behind
+- Project names such as `Shop: Checkout` or `#1 Platform` broke `config.yaml`. Language and format of such files are recovered, and the tools report the problem
+- `arc42-init` works in an existing but empty `arc42-docs` folder
+- Missing accents and umlauts in the German, Spanish, and Czech AsciiDoc and the Italian Markdown templates; broken links in the Czech ones
+
+### Removed
+- Unused dependencies `chokidar` and `gray-matter`
+
+### Security
+- The tools refuse to work when the `arc42-docs` folder or a file or folder they use in it is a link to a place outside the project. Links inside the project still work. For documentation in another place, pass its folder as `targetFolder`
+- `npm audit` reports no vulnerabilities (before: 11, of which 2 critical). An installation contains 5 dependency packages instead of 120
+
 ## [2.3.1] - 2026-07-29
 
 ### Security

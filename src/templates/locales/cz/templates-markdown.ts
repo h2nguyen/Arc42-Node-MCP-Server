@@ -1,278 +1,737 @@
 /**
- * Czech Templates
- * @module templates/locales/cz/templates
+ * Czech Templates - Markdown Format
+ *
+ * Contains all arc42 section templates in Czech using Markdown syntax.
+ * Based on the official arc42 templates from vendor/arc42-template.
+ *
+ * @module templates/locales/cz/templates-markdown
  */
 
 import type { Arc42Section } from '../../../types.js';
 
+/**
+ * Get the Czech Markdown template for a specific section
+ */
 export function getTemplate(section: Arc42Section): string {
   const templates: Record<Arc42Section, () => string> = {
-    '01_introduction_and_goals': () => `# 1. Úvod a cíle
+    '01_introduction_and_goals': getIntroductionAndGoalsTemplate,
+    '02_architecture_constraints': getArchitectureConstraintsTemplate,
+    '03_context_and_scope': getContextAndScopeTemplate,
+    '04_solution_strategy': getSolutionStrategyTemplate,
+    '05_building_block_view': getBuildingBlockViewTemplate,
+    '06_runtime_view': getRuntimeViewTemplate,
+    '07_deployment_view': getDeploymentViewTemplate,
+    '08_concepts': getConceptsTemplate,
+    '09_architecture_decisions': getArchitectureDecisionsTemplate,
+    '10_quality_requirements': getQualityRequirementsTemplate,
+    '11_technical_risks': getTechnicalRisksTemplate,
+    '12_glossary': getGlossaryTemplate
+  };
+
+  return templates[section]();
+}
+
+function getIntroductionAndGoalsTemplate(): string {
+  return `# 1. Úvod a cíle
 
 ## Přehled požadavků
 
-**Účel**: Popsat relevantní požadavky a hnací síly, které musí architekti a vývojový tým zvážit.
+**Účel**: Shrnuje klíčové požadavky a omezení, se kterými musí softwaroví architekti i vývojový tým počítat.
 
 ### Klíčové požadavky
+
+<!-- Uveďte 3-5 hlavních funkčních požadavků -->
 
 | ID | Požadavek | Priorita |
 |----|-----------|----------|
 | REQ-1 | [Stručný popis] | Vysoká |
 | REQ-2 | [Stručný popis] | Střední |
 
-## Cíle kvality
+### Funkce
 
-| Priorita | Cíl kvality | Motivace |
-|----------|-------------|----------|
+<!-- Základní vlastnosti systému -->
+
+- Funkce 1: [Popis]
+- Funkce 2: [Popis]
+
+## Kvalitativní cíle
+
+**Účel**: Definujte 3-5 nejdůležitějších kvalitativních cílů, které jsou pro zainteresované strany nejdůležitější.
+
+<!-- Na základě ISO 25010:2023 upřednostněte kvality jako: -->
+<!-- Výkon, Bezpečnost, Spolehlivost, Udržovatelnost, Použitelnost atd. -->
+
+| Priorita | Kvalitativní cíl | Motivace |
+|----------|------------------|----------|
 | 1 | [např. Výkon] | [Proč je to kritické] |
 | 2 | [např. Bezpečnost] | [Proč je to kritické] |
+| 3 | [např. Udržovatelnost] | [Proč je to kritické] |
 
-## Zainteresované strany
+## Strany zainteresované na systému (stakeholder)
+
+**Účel**: Identifikujte všechny, kteří by měli architekturu znát.
 
 | Role/Jméno | Kontakt | Očekávání |
 |------------|---------|-----------|
-| Vlastník produktu | [Jméno/Email] | [Očekávání od architektury] |
+| Product Owner | [Jméno/Email] | [Co očekávají od architektury] |
 | Vývojový tým | [Název týmu] | [Co potřebují vědět] |
-`,
-    '02_architecture_constraints': () => `# 2. Omezení architektury
+| Provoz | [Tým/Osoba] | [Požadavky na nasazení a provoz] |
+| Koncoví uživatelé | [Typ] | [Očekávání uživatelského rozhraní] |
+
+**Další informace**
+
+Viz [Úvod a cíle](https://docs.arc42.org/section-1/) v dokumentaci arc42.
+`;
+}
+
+function getArchitectureConstraintsTemplate(): string {
+  return `# 2. Omezení na realizaci systému
+
+**Účel**: Dokumentujte všechny požadavky, které architekty omezují v jejich svobode navrhování a implementace.
 
 ## Technická omezení
 
-| Omezení | Pozadí/Motivace |
-|---------|-----------------|
-| [např. Cloud platforma] | [Proč toto omezení existuje] |
+| Omezení | Vysvětlení |
+|---------|------------|
+| [např. Musí běžet na Linuxu] | [Proč toto omezení existuje] |
+| [např. Java 17 minimum] | [Organizační požadavek] |
 
 ## Organizační omezení
 
-| Omezení | Pozadí/Motivace |
-|---------|-----------------|
-| [např. Struktura týmu] | [Jak to ovlivňuje architekturu] |
+| Omezení | Vysvětlení |
+|---------|------------|
+| [např. Velikost týmu: 5 vývojářů] | [Dopad na architekturu] |
+| [např. Časový rámec: 6 měsíců] | [Omezení dodání] |
 
 ## Konvence
 
-- [např. Mikroservisní architektura]
-- [např. RESTful API design]
-`,
-    '03_context_and_scope': () => `# 3. Kontext a rozsah
+| Konvence | Vysvětlení |
+|----------|------------|
+| [např. Styl kódu: Google Java Style] | [Odkaz na průvodce stylem] |
+| [např. Dokumentace: arc42] | [Požadavky na dokumentaci] |
 
-## Obchodní kontext
+**Další informace**
 
-### Diagram kontextu
+Viz [Omezení architektury](https://docs.arc42.org/section-2/) v dokumentaci arc42.
+`;
+}
 
+function getContextAndScopeTemplate(): string {
+  return `# 3. Vymezení a rozsah systému
+
+**Účel**: Vymezuje váš systém od jeho komunikačních partnerů (sousední systémy a uživatele).
+
+## Firemní kontext
+
+**Účel**: Specifikuje všechny komunikační partnery systému (uživatele, IT systémy, ...) s vysvětlením doménově specifických vstupů a výstupů.
+
+<!-- Vložte kontextový diagram (PlantUML, Mermaid nebo obrázek) -->
+
+\`\`\`plantuml
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+Person(user, "Uživatel", "Uživatel systému")
+System(system, "Váš systém", "Popis")
+System_Ext(external, "Externí systém", "Popis")
+
+Rel(user, system, "Používá")
+Rel(system, external, "Volá")
+@enduml
 \`\`\`
-[Vytvořte diagram zobrazující váš systém a externí systémy/uživatele]
-\`\`\`
 
-### Externí rozhraní
-
-| Externí entita | Rozhraní | Účel |
-|----------------|----------|------|
-| [Externí systém 1] | [API/Protokol] | [Jaká data/funkce se vyměňují] |
+| Partner | Vstup | Výstup |
+|---------|-------|--------|
+| [Jméno uživatele/systému] | [Co posílají] | [Co přijímají] |
 
 ## Technický kontext
 
-| Rozhraní | Technologie | Protokol | Formát |
-|----------|-------------|----------|--------|
-| [API 1] | [REST API] | [HTTPS] | [JSON] |
-`,
-    '04_solution_strategy': () => `# 4. Strategie řešení
+**Účel**: Specifikuje technické kanály a protokoly mezi systémem a jeho kontextem.
 
-## Klíčová rozhodnutí
+<!-- Technická infrastruktura s protokoly -->
 
-### Architektonické vzory
+| Partner | Kanál | Protokol |
+|---------|-------|----------|
+| [Název systému] | [např. REST API] | [např. HTTPS, JSON] |
+| [Název systému] | [např. Fronta zpráv] | [např. AMQP] |
 
-| Vzor | Motivace | Důsledky |
-|------|----------|----------|
-| [např. Mikroservisy] | [Proč byl tento vzor zvolen] | [Výhody a kompromisy] |
+**Další informace**
 
-### Technologická rozhodnutí
+Viz [Kontext a rozsah](https://docs.arc42.org/section-3/) v dokumentaci arc42.
+`;
+}
 
-| Komponenta | Technologie | Důvod |
-|------------|-------------|-------|
-| Backend | [např. Node.js] | [Proč bylo zvoleno] |
-| Frontend | [např. React] | [Důvody] |
-`,
-    '05_building_block_view': () => `# 5. Pohled stavebních bloků
+function getSolutionStrategyTemplate(): string {
+  return `# 4. Strategie řešení
 
-## Úroveň 1: Kontext systému
+**Účel**: Shrnutí zásadních rozhodnutí a strategií řešení, které utvářejí architekturu.
 
-### Whitebox: Celkový systém
+## Technologická rozhodnutí
 
+| Rozhodnutí | Volba | Zdůvodnění |
+|------------|-------|------------|
+| Programovací jazyk | [např. TypeScript] | [Proč tato volba] |
+| Framework | [např. NestJS] | [Proč tato volba] |
+| Databáze | [např. PostgreSQL] | [Proč tata volba] |
+
+## Dekompozice nejvyšší úrovně
+
+Popište strukturu na vysoké úrovni:
+
+- [např. Vrstvená architektura]
+- [např. Mikroslužby]
+- [např. Řízená událostmi]
+
+## Strategie dosažení kvality
+
+| Kvalitativní cíl | Strategie dosažení |
+|------------------|--------------------|
+| [Výkon] | [např. Cache, asynchronní zpracování] |
+| [Bezpečnost] | [např. OAuth2, šifrování v klidu] |
+| [Udržovatelnost] | [např. Čistá architektura, komplexní testy] |
+
+**Další informace**
+
+Viz [Strategie řešení](https://docs.arc42.org/section-4/) v dokumentaci arc42.
+`;
+}
+
+function getBuildingBlockViewTemplate(): string {
+  return `# 5. Perspektiva stavebních bloků
+
+**Účel**: Statická dekompozice systému na stavební bloky s jejich závislostmi.
+
+## Úroveň 1: Celý systém
+
+**Účel**: Popis white-box ukazuje vnitřní strukturu celého systému.
+
+### Popis white-box
+
+<!-- Vložte diagram komponent -->
+
+\`\`\`plantuml
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+Container(web, "Webová aplikace", "React", "Uživatelské rozhraní")
+Container(api, "API Server", "Node.js", "Obchodní logika")
+ContainerDb(db, "Databáze", "PostgreSQL", "Úložiště dat")
+
+Rel(web, api, "Volá", "REST/JSON")
+Rel(api, db, "Čte/Zapisuje", "SQL")
+@enduml
 \`\`\`
-[Diagram komponent s hlavními stavebními bloky]
+
+### Obsažené stavební bloky
+
+| Stavební blok | Popis |
+|---------------|-------|
+| [Komponenta A] | [Odpovědnost a účel] |
+| [Komponenta B] | [Odpovědnost a účel] |
+
+## Úroveň 2: [Název subsystému]
+
+**Účel**: Rozklad hlavních komponent na menší stavební bloky.
+
+### White-box [Komponenta A]
+
+<!-- Popište vnitřní strukturu Komponenty A -->
+
+| Stavební blok | Popis |
+|---------------|-------|
+| [Sub-komponenta A.1] | [Odpovědnost] |
+| [Sub-komponenta A.2] | [Odpovědnost] |
+
+**Další informace**
+
+Viz [Perspektiva stavebních bloků](https://docs.arc42.org/section-5/) v dokumentaci arc42.
+`;
+}
+
+function getRuntimeViewTemplate(): string {
+  return `# 6. Perspektiva chování za běhu (runtime)
+
+**Účel**: Dokumentujte chování a interakce stavebních bloků za běhu.
+
+## Scénář 1: [např. Přihlášení uživatele]
+
+<!-- Popište chování za běhu pro klíčový scénář -->
+
+\`\`\`plantuml
+@startuml
+actor Uživatel
+participant "Webová aplikace" as Web
+participant "API Server" as API
+participant "Autentizační služba" as Auth
+database "Uživatelská DB" as DB
+
+Uživatel -> Web: Zadání údajů
+Web -> API: POST /auth/login
+API -> Auth: Ověření údajů
+Auth -> DB: Dotaz na uživatele
+DB --> Auth: Data uživatele
+Auth --> API: JWT token
+API --> Web: Úspěch + token
+Web --> Uživatel: Dashboard
+@enduml
 \`\`\`
 
-| Komponenta | Zodpovědnost |
-|------------|--------------|
-| [Komponenta 1] | [Co dělá] |
-| [Komponenta 2] | [Co dělá] |
-`,
-    '06_runtime_view': () => `# 6. Pohled běhu
+### Popis
 
-## Klíčové scénáře
+1. Uživatel zadá přihlašovací údaje do webové aplikace
+2. Webová aplikace odešle požadavek na přihlášení na API server
+3. API ověří údaje vůči autentizační službě
+4. Při úspěchu je vrácen JWT token
 
-### Scénář 1: [Název]
+## Scénář 2: [např. Zpracování dat]
 
-**Popis**: [Co se děje v tomto scénáři]
+<!-- Zdokumentujte další důležitý scénář za běhu -->
 
-\`\`\`mermaid
-sequenceDiagram
-    participant Uživatel
-    participant Frontend
-    participant API
-    participant Databáze
+### Popis
+
+[Popište kroky a interakce]
+
+**Další informace**
+
+Viz [Perspektiva runtime](https://docs.arc42.org/section-6/) v dokumentaci arc42.
+`;
+}
+
+function getDeploymentViewTemplate(): string {
+  return `# 7. Perspektiva nasazení softwaru (deployment)
+
+**Účel**: Technická infrastruktura s prostředími, počítači, procesory, topologiemi.
+
+## Úroveň infrastruktury 1
+
+**Účel**: Přehled infrastruktury nasazení.
+
+\`\`\`plantuml
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Deployment.puml
+
+Deployment_Node(cloud, "Cloudový poskytovatel", "AWS/Azure/GCP") {
+    Deployment_Node(web_tier, "Webová vrstva") {
+        Container(web, "Webový server", "nginx", "Statické soubory + reverzní proxy")
+    }
+    Deployment_Node(app_tier, "Aplikační vrstva") {
+        Container(api, "API Server", "Node.js", "Obchodní logika")
+    }
+    Deployment_Node(data_tier, "Datová vrstva") {
+        ContainerDb(db, "Databáze", "PostgreSQL", "Primární úložiště")
+    }
+}
+@enduml
 \`\`\`
-`,
-    '07_deployment_view': () => `# 7. Pohled nasazení
 
-## Přehled infrastruktury
+### Motivace
 
+[Proč byla zvolena tato architektura nasazení]
+
+### Kvalitativní a výkonnostní vlastnosti
+
+[Jak toto nasazení podporuje kvalitativní cíle]
+
+## Úroveň infrastruktury 2
+
+**Účel**: Podrobný pohled na konkrétní uzly nasazení.
+
+### [Název uzlu]
+
+| Aspekt | Popis |
+|--------|-------|
+| Hardware | [např. 4 vCPU, 16GB RAM] |
+| Software | [např. Ubuntu 22.04, Docker 24.x] |
+| Síť | [např. VPC, bezpečnostní skupiny] |
+
+**Další informace**
+
+Viz [Perspektiva nasazení](https://docs.arc42.org/section-7/) v dokumentaci arc42.
+`;
+}
+
+function getConceptsTemplate(): string {
+  return `# 8. Průřezové (cross-cutting) koncepty
+
+**Účel**: Přesahující principy a řešení relevantní pro více částí systému.
+
+## Doménový model
+
+<!-- Základní doménové koncepty a jejich vztahy -->
+
+\`\`\`plantuml
+@startuml
+class Uživatel {
+  +id: UUID
+  +email: String
+  +jméno: String
+}
+class Objednávka {
+  +id: UUID
+  +stav: StavObjednávky
+  +vytvořeno: DateTime
+}
+Uživatel "1" -- "*" Objednávka : vytváří
+@enduml
 \`\`\`
-[Diagram zobrazující servery, kontejnery, sítě]
-\`\`\`
 
-## Prostředí
-
-### Produkční prostředí
-
-| Komponenta | Technologie | Konfigurace |
-|------------|-------------|-------------|
-| [Aplikační server] | [AWS ECS] | [Specifikace] |
-`,
-    '08_concepts': () => `# 8. Průřezové koncepty
-
-## Doménové modely
-
-### Klíčové entity
-
-| Entita | Zodpovědnost | Vztahy |
-|--------|--------------|--------|
-| [Entita 1] | [Účel] | [Související entity] |
-
-## Bezpečnost
+## Koncept bezpečnosti
 
 ### Autentizace
-- Metoda: [JWT, OAuth2, atd.]
+
+[Popište přístup k autentizaci: JWT, OAuth2, atd.]
 
 ### Autorizace
-- Model: [RBAC, ABAC, atd.]
-`,
-    '09_architecture_decisions': () => `# 9. Architektonická rozhodnutí
 
-## Formát ADR
+[Popište přístup k autorizaci: RBAC, ABAC, atd.]
 
-- **Kontext**: Jaký problém řešíme?
-- **Rozhodnutí**: Co jsme se rozhodli udělat
-- **Důsledky**: Co se stane jednodušším nebo těžším
+## Zpracování chyb
 
-### ADR-001: [Název rozhodnutí]
+[Popište, jak jsou chyby zpracovávány v celém systému]
 
-**Datum**: [RRRR-MM-DD]
-**Status**: [Navrženo | Přijato | Zastaralé]
+- [např. Globální handler chyb]
+- [např. Strukturované odpovědi na chyby]
+- [např. Strategie logování chyb]
 
-**Kontext**: [Popis problému]
+## Logování a monitoring
 
-**Rozhodnutí**: [Co jsme se rozhodli]
+| Aspekt | Přístup |
+|--------|---------|
+| Logování | [např. Strukturované JSON logy, ELK stack] |
+| Metriky | [např. Prometheus, Grafana] |
+| Trasování | [např. OpenTelemetry, Jaeger] |
 
-**Důsledky**:
-- Pozitivní: [Výhoda 1]
-- Negativní: [Kompromis 1]
-`,
-    '10_quality_requirements': () => `# 10. Požadavky na kvalitu
+## Strategie testování
 
-## Strom kvality
+| Typ | Rozsah | Cílové pokrytí |
+|-----|--------|----------------|
+| Unit testy | Jednotlivé funkce/třídy | 80% |
+| Integrační testy | Interakce komponent | Klíčové cesty |
+| E2E testy | Celé uživatelské cesty | Kritické toky |
 
-\`\`\`
-Kvalita
-├── Výkon
-├── Bezpečnost
-├── Spolehlivost
-└── Udržovatelnost
+**Další informace**
+
+Viz [Průřezové koncepty](https://docs.arc42.org/section-8/) v dokumentaci arc42.
+`;
+}
+
+function getArchitectureDecisionsTemplate(): string {
+  return `# 9. Rozhodnutí o architektuře
+
+**Účel**: Dokumentujte důležitá, drahá, rozsáhlá nebo riskantní architektonická rozhodnutí.
+
+## ADR-001: [Název rozhodnutí]
+
+### Stav
+
+[Navrženo | Přijato | Zastaralé | Nahrazeno]
+
+### Kontext
+
+[Popište problém motivující toto rozhodnutí]
+
+### Rozhodnutí
+
+[Popište rozhodnutí, které bylo učiněno]
+
+### Důsledky
+
+**Pozitivní:**
+
+- [Výhoda 1]
+- [Výhoda 2]
+
+**Negativní:**
+
+- [Nevýhoda 1]
+- [Nevýhoda 2]
+
+### Zvážené alternativy
+
+| Alternativa | Výhody | Nevýhody |
+|-------------|--------|----------|
+| [Možnost A] | [Výhody] | [Nevýhody] |
+| [Možnost B] | [Výhody] | [Nevýhody] |
+
+---
+
+## ADR-002: [Název rozhodnutí]
+
+<!-- Použijte stejnou šablonu pro další rozhodnutí -->
+
+**Další informace**
+
+Viz [Rozhodnutí o architektuře](https://docs.arc42.org/section-9/) v dokumentaci arc42.
+`;
+}
+
+function getQualityRequirementsTemplate(): string {
+  return `# 10. Požadavky na kvalitu
+
+**Účel**: Konkrétní požadavky na kvalitu se scénáři pro vyhodnocení.
+
+## Přehled požadavků na kvalitu
+
+<!-- Vizuální reprezentace kvalitativních cílů a jejich upřesnění -->
+
+\`\`\`plantuml
+@startmindmap
+* Kvalita
+** Výkon
+*** Doba odezvy
+*** Propustnost
+** Bezpečnost
+*** Autentizace
+*** Autorizace
+** Udržovatelnost
+*** Modularita
+*** Testovatelnost
+@endmindmap
 \`\`\`
 
 ## Scénáře kvality
 
-| Aspekt | Popis |
-|--------|-------|
-| Scénář | Uživatel požaduje data při normální zátěži |
-| Měřítko | 95. percentil doby odezvy < 200ms |
-`,
-    '11_technical_risks': () => `# 11. Rizika a technický dluh
+### Scénáře výkonu
 
-## Rizika
+| ID | Scénář | Očekávaná odezva | Priorita |
+|----|--------|------------------|----------|
+| PERF-1 | Uživatel požaduje dashboard při normální zátěži | < 200ms | Vysoká |
+| PERF-2 | Systém zvládne 1000 současných uživatelů | Žádná degradace | Střední |
 
-| Riziko | Pravděpodobnost | Dopad | Status |
-|--------|-----------------|-------|--------|
-| [Riziko 1] | [Vysoká/Střední/Nízká] | [Vysoký/Střední/Nízký] | [Otevřeno/Zmírněno] |
+### Scénáře bezpečnosti
 
-## Technický dluh
+| ID | Scénář | Očekávané chování | Priorita |
+|----|--------|-------------------|----------|
+| SEC-1 | Neplatný pokus o přihlášení | Zamknutí účtu po 5 pokusech | Vysoká |
+| SEC-2 | Neautorizovaný přístup k API | 401 odpověď, auditní log | Vysoká |
 
-| Položka | Typ | Dopad | Priorita |
-|---------|-----|-------|----------|
-| [Dluh 1] | [Kód/Architektura] | [Vysoký/Střední/Nízký] | [1-5] |
-`,
-    '12_glossary': () => `# 12. Slovník
+### Scénáře udržovatelnosti
 
-## Obchodní pojmy
+| ID | Scénář | Očekávaná náročnost | Priorita |
+|----|--------|---------------------|----------|
+| MAINT-1 | Přidání nového typu entity | < 2 dny vývoje | Střední |
+| MAINT-2 | Aktualizace verze závislosti | < 4 hodiny včetně testů | Střední |
 
-| Pojem | Definice |
-|-------|----------|
-| [Obchodní pojem 1] | [Jasná, stručná definice] |
+**Další informace**
 
-## Technické pojmy
-
-| Pojem | Definice | Synonyma |
-|-------|----------|----------|
-| [Technický pojem 1] | [Definice] | [Alternativní názvy] |
-`
-  };
-  return templates[section]();
-}
-
-export function getWorkflowGuide(): string {
-  return `# Průvodce dokumentací architektury arc42
-
-## Přehled
-
-Tento průvodce vám pomůže dokumentovat architekturu softwaru pomocí šablony arc42.
-
-## 12 sekcí arc42
-
-1. **Úvod a cíle** - Definujte, co stavíte a proč
-2. **Omezení architektury** - Co nesmíte dělat?
-3. **Kontext a rozsah** - Co je uvnitř a co venku?
-4. **Strategie řešení** - Vysokoúrovňový přístup
-5. **Pohled stavebních bloků** - Statická struktura
-6. **Pohled běhu** - Dynamické chování
-7. **Pohled nasazení** - Infrastruktura
-8. **Průřezové koncepty** - Vzory používané v celém systému
-9. **Architektonická rozhodnutí** - Důležitá rozhodnutí
-10. **Požadavky na kvalitu** - Scénáře kvality
-11. **Rizika a technický dluh** - Co se může pokazit?
-12. **Slovník** - Definice pojmů
-
-## Zdroje
-
-- [arc42 Web](https://arc42.org/)
+Viz [Požadavky na kvalitu](https://docs.arc42.org/section-10/) v dokumentaci arc42.
 `;
 }
 
+function getTechnicalRisksTemplate(): string {
+  return `# 11. Rizika a technické dluhy
+
+**Účel**: Identifikujte a sledujte známá technická rizika a nahromaděný technický dluh.
+
+## Technická rizika
+
+| Riziko | Popis | Pravděpodobnost | Zmírnění |
+|--------|-------|-----------------|----------|
+| [např. Výpadek API třetí strany] | [Externí služba, na které závisíme] | Střední | [Circuit breaker, fallback] |
+| [např. Ztráta dat] | [Poškození databáze] | Nízká | [Zálohy, replikace] |
+
+## Technický dluh
+
+| Položka | Popis | Dopad | Priorita |
+|---------|-------|-------|----------|
+| [např. Zastaralá autentizace] | [Starý autentizační systém potřebuje nahrazení] | Vysoký | Střední |
+| [např. Chybějící testy] | [Pokrytí pod cílem v modulu X] | Střední | Nízká |
+
+## Monitoring rizik
+
+[Popište, jak jsou rizika monitorována a kontrolována]
+
+- [např. Týdenní schůzky k rizikům]
+- [např. Automatizovaná monitorovací upozornění]
+
+**Další informace**
+
+Viz [Rizika a technický dluh](https://docs.arc42.org/section-11/) v dokumentaci arc42.
+`;
+}
+
+function getGlossaryTemplate(): string {
+  return `# 12. Slovník pojmů
+
+**Účel**: Definujte důležité doménové a technické termíny používané v dokumentaci architektury.
+
+## Doménové termíny
+
+| Termín | Definice |
+|--------|----------|
+| [Doménový termín 1] | [Jasná, stručná definice] |
+| [Doménový termín 2] | [Jasná, stručná definice] |
+
+## Technické termíny
+
+| Termín | Definice |
+|--------|----------|
+| [Technický termín 1] | [Jasná, stručná definice] |
+| [Technický termín 2] | [Jasná, stručná definice] |
+
+## Zkratky
+
+| Zkratka | Význam |
+|---------|--------|
+| API | Application Programming Interface (Rozhraní pro programování aplikací) |
+| JWT | JSON Web Token |
+| REST | Representational State Transfer |
+
+**Další informace**
+
+Viz [Slovník pojmů](https://docs.arc42.org/section-12/) v dokumentaci arc42.
+`;
+}
+
+/**
+ * Get the Czech workflow guide in Markdown format
+ */
+export function getWorkflowGuide(): string {
+  return `# Průvodce pracovním postupem dokumentace architektury arc42
+
+## Přehled
+
+Tento průvodce vám pomáhá dokumentovat vaši softwarovou architekturu pomocí šablony arc42. Šablona arc42 je praktická, ověřená šablona pro dokumentaci softwarových a systémových architektur.
+
+## Dostupné jazyky
+
+Tento arc42 MCP Server podporuje více jazyků pro dokumentaci:
+
+| Kód | Jazyk | Název v národním jazyce |
+|-----|-------|-------------------------|
+| EN | Angličtina | English |
+| DE | Němčina | Deutsch |
+| CZ | Čeština | Čeština |
+| ES | Španělština | Español |
+| FR | Francouzština | Français |
+| IT | Italština | Italiano |
+| NL | Holandština | Nederlands |
+| PT | Portugalština | Português |
+| RU | Ruština | Русский |
+| UKR | Ukrajinština | Українська |
+| ZH | Čínština | 中文 |
+
+## Začátek práce
+
+### Krok 1: Inicializace pracovního prostoru
+
+Použijte nástroj \`arc42-init\` k vytvoření pracovního prostoru pro dokumentaci:
+
+\`\`\`
+arc42-init(projectName: "Můj projekt", language: "CZ")
+\`\`\`
+
+Můžete specifikovat jiný jazyk pomocí ISO kódu jazyka.
+
+### Krok 2: Kontrola stavu
+
+Použijte \`arc42-status\` pro zobrazení aktuálního stavu vaší dokumentace:
+
+\`\`\`
+arc42-status()
+\`\`\`
+
+### Krok 3: Generování šablon sekcí
+
+Použijte \`generate-template\` pro získání podrobných šablon pro každou sekci:
+
+\`\`\`
+generate-template(section: "01_introduction_and_goals", language: "CZ")
+\`\`\`
+
+## 12 sekcí arc42
+
+1. **Úvod a cíle** - Začněte zde! Definujte, co stavíte a proč.
+2. **Omezení architektury** - Co NESMÍTE dělat?
+3. **Kontext a rozsah** - Co je uvnitř a co venku?
+4. **Strategie řešení** - Přístup na vysoké úrovni k řešení problému.
+5. **Perspektiva stavebních bloků** - Statická struktura vašeho systému.
+6. **Perspektiva runtime** - Dynamické chování a scénáře.
+7. **Perspektiva nasazení** - Jak je systém nasazen a provozován?
+8. **Průřezové koncepty** - Vzory používané napříč systémem.
+9. **Rozhodnutí o architektuře** - Důležitá rozhodnutí a jejich zdůvodnění.
+10. **Požadavky na kvalitu** - Konkrétní scénáře kvality.
+11. **Rizika a technický dluh** - Co se může pokazit?
+12. **Slovník pojmů** - Definujte své termíny.
+
+## Osvědčené postupy
+
+1. **Začněte sekcí 1** - Pochopení cílů je základní
+2. **Buďte struční** - arc42 je pragmatický, ne byrokratický
+3. **Používejte diagramy** - Obrázek vydá za tisíc slov
+4. **Dokumentujte rozhodnutí** - Budoucí vy poděkujete současnému vám
+5. **Iterujte** - Dokumentace architektury není nikdy "hotova"
+
+## Dostupné nástroje
+
+- \`arc42-init\` - Inicializace pracovního prostoru dokumentace
+- \`arc42-status\` - Kontrola stavu dokumentace
+- \`generate-template\` - Generování šablon sekcí
+- \`update-section\` - Aktualizace obsahu sekce
+- \`edit-section\` - Úprava částí sekce
+- \`add-decision\` - Přidání architektonického rozhodnutí (ADR)
+- \`get-section\` - Čtení obsahu sekce
+- \`arc42-check\` - Vyhledání mezer a rozporů
+- \`arc42-workflow-guide\` - Zobrazení tohoto průvodce
+
+## Zdroje
+
+- [Webové stránky arc42](https://arc42.org/)
+- [Dokumentace arc42](https://docs.arc42.org/)
+- [Příklady arc42](https://arc42.org/examples)
+`;
+}
+
+/**
+ * Get the Czech README content in Markdown format
+ */
 export function getReadmeContent(projectName?: string): string {
   const name = projectName || 'Projekt';
   return `# ${name} - Dokumentace architektury
 
-Tento adresář obsahuje dokumentaci architektury pro ${name}, založenou na šabloně arc42.
+Tento adresář obsahuje dokumentaci architektury pro ${name}, následující šablonu arc42.
 
 ## Struktura
 
-- \`sections/\` - Jednotlivé markdown soubory sekcí (12 sekcí)
+- \`sections/\` - Jednotlivé Markdown soubory sekcí (12 sekcí)
 - \`images/\` - Diagramy a obrázky
+- \`arc42-documentation.md\` - Hlavní kombinovaná dokumentace
 - \`config.yaml\` - Konfigurace
 
-## Začínáme
+## 12 sekcí arc42
+
+1. **Úvod a cíle** - Požadavky, kvalitativní cíle, zainteresované strany
+2. **Omezení architektury** - Technická a organizační omezení
+3. **Kontext a rozsah** - Obchodní a technický kontext
+4. **Strategie řešení** - Základní rozhodnutí a strategie
+5. **Perspektiva stavebních bloků** - Statická dekompozice
+6. **Perspektiva runtime** - Dynamické chování
+7. **Perspektiva nasazení** - Infrastruktura a nasazení
+8. **Průřezové koncepty** - Celkové předpisy a přístupy
+9. **Rozhodnutí o architektuře** - Důležitá rozhodnutí (ADR)
+10. **Požadavky na kvalitu** - Strom kvality a scénáře
+11. **Rizika a technický dluh** - Známé problémy a rizika
+12. **Slovník pojmů** - Důležité termíny
+
+## Začátek práce
 
 1. Začněte sekcí 1: Úvod a cíle
-2. Procházejte sekce iterativně
-3. Používejte diagramy pro ilustraci konceptů
+2. Pracujte na sekcích iterativně
+3. Používejte diagramy k ilustraci konceptů
+4. Zameřte se na rozhodnutí, ne na detaily implementace
+
+## Generování dokumentace
+
+Použijte MCP nástroje pro:
+
+- Kontrolu stavu: \`arc42-status\`
+- Generování šablon: \`generate-template\`
+- Aktualizaci sekcí: \`update-section\`
+
+## Zdroje
+
+- [Webové stránky arc42](https://arc42.org/)
+- [Dokumentace arc42](https://docs.arc42.org/)
+- [Příklady arc42](https://arc42.org/examples)
 `;
 }
