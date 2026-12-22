@@ -19,7 +19,7 @@
 | Standard MCP transport mechanism for local tool execution
 
 | *TC-4: TypeScript*
-| Implementation in TypeScript 5.7+
+| Implementation in TypeScript 7.1+
 | Type safety, better IDE support, maintainability
 
 | *TC-5: Multi-Format Output*
@@ -104,7 +104,7 @@
 | Schemas for tool inputs and outputs
 
 | `yaml`
-| ^2.3.4
+| ^2.9.1
 | YAML configuration file handling
 |===
 
@@ -115,11 +115,11 @@
 | Package | Version | Purpose
 
 | `typescript`
-| ^5.7.2
+| ^7.1.2
 | TypeScript compiler
 
 | `vitest`
-| ^4.1.11
+| ^5.1.2
 | Test framework
 
 | `@modelcontextprotocol/client`
@@ -127,10 +127,10 @@
 | Contract tests over stdio
 
 | `tsx`
-| ^4.7.0
+| ^4.23.16
 | TypeScript execution for development
 
 | `rimraf`
-| ^6.0.1
+| ^6.1.6
 | Cross-platform file deletion
 |===

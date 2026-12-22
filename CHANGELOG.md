@@ -5,6 +5,18 @@ All notable changes to the arc42 MCP Server will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- Development toolchain: TypeScript 5.9 → 7.1, Vitest and `@vitest/coverage-v8` 4.1 → 5.1, `@types/node` 22 → 24 (the minimum Node.js version). The compiled JavaScript does not change
+- `tsconfig.json` names the Node.js types, because TypeScript no longer includes all `@types` packages by default
+- CI: `actions/checkout`, `actions/setup-node`, and `codecov/codecov-action` v4 → v7. The old versions target Node.js 20, which GitHub has deprecated
+- The Docker build uses `npm ci --omit=dev` instead of the deprecated `--only=production`
+- CI builds the server before the tests, so the MCP contract tests run there; they were skipped without `dist/`
+
+### Fixed
+- `npm run dev` crashed at startup because a type was exported as a value
+
 ## [3.0.0] - 2026-12-22
 
 ### Breaking
