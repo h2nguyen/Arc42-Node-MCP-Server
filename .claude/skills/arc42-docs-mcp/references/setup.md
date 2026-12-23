@@ -106,14 +106,22 @@ Find your NVM path with: `which npx`
 
 ## Workspace Configuration
 
-The server needs a workspace path where it creates the `arc42-docs/` directory. There are three ways to provide it:
+The server needs a workspace path where it creates the documentation folder, `arc42-docs/` by default. There are three ways to provide it:
 
 | Method | When Used | Example |
 |--------|-----------|---------|
-| **Startup argument** | Passed as the last CLI argument at server start | `arc42-mcp /path/to/project` |
+| **Startup argument** | Passed as a CLI argument at server start | `arc42-mcp /path/to/project` |
 | **`targetFolder` parameter** | Per-tool override on individual calls | `{ "targetFolder": "/other/project" }` |
 | **Fallback** | When neither above is provided | Current working directory |
 
 **Priority:** `targetFolder` parameter > startup argument > current working directory
 
 Use the `targetFolder` parameter when working with multiple projects simultaneously.
+
+### Documentation Folder
+
+The server finds existing documentation in `arc42-docs`, `arc42`, `docs/arc42`, `docs/arc42-docs`, `docs/architecture`, and `architecture`. For any other folder of the project, add `--docs-folder` to the startup arguments of every client that works on the project (server versions after 3.0.1):
+
+```json
+"args": ["-y", "@h2nguyen/arc42-node-mcp-server", "/path/to/project", "--docs-folder", "documentation/software"]
+```

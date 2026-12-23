@@ -381,10 +381,11 @@ package "Facade Pattern" {
 [source]
 ----
 src/
-├── index.ts                 # Entry point, CLI handling
+├── index.ts                 # Entry point
+├── command-line.ts          # Project path and --docs-folder
 ├── server.ts                # Server instructions, tool registration, stdio
 ├── types.ts                 # Types, constants, utilities
-├── workspace.ts             # Config, locks, revisions, atomic writes, backups
+├── workspace.ts             # Folder, config, locks, revisions, atomic writes, backups
 ├── content-analysis.ts      # Tells template text from own content
 ├── section-reference.ts     # Expected headings of a section, per language
 ├── decisions.ts             # Reads ADRs from section 9

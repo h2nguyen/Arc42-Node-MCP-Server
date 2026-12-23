@@ -138,7 +138,7 @@ The server exposes 9 tools via the MCP protocol. Every tool accepts an optional 
 | Workflow guidance (JSON)
 
 | `arc42-init`
-| `projectName`, `language?`, `format?`, `force?`
+| `projectName`, `language?`, `format?`, `docsFolder?`, `force?`
 | Initialization status (JSON)
 
 | `arc42-status`

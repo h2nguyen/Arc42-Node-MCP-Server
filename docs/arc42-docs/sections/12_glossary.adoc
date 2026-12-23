@@ -134,7 +134,7 @@
 | One of the 12 numbered parts of the arc42 template (e.g., "01_introduction_and_goals").
 
 | *Workspace*
-| The `arc42-docs/` directory created by the server to store architecture documentation files.
+| The folder with the architecture documentation: `arc42-docs/` by default, or another folder of the project (ADR-018).
 
 | *ToolContext*
 | Internal data structure containing project path and workspace root for tool execution.
@@ -143,7 +143,10 @@
 | Standardized response format from tool handlers, containing success status, message, and optional data.
 
 | *targetFolder*
-| Optional parameter allowing tools to operate on a specific directory instead of the default workspace.
+| Optional parameter allowing tools to operate on another project, or on a documentation folder given directly.
+
+| *docsFolder*
+| Optional parameter of `arc42-init`: the folder in the project where the workspace is created.
 
 | *config.yaml*
 | YAML configuration file storing project metadata including name, version, language, format, and arc42 template reference.

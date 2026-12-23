@@ -31,12 +31,12 @@ The `arc42-mcp-server` MCP server must be configured and running. See [setup ins
 
 ## Tool Reference
 
-All tools accept `targetFolder`: the absolute path of the folder that contains `arc42-docs/`. It is only needed for projects other than the server default. Unknown parameters are rejected.
+All tools accept `targetFolder`: the absolute path of the project, or of its documentation folder. It is only needed for projects other than the server default, and for documentation in an unusual folder. Unknown parameters are rejected.
 
 | Tool | Parameters | Use it to |
 |------|------------|-----------|
 | `arc42-status` | `detail?`: `concise` (default), `full` | See language, format, and the state of each section. `full` adds titles, revisions, and open points |
-| `arc42-init` | `projectName`, `language?`, `format?`, `force?` | Create the workspace, once per project |
+| `arc42-init` | `projectName`, `language?`, `format?`, `docsFolder?`, `force?` | Create the workspace, once per project |
 | `arc42-workflow-guide` | `language?`, `format?` | Read the overview of sections, order, and best practices |
 | `generate-template` | `section`, `include?`: `all` (default), `template`, `guidance`; `language?`, `format?` | Get the structure of a section and the official arc42 guidance |
 | `get-section` | `section` | Read a section and its `revision` |
@@ -49,7 +49,9 @@ Language and format come from the workspace. Pass `language` or `format` to `gen
 
 **States of a section:** `missing`, `empty` (only a heading), `template` (template text without own content), `in-progress` (open placeholders or missing parts), `written`. The state describes the structure, not whether the content is correct.
 
-**Overwriting:** `arc42-init` with `force: true` starts over with empty sections. The previous files move to `arc42-docs/.backup/`. Only use it when the user explicitly asks for it.
+**Overwriting:** `arc42-init` with `force: true` starts over with empty sections. The previous files move to `.backup/` in the documentation folder. Only use it when the user explicitly asks for it.
+
+**Documentation folder:** The tools find the documentation in `arc42-docs`, `arc42`, `docs/arc42`, `docs/arc42-docs`, `docs/architecture`, and `architecture`. To create it in one of these folders, pass `docsFolder` to `arc42-init` (server versions after 3.0.1; older ones only know `arc42-docs`). Do not pass the new folder as `targetFolder`: that would create `arc42-docs` inside it. If a tool reports several folders, ask the user which one to use.
 
 ---
 

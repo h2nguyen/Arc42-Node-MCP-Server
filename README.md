@@ -23,6 +23,7 @@ A Model Context Protocol (MCP) server that helps you create comprehensive archit
   * [Understanding Workspace Configuration](#understanding-workspace-configuration)
     * [Option 1: Default Workspace Path (Server Startup Argument)](#option-1-default-workspace-path-server-startup-argument)
     * [Option 2: Dynamic targetFolder Parameter (Per-Tool Override)](#option-2-dynamic-targetfolder-parameter-per-tool-override)
+    * [Option 3: Documentation Folder](#option-3-documentation-folder)
     * [Recommendation](#recommendation)
   * [First Steps](#first-steps)
 * [🛠️ Available Tools](#-available-tools)
@@ -375,7 +376,7 @@ If you see "MCP error -32001: Request timed out" or the server fails to start, t
 
 ### Understanding Workspace Configuration
 
-The arc42 MCP server needs to know **where to create and manage documentation files**. There are two ways to configure this:
+The arc42 MCP server needs to know **where to create and manage documentation files**. There are three settings:
 
 #### Option 1: Default Workspace Path (Server Startup Argument)
 
@@ -385,7 +386,7 @@ When starting the MCP server, you can provide a default workspace path as a comm
 node dist/index.js /path/to/my-project
 ```
 
-This sets `/path/to/my-project` as the default location. The server will create documentation at `/path/to/my-project/arc42-docs/`.
+This sets `/path/to/my-project` as the default location. The server will create documentation at `/path/to/my-project/arc42-docs/`, unless you choose [another folder](#option-3-documentation-folder).
 
 **In MCP configurations:**
 - Claude Desktop: `"args": ["/path/to/your/project"]`
@@ -412,6 +413,25 @@ This is useful when:
 
 **Priority**: `targetFolder` parameter (if provided) > Server startup argument > Current working directory
 
+#### Option 3: Documentation Folder
+
+The documentation does not have to be in `arc42-docs/`. The tools find it by themselves in these folders of the project:
+
+`arc42-docs`, `arc42`, `docs/arc42`, `docs/arc42-docs`, `docs/architecture`, `architecture`
+
+They also find it in the project folder itself, for example in a repository that only holds the documentation. A folder counts if it has at least one section file, such as `sections/01_introduction_and_goals.adoc` or `.md`; for `arc42-docs`, `config.yaml` or `sections/` is enough. `arc42-docs` comes first. If it has no documentation and several of the others do, the tools ask which one to use instead of guessing.
+
+- **Create the documentation in one of these folders**: pass it to `arc42-init`, for example `"docsFolder": "docs/architecture"`
+- **Use any other folder of the project**: start the server with `--docs-folder`. The option takes the place of `arc42-docs` as the first folder, and also applies to a `targetFolder`. Every client that works on the project needs the same option:
+
+  ```json
+  "args": ["-y", "@h2nguyen/arc42-node-mcp-server", "/path/to/your/project", "--docs-folder", "documentation/software"]
+  ```
+
+- **Use existing documentation anywhere**: pass its folder as `targetFolder`, or start the server with it as the project path. Links in it must then stay inside this folder
+
+A project has one workspace. If the tools find one, `arc42-init` does not create a second one; to change the folder, move it.
+
 #### Recommendation
 
 | Use Case                   | Recommendation                           |
@@ -420,6 +440,7 @@ This is useful when:
 | Multi-project workflow     | Use `targetFolder` parameter dynamically |
 | IDE with workspace support | Use `${workspaceFolder}` variable        |
 | Cline/AI agents            | Omit default path, use `targetFolder`    |
+| Own folder convention      | Add `--docs-folder` to the server args   |
 
 ### First Steps
 
@@ -431,7 +452,7 @@ This is useful when:
 
 ## 🛠️ Available Tools
 
-Every tool returns `success`, `message`, and usually `data` and `nextSteps`, both as structured content and as JSON text. All tools accept an optional `targetFolder`: the absolute path of the folder that contains `arc42-docs/`.
+Every tool returns `success`, `message`, and usually `data` and `nextSteps`, both as structured content and as JSON text. All tools accept an optional `targetFolder`: the absolute path of the project, or of its documentation folder. For a new workspace, pass the project and choose the folder with `docsFolder`.
 
 ### arc42-workflow-guide
 Read the workflow guide: the 12 sections, the order to write them in, and best practices.
@@ -451,9 +472,12 @@ arc42-init {
   projectName: "Your Project Name",
   language?: "EN",       // Default: EN
   format?: "asciidoc",   // Default: asciidoc
-  force?: false          // Start over; the previous files move to arc42-docs/.backup/
+  docsFolder?: "arc42-docs" | "arc42" | "docs/arc42" | "docs/arc42-docs" | "docs/architecture" | "architecture",
+  force?: false          // Start over; the previous files move to .backup/ in the documentation folder
 }
 ```
+
+If the folder has a README or an `arc42-documentation` file that is not from `arc42-init` or was changed much since, the tool leaves it as it is, also with `force`, and names it in `warnings`.
 
 With AsciiDoc, `arc42-documentation.adoc` includes all sections, so one Asciidoctor run renders the whole document.
 
@@ -509,9 +533,9 @@ update-section {
 }
 ```
 
-Without `expectedRevision`, replacing written content keeps a copy of the previous version in `arc42-docs/.backup/sections/`. The server never deletes backups, and the folder ignores itself in Git.
+Without `expectedRevision`, replacing written content keeps a copy of the previous version in `.backup/sections/` of the documentation folder. The server never deletes backups, and the folder ignores itself in Git.
 
-The tools do not write to files that are read-only or not encoded in UTF-8. They also refuse to work when `arc42-docs/` or something they use in it is a link that leads out of the project, because a cloned project may contain links that somebody else placed there. For documentation in another place, pass its folder as `targetFolder`.
+The tools do not write to files that are read-only or not encoded in UTF-8. They also refuse to work when the documentation folder or something they use in it is a link that leads out of the project, because a cloned project may contain links that somebody else placed there. For documentation in another place, pass its folder as `targetFolder`.
 
 ### edit-section
 Replace exact text in a section without sending the whole section.
@@ -743,7 +767,7 @@ AI: "Recorded as ADR-004."
 
 ## 🏗️ Project Structure
 
-After initialization, your project will have (`.adoc` with the default AsciiDoc format, `.md` with `format: "markdown"`):
+After initialization, your project will have (`.adoc` with the default AsciiDoc format, `.md` with `format: "markdown"`; the folder can have [another name](#option-3-documentation-folder)):
 
 ```
 your-project/
@@ -783,7 +807,7 @@ your-project/
 2. **Be iterative**: You don't need to complete all sections immediately
 3. **Focus on decisions**: Document WHY, not just WHAT
 4. **Keep it current**: Update as architecture evolves
-5. **Use version control**: Commit your arc42-docs directory to Git
+5. **Use version control**: Commit your documentation folder to Git
 
 ## 🧠 Claude Skill for Arc42
 

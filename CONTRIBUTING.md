@@ -68,6 +68,7 @@ Arc42-Node-MCP-Server/
 │   ├── workspace.ts          # Workspace files: config, locks, revisions, backups
 │   ├── content-analysis.ts   # Tells template text from own content
 │   ├── index.ts              # Entry point
+│   ├── command-line.ts       # Project path and --docs-folder
 │   ├── tools/                # MCP tools
 │   │   ├── index.ts          # Tool registry
 │   │   ├── arc42-workflow-guide.ts
