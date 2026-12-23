@@ -11,21 +11,23 @@ git checkout -b release/2.1.1
 ```
 
 On this branch:
-- Update CHANGELOG.md
-- Bump version (package.json)
+- Bump the version in `package.json` and `package-lock.json`
+- Date the entry in `CHANGELOG.md`
+- Add the release notes, `release_notes/RELEASE_v2.1.1.md`
+- If the Claude skill changed, update the version in `.claude/skills/arc42-docs-mcp/SKILL.md`
 - Commit
 
 Example:
 
 ```bash
-npm version minor --no-git-tag-version
+npm version patch --no-git-tag-version   # or minor, major
 git add .
 git commit -m "chore(release): 2.1.1"
 ```
 
 > [!IMPORTANT]
 > 
-> Use `--no-git-tag-version` if your PR policy does not allow tags before merge.
+> `--no-git-tag-version` prevents that npm creates a tag now. The tag must name the commit on `main`, see [below](#why-not-tag-inside-the-pr).
 
 ## Step 2 – Open Pull Request → main
 
@@ -54,11 +56,15 @@ git push origin v2.1.1
 
 The tag starts the CI workflow. When all checks have passed, its `publish` job publishes the package to npm.
 
+Then create the GitHub release for the tag with the text of the release notes.
+
 ## Publishing to npm
 
 The `publish` job uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers): GitHub Actions proves its identity to npm with a short-lived OIDC token. No npm access token and no one-time password are needed, and npm adds a provenance statement to the package.
 
 ### One-time setup
+
+This is done: version 3.1.0 was published this way. You only need it again if the entry on npmjs.com gets lost, or if the repository or the workflow file is renamed.
 
 On npmjs.com, sign in as a maintainer, open the page of the package (not your account settings), and choose the **Settings** tab. In the section **Trusted Publisher**, choose **GitHub Actions** and enter these values exactly:
 

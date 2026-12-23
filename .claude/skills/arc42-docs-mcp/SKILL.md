@@ -135,6 +135,8 @@ Successful responses additionally include:
 
 On failure, follow the recovery guidance in `message` instead of retrying the same call.
 
+If a parameter is missing, unknown, or has a value that is not allowed, the response is only an error text ("Input validation error: ...") that names the parameter and the allowed values. Language codes are in upper case, formats in lower case.
+
 ---
 
 ## Multi-Language Support

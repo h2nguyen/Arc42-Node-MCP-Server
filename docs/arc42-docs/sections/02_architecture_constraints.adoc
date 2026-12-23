@@ -58,7 +58,7 @@
 | Deployment flexibility, CI/CD integration
 
 | *OC-5: Test Coverage*
-| Minimum 80% test coverage
+| Minimum coverage of 80% (statements, lines), 75% (branches), and 90% (functions)
 | Quality assurance, regression prevention
 |===
 
@@ -122,6 +122,10 @@
 | ^5.1.2
 | Test framework
 
+| `@vitest/coverage-v8`
+| ^5.1.2
+| Test coverage
+
 | `@modelcontextprotocol/client`
 | ^2.6.0
 | Contract tests over stdio
@@ -133,4 +137,8 @@
 | `rimraf`
 | ^6.1.6
 | Cross-platform file deletion
+
+| `@types/node`
+| ^24.19.5
+| Types of the Node.js API
 |===

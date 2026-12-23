@@ -27,7 +27,7 @@ This project follows a code of conduct that all contributors are expected to adh
 1. **Fork the repository** and create your branch from `main`
 2. **Set up development environment**:
    ```bash
-   git clone https://github.com/<your-username>/Arc42-Node-MCP-Server.git
+   git clone --recurse-submodules https://github.com/<your-username>/Arc42-Node-MCP-Server.git
    cd Arc42-Node-MCP-Server
    npm install
    ```
@@ -40,10 +40,11 @@ This project follows a code of conduct that all contributors are expected to adh
 
 4. **Test your changes**:
    ```bash
-   npm test
    npm run build
-   npm run dev /path/to/test/project
+   npm run test:coverage
    ```
+
+   [Development](docs/development.md) explains the commands, the tests, and what CI checks. To call the tools by hand, use the [MCP Inspector](docs/mcp-inspector-testing.md).
 
 5. **Commit your changes**:
    - Use clear, descriptive commit messages
@@ -53,7 +54,7 @@ This project follows a code of conduct that all contributors are expected to adh
 6. **Push and create PR**:
    - Push your branch to your fork
    - Create a Pull Request with a clear description
-   - Link-related issues
+   - Link related issues
    - Wait for review
 
 ## Development Guidelines
@@ -63,56 +64,20 @@ This project follows a code of conduct that all contributors are expected to adh
 ```
 Arc42-Node-MCP-Server/
 ├── src/
-│   ├── types.ts              # Core type definitions
-│   ├── server.ts             # MCP server implementation
-│   ├── workspace.ts          # Workspace files: config, locks, revisions, backups
-│   ├── content-analysis.ts   # Tells template text from own content
-│   ├── index.ts              # Entry point
-│   ├── command-line.ts       # Project path and --docs-folder
-│   ├── tools/                # MCP tools
-│   │   ├── index.ts          # Tool registry
-│   │   ├── arc42-workflow-guide.ts
-│   │   ├── arc42-init.ts
-│   │   ├── arc42-status.ts
-│   │   ├── get-section.ts
-│   │   ├── update-section.ts
-│   │   ├── edit-section.ts
-│   │   ├── add-decision.ts
-│   │   ├── arc42-check.ts
-│   │   └── generate-template.ts
-│   ├── templates/            # arc42 section templates
-│   │   ├── index.ts
-│   │   ├── arc42-help/       # Generated from the arc42 submodule
-│   │   └── arc42-reference.ts
-│   └── __tests__/            # Test files
-│       ├── types.test.ts
-│       ├── fixtures/
-│       │   └── test-helpers.ts
-│       ├── templates/
-│       │   ├── arc42-reference.test.ts
-│       │   └── index.test.ts
-│       └── tools/
-│           ├── arc42-init.test.ts
-│           ├── arc42-status.test.ts
-│           ├── arc42-workflow-guide.test.ts
-│           ├── generate-template.test.ts
-│           ├── get-section.test.ts
-│           └── update-section.test.ts
-├── docs/                     # Documentation
-├── scripts/                  # Utility scripts
-├── release_notes/            # Release notes
-├── .github/workflows/        # CI/CD configuration
-├── package.json
-├── tsconfig.json
-├── vitest.config.ts          # Test configuration
-├── Dockerfile                # Container build
-├── docker-compose.yml        # Container orchestration
-├── CHANGELOG.md
-├── LICENSE                   # Apache 2.0 License
-├── LICENSE-ARC42             # arc42 CC BY-SA 4.0 License
-├── NOTICE                    # Third-party notices
-└── README.md
+│   ├── index.ts, server.ts   # Entry point and MCP server
+│   ├── workspace.ts          # The only access to documentation files
+│   ├── tools/                # One file per tool, and the tool registry
+│   ├── templates/            # Templates per language and format, arc42 help texts
+│   └── __tests__/            # Tests, mirroring the structure of src/
+├── docs/                     # Guides for users and developers
+│   └── arc42-docs/           # Architecture documentation of this server
+├── .claude/skills/           # Claude skill for users of the server
+├── release_notes/            # Notes for each GitHub release
+├── scripts/                  # Generation of the arc42 help texts
+└── vendor/arc42-template/    # Official arc42 template (Git submodule)
 ```
+
+The [building block view](docs/arc42-docs/sections/05_building_block_view.adoc) describes the modules in detail, and the [architecture decisions](docs/arc42-docs/sections/09_architecture_decisions.adoc) the reasons behind them.
 
 ### Code Style
 
@@ -151,19 +116,22 @@ Arc42-Node-MCP-Server/
 
 3. Add it to `TOOL_REGISTRY` in `src/tools/index.ts` with title and annotations
 4. Add tests in `src/__tests__/tools/`
-5. Update README, skill, and `docs/mcp-inspector-testing.md`
+5. Document it in `docs/tools.md`, the tool table of the README, the skill, `docs/mcp-inspector-testing.md`, and sections 3 and 5 of the architecture documentation
 
-### Adding a New Template
+### Changing a Template
 
-1. Add template function in `src/templates/index.ts`
-2. Follow arc42 structure and guidelines
-3. Include helpful comments and examples
-4. Test with `generate-template` tool
+Each language has its templates in `src/templates/locales/<language>/`, one file per format: `templates-asciidoc.ts` and `templates-markdown.ts`.
+
+1. Follow the structure of the official arc42 template
+2. Make the same change in both formats, and in the other languages if it concerns the structure
+3. Test it with the `generate-template` tool
+
+The official help texts in `src/templates/arc42-help/` are generated. See [Updating the arc42 template](docs/development.md#updating-the-arc42-template).
 
 ### Testing
 
 - Write unit tests for new functionality
-- Run tests with `npm test` or `npm run test:watch`
+- Run tests with `npm test`, which watches for changes
 - Check coverage with `npm run test:coverage`
 - Test with real MCP clients (Claude, Cursor)
 - Verify documentation is generated correctly
@@ -171,25 +139,20 @@ Arc42-Node-MCP-Server/
 
 ## Documentation
 
-- Update README.md for user-facing changes
+- Update the guides in `docs/` for user-facing changes. [This table](docs/development.md#documentation) shows where to describe what
+- Keep README.md short, and link to the guides
 - Add JSDoc comments for code
 - Update CHANGELOG.md
 - Include examples for new features
 
 ## Release Process
 
-1. Update version in `package.json`
-2. Update CHANGELOG.md with changes
-3. Create a git tag: `git tag v1.x.x`
-4. Push tag: `git push origin v1.x.x`
-5. Create GitHub release
-6. Publish to npm (maintainers only)
+Maintainers publish releases as described in [Release flow](docs/release-flow.md). A version tag on `main` starts the CI workflow, which publishes the package to npm.
 
 ## Questions?
 
-- Open an issue for questions
-- Start a discussion in GitHub Discussions
-- Check arc42 documentation: https://docs.arc42.org/
+- Open an [issue](https://github.com/h2nguyen/Arc42-Node-MCP-Server/issues)
+- Check the arc42 documentation: https://docs.arc42.org/
 
 ## License
 

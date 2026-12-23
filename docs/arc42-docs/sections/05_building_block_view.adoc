@@ -26,6 +26,7 @@ rectangle "Arc42 MCP Server" {
     TL --> WS
     TL --> CA
     CA --> TPL
+    WS --> TPL
     TPL --> LM
     TPL --> FM
     EP --> TU
@@ -43,8 +44,8 @@ rectangle "Arc42 MCP Server" {
 | Block | Responsibility | Location
 
 | *Entry Point*
-| Process startup, CLI argument handling
-| `src/index.ts`
+| Process startup, CLI argument handling, signals
+| `src/index.ts`, `src/command-line.ts`
 
 | *Server Core*
 | MCP server lifecycle, tool registration
@@ -190,7 +191,7 @@ end note
 
 | `edit-section`
 | `src/tools/edit-section.ts`
-| Workspace
+| Workspace, Content Analysis
 | ✅ format-aware
 
 | `add-decision`
@@ -247,23 +248,32 @@ package "Templates Layer" {
     }
 
     component "templates/arc42-reference.ts" as AR
+    component "templates/arc42-help/" as AH
+    component "templates/adr-labels.ts" as AL
 
     TI --> Locales
     TI --> Formats
     TI --> AR
+    AR --> AH
 }
 
 note right of TI
-  getSectionTemplate(section, lang?, format?)
+  getTemplateForFormat(section, lang?, format?)
   getSectionMetadata(section, lang?)
-  getWorkflowGuide(lang?, format?)
+  getWorkflowGuideForFormat(lang?, format?)
   getAvailableLanguages()
-  getSupportedOutputFormats()
+  isLanguageSupported(lang)
 end note
 
 note right of AR
-  getArc42TemplateVersion()
-  arc42Reference object
+  ARC42_REFERENCE
+  getArc42ReferenceString(lang?)
+  getArc42ReferenceConfig(lang?)
+end note
+
+note bottom of AH
+  Official help texts in 11 languages
+  and template versions, generated
 end note
 @enduml
 ----
@@ -329,7 +339,7 @@ package "Plugin Architecture" {
     class "LanguageStrategyFactory" as LSF {
         +createLanguageStrategy()
         +createFormatPlugin()
-        +createWithFallback()
+        +createFormatPluginsWithFallback()
     }
     
     class "MarkdownPlugin" as MP
@@ -364,14 +374,13 @@ package "Output Format Strategy" {
 
 package "Facade Pattern" {
     class "LocalizedTemplateProvider" as LTP {
-        +getTemplate(format)
+        +getTemplateForFormat()
         +getSectionMetadata()
-        +getWorkflowGuide(format)
-        +getAvailableLangs()
+        +getWorkflowGuideForFormat()
+        +getAvailableLanguages()
     }
     
     LTP --> LF
-    LTP --> OFF
 }
 @enduml
 ----
@@ -415,8 +424,8 @@ src/
 │   │   ├── output-format-strategy.ts   # Interface + types
 │   │   ├── output-format-registry.ts   # Registry class
 │   │   ├── output-format-factory.ts    # Factory class
-│   │   ├── markdown-format-strategy.ts # Markdown implementation
-│   │   └── asciidoc-format-strategy.ts # AsciiDoc implementation
+│   │   ├── markdown/index.ts           # Markdown implementation
+│   │   └── asciidoc/index.ts           # AsciiDoc implementation
 │   │
 │   └── locales/             # Multi-language support
 │       ├── index.ts                   # Barrel export + singletons
@@ -436,12 +445,14 @@ src/
 │       └── ...                  # (11 languages total)
 │
 └── __tests__/               # Test files (mirrors src/ structure)
+    ├── *.test.ts                # Command line, folders, workspace, types
+    ├── fixtures/                # Shared helpers
     ├── templates/
     │   ├── formats/             # Format tests
     │   └── locales/             # Language tests
     ├── tools/
     │   └── *.test.ts            # Tool tests with format scenarios
-    └── integration/             # Integration tests
+    └── integration/             # Output formats, and contract tests over stdio
 ----
 
 == 5.6 Key Interfaces
@@ -522,9 +533,10 @@ type LanguageCode =
 
 type OutputFormatCode = 'markdown' | 'asciidoc';
 
-// Format code aliases for flexible input
+// Format code aliases. Tool calls accept 'md' and 'adoc', config.yaml all of them
 const OUTPUT_FORMAT_ALIASES: Record<string, OutputFormatCode> = {
-    'md': 'markdown', 'markdown': 'markdown',
-    'adoc': 'asciidoc', 'asciidoc': 'asciidoc', 'ascii': 'asciidoc'
+    'md': 'markdown', 'markdown': 'markdown', 'mdown': 'markdown', 'mkd': 'markdown',
+    'adoc': 'asciidoc', 'asciidoc': 'asciidoc', 'ascii': 'asciidoc',
+    'asciidoctor': 'asciidoc', 'asc': 'asciidoc'
 };
 ----

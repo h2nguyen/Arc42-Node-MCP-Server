@@ -32,6 +32,7 @@ npm run generate:arc42-help  # Regenerate src/templates/arc42-help/ from the sub
 - Server entry: `src/server.ts` (`createServer` and `startServer` using `@modelcontextprotocol/server`)
 - Templates organized by locale with format-specific plugins per language
 - See `docs/arc42-docs/` for architecture docs and ADRs explaining design decisions
+- User guides are in `docs/` (`setup.md`, `usage.md`, `tools.md`, `configuration.md`, `troubleshooting.md`, …); `README.md` stays short and links to them. `docs/development.md` lists where to document which change
 
 ## Testing
 
