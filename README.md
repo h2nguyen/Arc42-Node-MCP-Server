@@ -59,7 +59,6 @@ A Model Context Protocol (MCP) server that helps you create comprehensive archit
   * [Skill Triggers](#skill-triggers)
   * [Benefits for Your Projects](#benefits-for-your-projects)
 * [🔧 Development](#-development)
-  * [Development Methodology](#development-methodology)
   * [Documentation Quality Assurance](#documentation-quality-assurance)
   * [Building from Source](#building-from-source)
   * [Running in Development Mode](#running-in-development-mode)
@@ -882,16 +881,6 @@ Claude activates the arc42 skill when it detects any of the following in convers
 
 ## 🔧 Development
 
-### Development Methodology
-
-This project is developed using **Spec Driven Development (SDD)**, a methodology that emphasizes creating detailed specifications before implementation. Features are planned, documented, and approved through a structured workflow before any code is written.
-
-The SDD workflow is powered by [@pimzino/spec-workflow-mcp](https://www.npmjs.com/package/@pimzino/spec-workflow-mcp), an MCP server that provides:
-- Structured specification workflow (Requirements → Design → Tasks → Implementation)
-- Real-time web dashboard for tracking progress
-- Approval gates between development phases
-- Implementation logging for knowledge preservation
-
 ### Documentation Quality Assurance
 
 Architecture documentation is reviewed and validated using [dacli](https://github.com/docToolchain/dacli), a Documentation Access CLI that bridges LLMs with documentation projects. As an MCP server, dacli enables:
@@ -1120,7 +1109,6 @@ This project is licensed under the Apache License 2.0 – see the [LICENSE](LICE
 - [arc42](https://arc42.org/) - The proven, practical, and pragmatic architecture template
 - [Dr. Gernot Starke](https://github.com/gernotstarke) and [Dr. Peter Hruschka](https://github.com/Hruschka) - Creators of arc42
 - [Model Context Protocol](https://modelcontextprotocol.io/) - The protocol enabling AI tool use, including [MCP Inspector](https://github.com/modelcontextprotocol/inspector) for testing
-- [@pimzino/spec-workflow-mcp](https://www.npmjs.com/package/@pimzino/spec-workflow-mcp) - MCP server powering our Spec Driven Development workflow
 - [dacli](https://github.com/docToolchain/dacli) - Documentation Access CLI for reviewing and validating architecture documentation
 
 ## 📞 Support

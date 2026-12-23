@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The server does not start with an unknown command line option. It used to take the option for the project path
 
 ### Removed
-- The folder `.spec-workflow/` with old planning documents is no longer part of the repository. The npm package never contained it
+- The folder `.spec-workflow/` with old planning documents is no longer part of the repository, and the README no longer describes that workflow. The npm package never contained the folder
 
 ### Security
 - The check for links that lead out of the project also covers the parent folders of documentation that does not exist yet
