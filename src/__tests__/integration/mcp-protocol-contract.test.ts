@@ -12,7 +12,7 @@
  * run `npm run build` first to include it.
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { spawn, type ChildProcess } from 'child_process';
+import { spawn, spawnSync, type ChildProcess } from 'child_process';
 import { existsSync, readdirSync, readFileSync, rmSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -63,9 +63,9 @@ class McpTestClient {
   private nextId = 0;
   private pending = new Map<number, (msg: JsonRpcResponse) => void>();
 
-  constructor(workspaceArg: string) {
+  constructor(...serverArgs: string[]) {
     // process.execPath guarantees the same Node version as the test runner
-    this.child = spawn(process.execPath, [SERVER_ENTRY, workspaceArg], {
+    this.child = spawn(process.execPath, [SERVER_ENTRY, ...serverArgs], {
       stdio: ['pipe', 'pipe', 'ignore']
     });
     this.child.stdout!.on('data', (chunk: Buffer) => {
@@ -385,6 +385,44 @@ describe.skipIf(!existsSync(SERVER_ENTRY))('MCP protocol contract (requires npm 
       } finally {
         await official.close();
       }
+    });
+  });
+
+  describe('documentation folder', () => {
+    it('is created where --docs-folder says, and found again without the option', async () => {
+      const project = createTempDir('arc42-contract-folder');
+      const clients = [
+        new McpTestClient(project.path, '--docs-folder', 'docs/architecture'),
+        new McpTestClient(project.path)
+      ];
+      try {
+        for (const each of clients) await each.initialize();
+        const created = await clients[0].callTool('arc42-init', { projectName: 'Folder' });
+        const status = await clients[1].callTool('arc42-status', {});
+
+        expect(created.payload!.data.workspaceRoot).toBe(join(project.path, 'docs', 'architecture'));
+        expect(status.payload!.data).toMatchObject({
+          projectName: 'Folder', workspaceRoot: join(project.path, 'docs', 'architecture')
+        });
+      } finally {
+        for (const each of clients) each.stop();
+        project.cleanup();
+      }
+    });
+
+    it('tells an agent how to get a folder that docsFolder does not offer', async () => {
+      const init = (await client.listTools()).find(tool => tool.name === 'arc42-init')!;
+
+      expect(JSON.stringify(init.inputSchema)).toContain('--docs-folder');
+    });
+
+    it('stops with a reason if the option is not usable', () => {
+      const { status, stderr } = spawnSync(
+        process.execPath, [SERVER_ENTRY, '.', '--docs-folder', '../other'], { encoding: 'utf-8', input: '' }
+      );
+
+      expect(status).toBe(1);
+      expect(stderr).toContain('inside the project');
     });
   });
 

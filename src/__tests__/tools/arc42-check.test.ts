@@ -91,7 +91,7 @@ describe('arc42-check', () => {
   it('finds nothing in complete documentation', async () => {
     const result = await arc42CheckHandler({}, context);
 
-    expect(result.data).toEqual({ errors: 0, warnings: 0, findings: [] });
+    expect(result.data).toEqual({ workspaceRoot: context.workspaceRoot, errors: 0, warnings: 0, findings: [] });
     expect(result.message).toContain('comparison with the code');
   });
 

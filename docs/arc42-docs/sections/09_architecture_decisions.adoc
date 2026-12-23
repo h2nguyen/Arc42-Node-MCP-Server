@@ -194,7 +194,7 @@ Need to organize documentation files within user projects. Options:
 * Nested directory structure (arc42-docs/)
 
 *Decision:*
-Create dedicated `arc42-docs/` workspace directory with sections subdirectory.
+Create dedicated `arc42-docs/` workspace directory with sections subdirectory. ADR-018 allows other names.
 
 *Rationale:*
 
@@ -648,3 +648,46 @@ The arc42 template contains help texts that explain what belongs into each secti
 === Alternatives Considered
 
 * *Ship the submodule in the npm package*: adds images and build files that the server does not need, and requires AsciiDoc parsing at runtime
+
+== ADR-018: Documentation in Other Folders
+
+=== Status
+
+Accepted (Date: 2026-12-23)
+
+=== Context
+
+The tools only worked with `<project>/arc42-docs`. Many projects keep their architecture documentation in `arc42/`, `docs/arc42/`, or `docs/architecture/`. An agent could not use any tool there unless somebody added a link, and `arc42-init` created a second, empty documentation next to the real one.
+
+=== Decision
+
+The tools prefer `arc42-docs`. If it has no documentation, they look in a short list of known folders and in the project folder itself. `arc42-init` creates the documentation in one of the known folders (`docsFolder`), so that later calls find it without being told. The server option `--docs-folder` replaces `arc42-docs` as the preferred folder. `targetFolder` also accepts the documentation folder itself.
+
+The following rules protect files that belong to somebody else:
+
+* A folder counts only if it has a section file in the layout of `arc42-init`, such as `sections/01_introduction_and_goals.adoc`. For `arc42-docs`, `config.yaml` or `sections/` is enough, as before
+* Several matches without the preferred folder are an error that names them, because a write to the wrong documentation is worse than a question
+* A project has one workspace. `arc42-init` does not create a second one next to a workspace it finds, and `force` only starts over in a folder that the call or the server names
+* `arc42-init` leaves a README or main document of somebody else alone, also with `force`, and does not replace a `config.yaml` in a folder without section files
+* Documentation behind a link that leads out of the project of the server is refused, also if `targetFolder` names it. The exception is `arc42-docs`: `targetFolder` may still lead to it through a linked folder, because version 3.0.1 accepts that and a refusal could break existing projects
+
+=== Consequences
+
+*Positive:*
+
+* Existing projects work without configuration or links
+* Projects with `arc42-docs` behave as before
+* The other eight tools need no additional parameter
+
+*Negative:*
+
+* Which folder is used depends on the files in the project, so `arc42-status` and `arc42-check` report it
+* A folder outside the list needs `targetFolder`, or `--docs-folder` in every client of the project. A client without the option does not find the documentation
+* Two clients that create the first workspace at the same moment in different folders can both succeed. The tools then report both
+
+=== Alternatives Considered
+
+* *Any folder name in `docsFolder`*: the next session would not find the documentation and would create a second one
+* *`docsFolder` on every tool*: agents would have to know the folder in every session, and two parameters that choose a folder invite mistakes
+* *An environment variable*: it applies to all projects of a user, and `--docs-folder` covers the same need per project
+* *Only `--docs-folder`, without a search*: every existing project would need configuration

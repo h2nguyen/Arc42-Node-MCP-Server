@@ -18,6 +18,7 @@ export {
 
 export interface ToolContext {
   projectPath: string;
+  /** Where the documentation is or gets created, unless the tools find it in another usual folder */
   workspaceRoot: string;
 }
 

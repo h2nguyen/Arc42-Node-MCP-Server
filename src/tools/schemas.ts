@@ -10,7 +10,7 @@ import { ARC42_SECTIONS, isArc42Section, type Arc42Section, type ToolResponse } 
 export const sectionSchema = z.enum(ARC42_SECTIONS);
 
 export const targetFolderSchema = z.string().optional().describe(
-  'Absolute path of the folder that contains arc42-docs. Default: the project the server was started for.'
+  'Absolute path of the project, or of its arc42 documentation folder. Default: the project the server was started for.'
 );
 
 export const languageSchema = z.enum(SUPPORTED_LANGUAGE_CODES);

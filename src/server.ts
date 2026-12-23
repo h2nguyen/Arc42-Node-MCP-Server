@@ -11,10 +11,10 @@ import type { ToolContext } from './types.js';
  * What an agent needs to know across tools. Clients show it before any tool
  * description, and often load the tools only when it seems to fit the task.
  */
-export const SERVER_INSTRUCTIONS = `Create, maintain, and review software architecture documentation with the arc42 template (12 sections, stored as AsciiDoc or Markdown files in arc42-docs/). Use this server when the user wants to document an architecture, record an architecture decision (ADR), or check existing arc42 documentation.
+export const SERVER_INSTRUCTIONS = `Create, maintain, and review software architecture documentation with the arc42 template (12 sections, stored as AsciiDoc or Markdown files in arc42-docs/ or another folder of the project). Use this server when the user wants to document an architecture, record an architecture decision (ADR), or check existing arc42 documentation.
 
 Workflow
-1. arc42-status shows whether a workspace exists, its language and format, and the state of each section. Without a workspace, agree on language and format with the user and call arc42-init.
+1. arc42-status shows whether a workspace exists, its language and format, and the state of each section. Without a workspace, agree on language and format with the user and call arc42-init. If documentation exists in an unusual folder, pass that folder as targetFolder.
 2. For each section: generate-template returns the structure and the official arc42 guidance. Collect the facts from the code base and the user, then write with update-section.
 3. Change existing sections with edit-section. Record decisions with add-decision, which assigns the number.
 4. arc42-check finds gaps and contradictions. Run it before you call the documentation complete.
@@ -47,8 +47,7 @@ export function createServer(context: ToolContext): McpServer {
 }
 
 /** Serve clients of the 2025 protocol revisions and of 2026-07-28 over stdio. */
-export function startServer(projectPath: string): StdioServerHandle {
-  const context: ToolContext = { projectPath, workspaceRoot: join(projectPath, 'arc42-docs') };
+export function startServer(context: ToolContext): StdioServerHandle {
   return serveStdio(() => createServer(context), {
     // NOTE: stdout is reserved for MCP protocol messages
     onerror: error => console.error('MCP connection error:', error)

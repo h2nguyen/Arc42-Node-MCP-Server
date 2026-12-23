@@ -33,7 +33,7 @@ When starting the server, you can provide a path where documentation will be cre
 node dist/index.js /path/to/my-project
 ```
 
-The server creates an `arc42-docs/` folder inside this path:
+The server creates an `arc42-docs/` folder inside this path (or the folder that `--docs-folder` names):
 - `/path/to/my-project/arc42-docs/`
 
 **In the examples below**, we use `./test-project` or `/project` as the default workspace path for testing purposes. This is just a test directory - in real usage, you would point to your actual project.

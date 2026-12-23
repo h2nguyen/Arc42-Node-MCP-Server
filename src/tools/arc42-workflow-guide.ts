@@ -49,7 +49,7 @@ export async function arc42WorkflowGuideHandler(
     nextSteps: [
       initialized
         ? 'A workspace exists already: see its state with arc42-status'
-        : 'Agree on language and format with the user, then create the workspace with arc42-init'
+        : 'If the project has arc42 documentation in an unusual folder, pass that folder as targetFolder. Otherwise agree on language and format with the user, then create the workspace with arc42-init'
     ]
   };
 }

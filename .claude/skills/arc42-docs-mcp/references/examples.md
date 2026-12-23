@@ -206,7 +206,7 @@ Practical examples showing how to use the arc42 MCP tools in real scenarios.
    }
    ```
 
-**Note:** All sections are empty afterwards. The previous files move to `arc42-docs/.backup/`, and the response names the folder. Confirm with the user first. To change only the format, convert the previous sections and write them with `update-section`.
+**Note:** All sections are empty afterwards. The previous files move to `.backup/` in the documentation folder, and the response names the folder. Confirm with the user first. To change only the format, convert the previous sections and write them with `update-section`.
 
 ---
 

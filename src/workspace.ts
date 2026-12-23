@@ -21,7 +21,12 @@ import {
 } from './templates/locales/index.js';
 import { ARC42_SECTIONS, type Arc42Section, type ToolContext, type ToolResponse } from './types.js';
 
-const WORKSPACE_DIR = 'arc42-docs';
+/** Where arc42-init creates the documentation unless told otherwise */
+export const DEFAULT_DOCS_FOLDER = 'arc42-docs';
+/** Where the tools find documentation by themselves. No folder contains another one. */
+export const KNOWN_DOCS_FOLDERS = [
+  DEFAULT_DOCS_FOLDER, 'arc42', 'docs/arc42', 'docs/arc42-docs', 'docs/architecture', 'architecture'
+] as const;
 const BACKUP_DIR = '.backup';
 /** Marks a backup whose re-initialization has not finished */
 const INCOMPLETE_MARKER = '.incomplete';
@@ -48,6 +53,8 @@ export interface Workspace {
   root: string;
   sectionsDir: string;
   config: WorkspaceConfig;
+  /** More arc42 documentation in the project, which the tools do not use */
+  others: string[];
 }
 
 export interface SectionFile {
@@ -56,9 +63,13 @@ export interface SectionFile {
 }
 
 interface WorkspaceLocation {
+  /** Links must not lead out of this folder */
   projectPath: string;
   /** The workspace folder; it may not exist yet */
   root: string;
+  /** Whether the folder was found although neither the call nor the server names it */
+  detected: boolean;
+  others: string[];
 }
 
 export type Result<T> = { ok: true; value: T } | { ok: false; response: ToolResponse };
@@ -68,31 +79,71 @@ const FORMATS: ReadonlyArray<{ ext: string; format: OutputFormatCode }> = [
   { ext: '.md', format: 'markdown' }
 ];
 
+const SECTION_FILES = FORMATS.flatMap(({ ext }) => ARC42_SECTIONS.map(section => join('sections', section + ext)));
+/** Files of arc42-init whose names are common enough to belong to somebody else */
+const DOCUMENT_FILES = FORMATS.flatMap(({ ext }) => [`README${ext}`, `arc42-documentation${ext}`]);
 /** Files that arc42-init creates, relative to the workspace, in all formats. */
-const GENERATED_FILES = [
-  'config.yaml',
-  ...FORMATS.flatMap(({ ext }) => [
-    `README${ext}`,
-    `arc42-documentation${ext}`,
-    ...ARC42_SECTIONS.map(section => join('sections', section + ext))
-  ])
-];
+const GENERATED_FILES = ['config.yaml', ...DOCUMENT_FILES, ...SECTION_FILES];
 
 function failure(message: string): { ok: false; response: ToolResponse } {
   return { ok: false, response: { success: false, message } };
 }
 
-/** Locate the workspace directory for an optional targetFolder. */
+/** Locate the workspace of the project, or of an optional targetFolder. */
 export function locateWorkspace(context: ToolContext, targetFolder?: string): Result<WorkspaceLocation> {
   const located = resolveLocation(context, targetFolder);
+  return located.ok ? refuseLinkOutside(context, located.value) : located;
+}
+
+/** Locate the folder for arc42-init: an existing workspace, or where to create one. */
+export function locateNewWorkspace(
+  context: ToolContext,
+  targetFolder?: string,
+  docsFolder?: string
+): Result<WorkspaceLocation> {
+  if (docsFolder === undefined) return locateWorkspace(context, targetFolder);
+  if (!(KNOWN_DOCS_FOLDERS as readonly string[]).includes(docsFolder)) {
+    return failure(
+      `docsFolder must be one of ${KNOWN_DOCS_FOLDERS.join(', ')}, because the tools find the documentation there again. ` +
+      'For any other folder, the user starts the server with --docs-folder.'
+    );
+  }
+  const located = resolveLocation(context, targetFolder);
   if (!located.ok) return located;
-  const escape = findLinkOutside(located.value);
-  if (!escape) return located;
+  const { root: existing } = located.value;
+  if (existing === targetFolder && isInitialized(existing)) {
+    return failure(`${existing} is a documentation folder already. Leave out docsFolder to work with it.`);
+  }
+  const projectPath = targetFolder || context.projectPath;
+  const root = join(projectPath, docsFolder);
+  if (isInitialized(existing) && (!existsSync(root) || distinctFolders([existing, root]).length > 1)) {
+    return failure(
+      `The project already has a workspace at ${existing}, so nothing was created in ${root}. ` +
+      'Work with the existing one. If the user wants it in the other folder, they can move it: the tools find it there.'
+    );
+  }
+  return refuseLinkOutside(context, { projectPath, root, detected: false, others: [] });
+}
+
+function refuseLinkOutside(context: ToolContext, location: WorkspaceLocation): Result<WorkspaceLocation> {
+  const { root } = location;
+  // A targetFolder may lead through a link in the project of the server. Server 3.0
+  // accepts that for arc42-docs, so a refusal there could break existing projects.
+  const projectPath = basename(root) !== DEFAULT_DOCS_FOLDER && isBehindLinkOutside(context.projectPath, root)
+    ? context.projectPath
+    : location.projectPath;
+  const escape = findLinkOutside(projectPath, root);
+  if (!escape) return { ok: true, value: location };
+  const { path, target } = escape;
+  let advice = 'Ask the user to replace the link with a file or folder of the project. ' +
+    'If the target belongs to the project, the user can also start the server for the project with --docs-folder.';
+  if (path === root && isInitialized(target)) {
+    advice = `If the user wants to work there, pass ${target} as targetFolder.`;
+  } else if (path === root && basename(target) === DEFAULT_DOCS_FOLDER) {
+    advice = `If the user wants to work there, pass ${dirname(target)} as targetFolder, and to arc42-init also "${DEFAULT_DOCS_FOLDER}" as docsFolder.`;
+  }
   return failure(
-    `${escape.path} is a link to ${escape.target}, which is outside the project, so nothing was read or written. ` +
-    (escape.path === located.value.root
-      ? `If the user wants to work there, pass the folder that contains the real ${WORKSPACE_DIR} folder as targetFolder.`
-      : 'Ask the user to replace the link with a file or folder of the project.')
+    `${path} is a link to ${target}, which is outside the project (${projectPath}), so nothing was read or written. ${advice}`
   );
 }
 
@@ -100,11 +151,14 @@ export function locateWorkspace(context: ToolContext, targetFolder?: string): Re
  * A cloned project may contain links that somebody else placed there. Without
  * this check they would lead the tools to any file the user can access.
  */
-function findLinkOutside({ projectPath, root }: WorkspaceLocation): { path: string; target: string } | undefined {
+function findLinkOutside(projectPath: string, root: string): { path: string; target: string } | undefined {
   if (!existsSync(projectPath)) return undefined;
   const project = realpathSync.native(projectPath);
-  for (const name of ['', 'sections', 'images', BACKUP_DIR, join(BACKUP_DIR, 'sections'), ...GENERATED_FILES]) {
-    const path = join(root, name);
+  // The folder may not exist yet, but be about to be created behind a link.
+  const parent = closestExisting(dirname(root));
+  const paths = ['', 'sections', 'images', BACKUP_DIR, join(BACKUP_DIR, 'sections'), ...GENERATED_FILES]
+    .map(name => join(root, name));
+  for (const path of root === projectPath ? paths : [...paths, parent]) {
     if (!existsSync(path)) continue;
     const target = realpathSync.native(path);
     if (!isInside(project, target)) return { path, target };
@@ -112,27 +166,95 @@ function findLinkOutside({ projectPath, root }: WorkspaceLocation): { path: stri
   return undefined;
 }
 
-function isInside(base: string, path: string): boolean {
+function closestExisting(path: string): string {
+  while (!existsSync(path)) path = dirname(path);
+  return path;
+}
+
+/**
+ * Whether a path goes through a project and leaves it behind a link. Compares
+ * real paths, because a client may spell the path of the project in another way.
+ */
+function isBehindLinkOutside(projectPath: string, path: string): boolean {
+  if (!existsSync(projectPath)) return false;
+  const project = realpathSync.native(projectPath);
+  let folder = closestExisting(path);
+  if (isInside(project, realpathSync.native(folder))) return false;
+  while (folder !== dirname(folder)) {
+    folder = dirname(folder);
+    if (realpathSync.native(folder) === project) return true;
+  }
+  return false;
+}
+
+export function isInside(base: string, path: string): boolean {
   const route = relative(base, path);
   return route !== '..' && !route.startsWith(`..${sep}`) && !isAbsolute(route);
 }
 
 function resolveLocation(context: ToolContext, targetFolder?: string): Result<WorkspaceLocation> {
-  if (!targetFolder) {
-    return { ok: true, value: { projectPath: context.projectPath, root: context.workspaceRoot } };
-  }
-  if (!isAbsolute(targetFolder)) {
+  if (targetFolder && !isAbsolute(targetFolder)) {
     return failure(`targetFolder must be an absolute path, got "${targetFolder}".`);
   }
-  // Agents sometimes pass the workspace itself instead of the folder containing it.
-  if (basename(targetFolder) === WORKSPACE_DIR && existsSync(join(targetFolder, 'config.yaml'))) {
-    return { ok: true, value: { projectPath: dirname(targetFolder), root: targetFolder } };
+  const projectPath = targetFolder || context.projectPath;
+  const preferred = join(projectPath, relative(context.projectPath, context.workspaceRoot));
+  const isInProject = (folder: string) => isInside(realpathSync.native(projectPath), realpathSync.native(folder));
+  const known = [...KNOWN_DOCS_FOLDERS.map(folder => join(projectPath, folder)), projectPath].filter(hasSections);
+  const besides = (root: string) => distinctFolders([root, ...known]).slice(1).filter(isInProject);
+  if (targetFolder && isDocsFolder(targetFolder, preferred)) {
+    const boundary = boundaryOf(targetFolder, context.projectPath);
+    return { ok: true, value: { projectPath: boundary, root: targetFolder, detected: false, others: besides(targetFolder) } };
   }
-  return { ok: true, value: { projectPath: targetFolder, root: join(targetFolder, WORKSPACE_DIR) } };
+  if (isInitialized(preferred)) {
+    return { ok: true, value: { projectPath, root: preferred, detected: false, others: besides(preferred) } };
+  }
+  const folders = distinctFolders(known);
+  const usable = folders.filter(isInProject);
+  if (usable.length > 1) {
+    return failure(
+      `There are several arc42 workspaces in the project: ${usable.join(', ')}. ` +
+      'Ask the user which one to use, and pass that folder as targetFolder.'
+    );
+  }
+  // A folder outside the project is not used, but the user should hear about it.
+  const root = usable[0] ?? folders[0];
+  return { ok: true, value: { projectPath, root: root ?? preferred, detected: root !== undefined, others: [] } };
 }
 
+/** Whether targetFolder is the documentation folder itself instead of the project. */
+function isDocsFolder(targetFolder: string, preferred: string): boolean {
+  if (basename(targetFolder) === DEFAULT_DOCS_FOLDER && existsSync(join(targetFolder, 'config.yaml'))) return true;
+  // A project may have section files of its own next to its workspace.
+  return isInitialized(targetFolder) && (preferred === targetFolder || !isInitialized(preferred));
+}
+
+/** The folder that links must not leave if targetFolder is the documentation folder itself. */
+function boundaryOf(targetFolder: string, serverProject: string): string {
+  if (basename(targetFolder) !== DEFAULT_DOCS_FOLDER) return targetFolder;
+  const isServerProject = existsSync(serverProject) && distinctFolders([serverProject, targetFolder]).length === 1;
+  return isServerProject ? targetFolder : dirname(targetFolder);
+}
+
+/** Existing folders without those that are the same one behind a link. */
+function distinctFolders(folders: string[]): string[] {
+  const real = folders.map(folder => realpathSync.native(folder));
+  return folders.filter((_, index) => real.indexOf(real[index]) === index);
+}
+
+/**
+ * Whether a folder has arc42 documentation. Folders such as docs/ may have a
+ * config.yaml or sections/ for other reasons, so only a section file counts.
+ */
+function hasSections(root: string): boolean {
+  return SECTION_FILES.some(name => existsSync(join(root, name)));
+}
+
+/** Whether a folder is a workspace. The name arc42-docs is evidence enough without section files. */
 export function isInitialized(root: string): boolean {
-  return existsSync(join(root, 'config.yaml')) || existsSync(join(root, 'sections'));
+  return hasSections(root) || (
+    basename(root) === DEFAULT_DOCS_FOLDER &&
+    (existsSync(join(root, 'config.yaml')) || existsSync(join(root, 'sections')))
+  );
 }
 
 /**
@@ -151,13 +273,17 @@ export function canInitialize(root: string): boolean {
 export function openWorkspace(context: ToolContext, targetFolder?: string): Result<Workspace> {
   const located = locateWorkspace(context, targetFolder);
   if (!located.ok) return located;
-  const { projectPath, root } = located.value;
+  const { projectPath, root, others } = located.value;
   if (!isInitialized(root)) {
-    return failure(`arc42 workspace not initialized at ${root}. Run arc42-init first.`);
+    return failure(
+      `arc42 workspace not initialized: there is no section file, such as sections/${ARC42_SECTIONS[0]}.adoc or .md, ` +
+      `in ${root}, nor in ${projectPath} itself or its folders ${KNOWN_DOCS_FOLDERS.join(', ')}. ` +
+      'If the documentation is in another folder, pass that folder as targetFolder. Otherwise run arc42-init first.'
+    );
   }
   return {
     ok: true,
-    value: { projectPath, root, sectionsDir: join(root, 'sections'), config: readConfig(root) }
+    value: { projectPath, root, sectionsDir: join(root, 'sections'), config: readConfig(root), others }
   };
 }
 
@@ -506,12 +632,19 @@ export interface WorkspaceBackup {
   files: string[];
 }
 
+/** README and main document that somebody else wrote. */
+export function foreignDocuments(root: string, isGenerated: (content: string) => boolean): string[] {
+  return DOCUMENT_FILES.filter(name =>
+    existsSync(join(root, name)) && !isGenerated(readFileSync(join(root, name), 'utf-8')));
+}
+
 /**
- * Copy everything arc42-init generates. The originals stay in place until they
- * are replaced, so an interrupted re-initialization leaves no gaps.
+ * Copy everything arc42-init generates, except for files it keeps. The originals
+ * stay in place until they are replaced, so an interrupted re-initialization
+ * leaves no gaps.
  */
-export async function backupWorkspace(root: string): Promise<WorkspaceBackup | undefined> {
-  const files = GENERATED_FILES.filter(name => existsSync(join(root, name)));
+export async function backupWorkspace(root: string, keep: string[]): Promise<WorkspaceBackup | undefined> {
+  const files = GENERATED_FILES.filter(name => !keep.includes(name) && existsSync(join(root, name)));
   if (files.length === 0) return undefined;
 
   // Find out before the first change whether all files can be replaced.

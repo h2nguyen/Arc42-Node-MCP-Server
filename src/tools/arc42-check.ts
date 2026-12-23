@@ -39,6 +39,7 @@ const findingSchema = z.object({
 export type CheckFinding = z.infer<typeof findingSchema>;
 
 export const arc42CheckOutputSchema = responseSchema({
+  workspaceRoot: z.string(),
   errors: z.number(),
   warnings: z.number(),
   findings: z.array(findingSchema),
@@ -288,6 +289,7 @@ export async function arc42CheckHandler(
         ? 'No gaps or contradictions found. Whether the statements are true still needs a comparison with the code'
         : `${errors} errors, ${relevant.length - errors} warnings; ${written}/${ARC42_SECTIONS.length} sections written`,
       data: {
+        workspaceRoot: workspace.root,
         errors,
         warnings: relevant.length - errors,
         findings: relevant.slice(0, MAX_FINDINGS),
