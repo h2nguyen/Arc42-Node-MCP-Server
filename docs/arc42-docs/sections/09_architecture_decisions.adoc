@@ -653,7 +653,7 @@ The arc42 template contains help texts that explain what belongs into each secti
 
 === Status
 
-Proposed (Date: 2026-12-23)
+Accepted (Date: 2026-12-23)
 
 === Context
 
