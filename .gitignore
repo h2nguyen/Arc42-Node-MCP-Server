@@ -30,6 +30,9 @@ coverage/
 logs/
 *.log
 
+# Local files of the spec-workflow MCP server
+.spec-workflow/
+
 # Temporary files
 tmp/
 temp/

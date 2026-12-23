@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `arc42-init` leaves a README or main document of somebody else as it is, also with `force`, and names it in `warnings`. It used to replace or remove the file and keep a backup
 - The server does not start with an unknown command line option. It used to take the option for the project path
 
+### Removed
+- The folder `.spec-workflow/` with old planning documents is no longer part of the repository. The npm package never contained it
+
 ### Security
 - The check for links that lead out of the project also covers the parent folders of documentation that does not exist yet
 
