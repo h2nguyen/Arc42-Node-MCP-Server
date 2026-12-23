@@ -128,7 +128,7 @@ export function locateNewWorkspace(
 function refuseLinkOutside(context: ToolContext, location: WorkspaceLocation): Result<WorkspaceLocation> {
   const { root } = location;
   // A targetFolder may lead through a link in the project of the server. Server 3.0
-  // accepted that for arc42-docs, and people use it for linked projects.
+  // accepts that for arc42-docs, so a refusal there could break existing projects.
   const projectPath = basename(root) !== DEFAULT_DOCS_FOLDER && isBehindLinkOutside(context.projectPath, root)
     ? context.projectPath
     : location.projectPath;
