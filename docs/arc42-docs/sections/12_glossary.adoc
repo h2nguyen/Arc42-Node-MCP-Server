@@ -302,6 +302,9 @@
 |===
 | Name | Description
 
+| *Claude Code*
+| Anthropic's coding agent for the terminal, IDEs, and the desktop, supports MCP servers and skills.
+
 | *Claude Desktop*
 | Anthropic's desktop application for Claude AI, supports MCP servers.
 
@@ -368,7 +371,7 @@
 
 | 10
 | Quality Requirements
-| Quality tree and scenarios
+| Quality requirements and scenarios
 
 | 11
 | Risks and Technical Debt

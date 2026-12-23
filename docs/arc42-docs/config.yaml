@@ -1,6 +1,6 @@
 # arc42 Documentation Configuration
 projectName: Arc42 MCP Server
-version: 2.1.0
+version: 3.1.0
 created: 2026-02-14T22:05:03.736Z
 format: asciidoc
 language: EN
@@ -8,6 +8,6 @@ language: EN
 # arc42 Template Reference
 # This documents which version of the arc42 template this documentation is based on.
 # Source: https://github.com/arc42/arc42-template
-arc42_template_version: 9.0-EN
-arc42_template_date: July 2025
-arc42_template_commit: b29e08928644af7ae49f51d729d14313db0d934c
+arc42_template_version: 9.1.3-EN
+arc42_template_date: November 2026
+arc42_template_commit: b0620339647143e1f15a689a97e36ab7fd886b74

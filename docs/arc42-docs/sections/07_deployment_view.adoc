@@ -45,30 +45,23 @@ rectangle "Developer Machine" {
 
 == 7.2 Deployment Scenarios
 
-=== Scenario 1: npm Global Installation (Recommended)
+=== Scenario 1: npm Package (Recommended)
 
-[source,bash]
-----
-# Installation
-npm install -g @h2nguyen/arc42-node-mcp-server
+The client downloads the package with `npx` when it starts the server:
 
-# Verification
-which arc42-mcp
-# → /usr/local/bin/arc42-mcp (or ~/.npm-global/bin/arc42-mcp)
-----
-
-*MCP Client Configuration:*
 [source,json]
 ----
 {
   "mcpServers": {
     "arc42-mcp-server": {
-      "command": "arc42-mcp",
-      "args": ["/path/to/project"]
+      "command": "npx",
+      "args": ["-y", "@h2nguyen/arc42-node-mcp-server", "/path/to/project"]
     }
   }
 }
 ----
+
+After a global installation with `npm install -g @h2nguyen/arc42-node-mcp-server`, the command is `arc42-mcp` with the project path as its only argument.
 
 === Scenario 2: Local Development Build
 
@@ -101,9 +94,11 @@ npm run build
 # Build image
 docker build -t arc42-node-mcp-server .
 
-# Run with mounted project
-docker run -v /path/to/project:/project arc42-node-mcp-server
+# Run with mounted project. Without -i, the server ends at once, because its input is closed
+docker run -i --rm -v /path/to/project:/project arc42-node-mcp-server
 ----
+
+There is no published image. The container runs as user 1001, who needs write access to the mounted project.
 
 == 7.3 Docker Deployment
 
@@ -118,19 +113,20 @@ rectangle "Docker Container\n(arc42-node-mcp-server)" {
         folder "/app/" {
             folder "dist/" as Dist
             file "package.json"
-            folder "vendor/" as Vendor
+            folder "node_modules/" as Modules
         }
         
         note bottom of Dist
-          Built JavaScript
+          Built JavaScript, including the
+          generated arc42 help texts
         end note
         
-        note bottom of Vendor
-          arc42 template submodule
+        note bottom of Modules
+          Runtime dependencies only
         end note
     }
     
-    component "ENTRYPOINT\n[\"node\", \"dist/index.js\"]" as Entry
+    component "ENTRYPOINT\nnode dist/index.js" as Entry
     
     folder "Volume Mounts" as VM {
         note right
@@ -150,40 +146,31 @@ rectangle "Docker Container\n(arc42-node-mcp-server)" {
 skinparam backgroundColor transparent
 
 rectangle "GitHub Actions Pipeline" {
-    rectangle "Lint" as Lint
-    rectangle "Test" as Test
-    rectangle "Docker\nBuild" as Docker
-    rectangle "Security\nAudit" as Security
-
-    Lint --> Test
-    Test --> Docker
-    Docker --> Security
-
-    rectangle "Matrix Testing" as Matrix {
+    rectangle "Lint & Type Check\n(tsc)" as Lint
+    rectangle "Test\n(vitest with coverage)" as Test {
         component "Node 22" as N22
         component "Node 24" as N24
     }
+    rectangle "Security Audit\n(npm audit)" as Security
+    rectangle "Docker Build" as Docker
+    rectangle "Quality Gate" as Gate
+    rectangle "Publish to npm" as Publish
 
-    Test --> Matrix
+    Lint --> Docker
+    Test --> Docker
+    Docker --> Gate
+    Security --> Gate
+    Gate --> Publish : only for tags v*
 }
 
-note bottom of Lint
-  tsc
-  eslint
+note right of Security
+  Reports problems, but
+  does not fail the run
 end note
 
-note bottom of Test
-  vitest
-  coverage
-end note
-
-note bottom of Docker
-  docker
-  build
-end note
-
-note bottom of Security
-  npm audit
+note right of Publish
+  Trusted publishing
+  with an OIDC token
 end note
 @enduml
 ----
@@ -197,7 +184,7 @@ end note
 | *Development*
 | 24.x (via .nvmrc)
 | Source + tsx
-| Live development
+| Running without a build
 
 | *Production*
 | 24+
@@ -206,7 +193,7 @@ end note
 
 | *Docker*
 | 24-alpine
-| Container image
+| Dockerfile (no published image)
 | Isolated deployment
 
 | *CI/CD*
@@ -223,6 +210,9 @@ end note
 |===
 | Client | Config File Location
 
+| Claude Code
+| Project `.mcp.json`, or `~/.claude.json`
+
 | Claude Desktop (macOS)
 | `~/Library/Application Support/Claude/claude_desktop_config.json`
 
@@ -233,7 +223,7 @@ end note
 | Project `.cursor/mcp.json` or settings
 
 | Cline
-| `~/.cline/data/settings/cline_mcp_settings.json`
+| MCP Servers -> Configure in the Cline panel; the CLI uses `~/.cline/data/settings/cline_mcp_settings.json`
 |===
 
 === Project Configuration

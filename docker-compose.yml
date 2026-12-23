@@ -5,11 +5,16 @@
 # 2. Use MCP Inspector with stdio transport
 #
 # Usage:
+#   # Create the project folder first. Otherwise Docker creates it, on Linux as root
+#   mkdir -p test-project
+#
 #   # Option 1: Just build and test manually
+#   # On Linux, add --user "$(id -u):$(id -g)" after --rm, so that the server can write
 #   docker compose build
 #   docker compose run --rm arc42-node-mcp-server
 #
 #   # Option 2: Use MCP Inspector (stdio mode)
+#   npm install && npm run build
 #   docker compose up mcp-inspector
 #
 # Then access MCP Inspector at: http://localhost:6274
@@ -23,27 +28,29 @@ services:
     stdin_open: true
     tty: true
     volumes:
-      # Mount a test project directory for documentation output
+      # Mount a test project directory for documentation output.
+      # Do not put a named volume on /project/arc42-docs: it would belong to root,
+      # and the server runs as user 1001
       - ./test-project:/project
-      # Mount workspace for generated arc42 docs
-      - arc42-workspace:/project/arc42-docs
     networks:
       - arc42-mcp-network
 
-  # MCP Inspector - standalone UI for manual server configuration
-  # Note: On macOS, the server doesn't auto-connect. You must manually configure
-  # the connection in the UI using container paths: /app/dist/index.js /project
+  # MCP Inspector 2 - web interface for the built server in ./dist
   mcp-inspector:
     image: node:24-slim
     container_name: arc42-mcp-inspector
     ports:
-      - "6274:6274"
-      - "6277:6277"
+      # Only for this computer: the Inspector starts processes on request
+      - "127.0.0.1:6274:6274"
     working_dir: /app
     stdin_open: true
     tty: true
     environment:
-      - DANGEROUSLY_OMIT_AUTH=true
+      # Docker can only forward the port if the Inspector listens on all interfaces
+      # of the container. Inspector 2 requires the second variable for that
+      - HOST=0.0.0.0
+      - DANGEROUSLY_BIND_ALL_INTERFACES=true
+      - MCP_AUTO_OPEN_ENABLED=false
     volumes:
       # Mount the built dist folder (run 'npm run build' first locally)
       - ./dist:/app/dist:ro
@@ -51,15 +58,13 @@ services:
       - ./node_modules:/app/node_modules:ro
       # Mount test project directory
       - ./test-project:/project
-    # Start MCP Inspector bound to 0.0.0.0 (required for Docker port forwarding)
-    # User must configure server connection manually in UI with container paths
     command: >
-      sh -c "npm install -g @modelcontextprotocol/inspector && 
-             HOST=0.0.0.0 npx @modelcontextprotocol/inspector"
+      sh -c "npm install -g @modelcontextprotocol/inspector@2 &&
+             exec mcp-inspector node dist/index.js /project"
     networks:
       - arc42-mcp-network
 
-  # Alternative: Development mode with live reload
+  # Alternative: Run the server from the source code, without a build
   dev:
     image: node:24-slim
     container_name: arc42-mcp-dev
@@ -78,6 +83,3 @@ services:
 networks:
   arc42-mcp-network:
     driver: bridge
-
-volumes:
-  arc42-workspace:

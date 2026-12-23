@@ -88,7 +88,7 @@ Use local file system with Markdown and AsciiDoc files.
 * (+) Documentation versioned with source code
 * (+) No additional infrastructure required
 * (+) Editable with any text editor
-* (-) No concurrent edit protection
+* (-) No concurrent edit protection (solved by ADR-015)
 * (-) Platform-specific path handling needed
 
 '''
@@ -120,7 +120,7 @@ Use git submodule pointing to official arc42-template repository.
 * (+) Easy to update to new template versions
 * (+) Clear provenance for license compliance
 * (-) Contributors must init submodules
-* (-) npm package needs fallback (no submodule)
+* (-) npm package needs fallback (no submodule), see ADR-017
 
 '''
 
@@ -425,7 +425,7 @@ Support both Markdown and AsciiDoc as first-class output formats with native tem
 * (+) Leverages upstream arc42 templates for all 11 languages
 * (+) Format stored in config.yaml for consistency
 * (+) Tools automatically use correct file extensions
-* (-) More template files to maintain (22 per language: markdown + asciidoc)
+* (-) More template files to maintain (22 files: 11 languages × 2 formats)
 * (-) Templates must be kept in sync when arc42 updates
 
 '''
@@ -535,11 +535,9 @@ Store the format setting in `config.yaml` alongside language.
 
 [source,yaml]
 ----
-projectName: "My Project"
-language: "EN"
-format: "asciidoc"
-arc42Version: "8.2"
-createdAt: "2024-01-15"
+projectName: My Project
+format: asciidoc
+language: EN
 ----
 
 *Rationale:*

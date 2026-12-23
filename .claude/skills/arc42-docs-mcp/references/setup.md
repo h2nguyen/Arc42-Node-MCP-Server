@@ -34,7 +34,7 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
 
 ### Claude Code
 
-Add to `.mcp.json` in your project root (project-scoped) or `~/.claude.json` (global):
+Run `claude mcp add --scope project arc42-mcp-server -- npx -y @h2nguyen/arc42-node-mcp-server .` in the project root, or add this to `.mcp.json` there:
 
 ```json
 {
@@ -74,12 +74,14 @@ With a global installation:
 
 ### Cline
 
+Use an absolute path. For several projects, pass `targetFolder` in the tool calls.
+
 ```json
 {
   "mcpServers": {
     "arc42-mcp-server": {
       "command": "npx",
-      "args": ["-y", "@h2nguyen/arc42-node-mcp-server", "${workspaceFolder}"]
+      "args": ["-y", "@h2nguyen/arc42-node-mcp-server", "/path/to/your/project"]
     }
   }
 }
@@ -87,20 +89,21 @@ With a global installation:
 
 ### Troubleshooting: NVM Users
 
-If you use NVM (Node Version Manager), the `npx` command may not be found because MCP clients don't always inherit your shell's PATH. Use the full path to your Node.js binary:
+If you use NVM (Node Version Manager), the client may not find `npx`, or start it with an older Node.js version, because MCP clients don't always inherit your shell's PATH. Use the full path, and set the PATH as well, because `npx` looks for `node` there:
 
 ```json
 {
   "mcpServers": {
     "arc42-mcp-server": {
       "command": "/Users/<username>/.nvm/versions/node/v24.x.x/bin/npx",
-      "args": ["-y", "@h2nguyen/arc42-node-mcp-server", "/path/to/project"]
+      "args": ["-y", "@h2nguyen/arc42-node-mcp-server", "/path/to/project"],
+      "env": { "PATH": "/Users/<username>/.nvm/versions/node/v24.x.x/bin:/usr/local/bin:/usr/bin:/bin" }
     }
   }
 }
 ```
 
-Find your NVM path with: `which npx`
+Find the folder with: `nvm which 24`
 
 ---
 

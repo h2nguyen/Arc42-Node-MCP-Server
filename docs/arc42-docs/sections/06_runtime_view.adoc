@@ -16,9 +16,9 @@ participant "MCP SDK\nTransport" as SDK
 Client -> Index : Spawn process
 activate Index
 
-Index -> Index : Parse CLI args\n(projectPath)
+Index -> Index : parseCommandLine()\n(project path, --docs-folder)
 
-Index -> Server : startServer(projectPath)
+Index -> Server : startServer(context)
 activate Server
 
 Server -> SDK : serveStdio(factory)
@@ -130,21 +130,28 @@ endif
 skinparam backgroundColor transparent
 
 participant "MCP Client" as Client
+participant "MCP SDK" as SDK
+participant "handleToolCall()" as Dispatch
 participant "Tool Handler" as Handler
-participant "Response Builder" as Response
 
-Client -> Handler : Invalid request
-activate Handler
+Client -> SDK : tools/call
+activate SDK
+SDK -> SDK : Validate input\n(Zod schema)
 
-Handler -> Handler : Zod validation\nfails
-
-Handler -> Response : Create error
-activate Response
-Response --> Handler : ToolResponse\n{success: false}
-deactivate Response
-
-Handler --> Client : {isError: true,\ncontent: [...]}
-deactivate Handler
+alt Invalid parameters
+    SDK --> Client : {isError: true,\ntext: "Input validation error: ..."}
+else Valid parameters
+    SDK -> Dispatch : name, args
+    activate Dispatch
+    Dispatch -> Handler : handler(args, context)
+    activate Handler
+    Handler --> Dispatch : ToolResponse {success: false, message}\nor an exception
+    deactivate Handler
+    Dispatch --> SDK : toMCPResponse()
+    deactivate Dispatch
+    SDK --> Client : {isError: true,\nstructuredContent, content}
+end
+deactivate SDK
 @enduml
 ----
 
@@ -157,18 +164,18 @@ deactivate Handler
 skinparam backgroundColor transparent
 
 participant "MCP Client" as Client
-participant "server.ts" as Server
+participant "index.ts" as Index
 participant "MCP SDK" as SDK
 
 alt Client closes stdin
     Client -> SDK : End of input
-    SDK -> Server : Close
-    Server -> Server : Process ends by itself
+    SDK -> SDK : Close
+    Index -> Index : Process ends by itself
 else SIGINT or SIGTERM
-    Client -> Server : Signal
-    Server -> SDK : close()
-    SDK --> Server
-    Server -> Server : process.exit(0)
+    Client -> Index : Signal
+    Index -> SDK : close()
+    SDK --> Index
+    Index -> Index : process.exit(0)
 end
 @enduml
 ----

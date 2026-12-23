@@ -1,6 +1,8 @@
 = 10. Quality Requirements
 
-== 10.1 Quality Tree
+== 10.1 Quality Requirements Overview
+
+The quality tree refines the quality goals from section 1. The scenarios below make them measurable.
 
 [plantuml, quality-tree, svg]
 ----
@@ -15,6 +17,7 @@ rectangle "Reliability\n★★★★☆" as RE
 rectangle "Maintainability\n★★★★☆" as MA
 rectangle "Interoperability\n★★★★☆" as IO
 rectangle "Portability\n★★★☆☆" as PO
+rectangle "Internationalization\n★★★☆☆" as IN
 rectangle "Security\n★★★☆☆" as SE
 
 Q --> US
@@ -22,6 +25,7 @@ Q --> RE
 Q --> MA
 Q --> IO
 Q --> PO
+Q --> IN
 Q --> SE
 
 rectangle "Learnability" as L1
@@ -49,8 +53,13 @@ rectangle "Docker Support" as P2
 PO --> P1
 PO --> P2
 
+rectangle "11 Languages" as N1
+IN --> N1
+
 rectangle "Input Validation" as S1
+rectangle "Safe File Access" as S2
 SE --> S1
+SE --> S2
 @enduml
 ----
 
@@ -114,7 +123,7 @@ And: Time to ready workspace < 5 seconds
 | R-2
 | Workspace already exists
 | Behavior
-| Warn unless force=true
+| Refuse unless `force: true`. With it, the previous files move to a backup
 
 | R-3
 | File system error during write
@@ -141,8 +150,8 @@ And: Time to ready workspace < 5 seconds
 ----
 Given: Tool call with section="invalid_section"
 When: Validation runs
-Then: Returns success=false
-And: Message indicates valid section options
+Then: Returns an error (isError: true)
+And: Message names the valid sections
 And: Server continues running
 ----
 
@@ -160,7 +169,7 @@ And: Server continues running
 | M-2
 | Update arc42 template version
 | Process complexity
-| Single git submodule update
+| One command: `npm run update:arc42`
 
 | M-3
 | Fix bug in tool handler
@@ -176,9 +185,9 @@ And: Server continues running
 *Scenario M-1 Detail:*
 ----
 Given: Need to add new MCP tool
-When: Developer creates tool file + registers in server
+When: Developer creates a tool file and adds it to TOOL_REGISTRY
 Then: Tool available to clients
-And: Changes isolated to new file + server.ts registration
+And: Changes isolated to the new file and src/tools/index.ts
 ----
 
 === 10.2.4 Interoperability Scenarios
@@ -232,7 +241,36 @@ And: Changes isolated to new file + server.ts registration
 | P-4
 | Run in Docker container
 | Container functionality
-| All tools work with mounted volume
+| All tools work with a mounted project
+|===
+
+=== 10.2.6 Internationalization Scenarios
+
+[cols="1,4,3,2", options="header"]
+|===
+| ID | Scenario | Measure | Target
+
+| L-1
+| A team creates its workspace in one of the 11 languages
+| Language of templates, arc42 guidance, section titles, and ADR headings
+| All in the chosen language, in both formats
+
+| L-2
+| A tool call names an unsupported language
+| Behavior
+| Error that names the supported codes
+|===
+
+=== 10.2.7 Security Scenarios
+
+[cols="1,4,3,2", options="header"]
+|===
+| ID | Scenario | Measure | Target
+
+| S-1
+| A cloned project contains a documentation folder that is a link to a place outside the project
+| Files read or written behind the link
+| None; the error names the link
 |===
 
 == 10.3 Test Coverage Requirements
@@ -287,8 +325,8 @@ And: Changes isolated to new file + server.ts registration
 |===
 | Requirement | Target
 
-| README completeness
-| All features documented with examples
+| README and guides in `docs/`
+| The README is a short entry point. The guides document all features with examples
 
 | Code comments
 | Public functions documented

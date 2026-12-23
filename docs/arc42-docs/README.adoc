@@ -1,43 +1,48 @@
 = Arc42 MCP Server - Architecture Documentation
 
-This directory contains the architecture documentation for Arc42 MCP Server, following the arc42 template.
-
-== Structure
-
-* sections/ - Individual section files (12 sections)
-* images/ - Diagrams and images
-* arc42-documentation.adoc - Main combined documentation
-* config.yaml - Configuration
+This directory contains the architecture documentation for Arc42 MCP Server, following the arc42 template. We maintain it with our own tools.
 
 == The 12 arc42 Sections
 
-. *Introduction and Goals* - Requirements, quality goals, stakeholders
-. *Architecture Constraints* - Technical and organizational constraints
-. *Context and Scope* - Business and technical context
-. *Solution Strategy* - Fundamental decisions and strategies
-. *Building Block View* - Static decomposition
-. *Runtime View* - Dynamic behavior
-. *Deployment View* - Infrastructure and deployment
-. *Cross-cutting Concepts* - Overall regulations and approaches
-. *Architecture Decisions* - Important decisions (ADRs)
-. *Quality Requirements* - Quality tree and scenarios
-. *Risks and Technical Debt* - Known problems and risks
-. *Glossary* - Important terms
+. link:sections/01_introduction_and_goals.adoc[*Introduction and Goals*] - Requirements, quality goals, stakeholders
+. link:sections/02_architecture_constraints.adoc[*Architecture Constraints*] - Technical and organizational constraints
+. link:sections/03_context_and_scope.adoc[*Context and Scope*] - Business and technical context
+. link:sections/04_solution_strategy.adoc[*Solution Strategy*] - Fundamental decisions and strategies
+. link:sections/05_building_block_view.adoc[*Building Block View*] - Static decomposition
+. link:sections/06_runtime_view.adoc[*Runtime View*] - Dynamic behavior
+. link:sections/07_deployment_view.adoc[*Deployment View*] - Infrastructure and deployment
+. link:sections/08_concepts.adoc[*Cross-cutting Concepts*] - Overall regulations and approaches
+. link:sections/09_architecture_decisions.adoc[*Architecture Decisions*] - Important decisions (ADRs)
+. link:sections/10_quality_requirements.adoc[*Quality Requirements*] - Quality requirements and scenarios
+. link:sections/11_technical_risks.adoc[*Risks and Technical Debt*] - Known problems and risks
+. link:sections/12_glossary.adoc[*Glossary*] - Important terms
 
-== Getting Started
+== Structure
 
-. Start with Section 1: Introduction and Goals
-. Work through sections iteratively
-. Use diagrams to illustrate concepts
-. Keep it focused on decisions, not implementation details
+* sections/ - Individual section files (12 sections). The diagrams are PlantUML blocks in the text
+* arc42-documentation.adoc - Main document, includes all sections
+* config.yaml - Configuration
 
-== Generating Documentation
+== Reading It as One Document
+
+GitHub shows the sections one by one. To get a single HTML file with diagrams, use https://asciidoctor.org/[Asciidoctor] with https://docs.asciidoctor.org/diagram-extension/latest/[Asciidoctor Diagram]:
+
+[source,bash]
+----
+asciidoctor -r asciidoctor-diagram -D build docs/arc42-docs/arc42-documentation.adoc
+----
+
+== Changing the Documentation
 
 Use the MCP tools to:
 
 * Check status: `arc42-status`
 * Generate templates: `generate-template`
-* Update sections: `update-section`
+* Write and edit sections: `update-section`, `edit-section`
+* Record decisions: `add-decision`
+* Find gaps: `arc42-check`
+
+The tools find this folder by themselves, because `docs/arc42-docs` is one of the folders they know.
 
 == Resources
 

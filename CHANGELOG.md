@@ -5,6 +5,22 @@ All notable changes to the arc42 MCP Server will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- Docker Compose: the service `arc42-node-mcp-server` can create documentation. A volume that belonged to root covered `arc42-docs`. The files are in `./test-project/arc42-docs` now, as with the other services
+- Docker Compose: the service `mcp-inspector` starts with Inspector 2. The server is already in its list, you only need to connect
+
+### Security
+- Docker Compose: the port of the MCP Inspector is only open for the own computer, and its token check is active. Before, the port was published to the local network without a token check
+
+### Documentation
+- The README is a short entry point now. The details moved to guides in `docs/`: setup, usage, tools, configuration, Claude skill, troubleshooting, Docker, and development
+- New: setup for Claude Code, the required Node.js version, and a list of error messages with their solutions
+- Corrected: language and format codes in tool calls are case-sensitive, `docker run` needs `-i`, there is no live reload and no ESLint, and the server has nine tools, not six
+- The guide for the MCP Inspector describes version 2
+- The architecture documentation matches the code again, among others the CI pipeline, the Docker image, error handling, the domain model, and the names of files and functions. Its main document includes all sections
+
 ## [3.1.0] - 2026-12-23
 
 ### Added

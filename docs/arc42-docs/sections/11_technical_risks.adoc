@@ -51,9 +51,9 @@ The Model Context Protocol is relatively new and may undergo breaking changes. T
 
 *Mitigation:*
 
-* Pin MCP SDK to specific minor version
+* Stay within one major version of the MCP SDK (`^2.6.0`), and pin the exact version for development and CI in `package-lock.json`
 * Monitor MCP changelog and discussions
-* Maintain test coverage to detect breaks early
+* Contract tests over stdio for the supported protocol revisions
 * Plan migration time for major updates
 
 *Contingency:*
@@ -124,13 +124,14 @@ The upstream arc42 template may change structure, breaking our template alignmen
 *Mitigation:*
 
 * Use git submodule for controlled updates
+* `npm run check:arc42-help` fails if the generated help texts do not match the submodule
 * Test after submodule updates
 * Version-lock submodule commit
 
 *Contingency:*
 
 * Adapt templates to match new arc42 structure
-* Document version compatibility in README
+* Name the template version in the release notes
 
 '''
 
@@ -147,7 +148,7 @@ Path handling differences between Windows/macOS/Linux could cause bugs.
 *Mitigation:*
 
 * Use Node.js `path` module consistently
-* Test on multiple platforms in CI (if possible)
+* CI only tests on Linux. The release notes name platforms that were not tested
 * Avoid hardcoded path separators
 
 *Contingency:*
@@ -181,7 +182,7 @@ Path handling differences between Windows/macOS/Linux could cause bugs.
 | High
 
 | TD-4
-| Manual combined document assembly
+| No combined document for Markdown
 | Low
 | Medium
 |===
@@ -225,16 +226,16 @@ Add tools to generate Mermaid diagrams from code or add diagram generation promp
 
 '''
 
-=== TD-4: Manual Combined Document Assembly
+=== TD-4: No Combined Document for Markdown
 
 *Description:*
-The `arc42-documentation.adoc` main document is not automatically assembled from sections.
+Since version 3.0.0, the AsciiDoc main document includes all sections. Markdown has no includes, so `arc42-documentation.md` only links to them.
 
 *Impact:*
-Users must manually combine sections for single-file view.
+Users of the Markdown format must combine the sections themselves for a single-file view.
 
 *Remediation:*
-Add tool or script to assemble sections into main document.
+Add a tool or script that assembles the sections.
 
 '''
 

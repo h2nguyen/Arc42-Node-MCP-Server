@@ -72,11 +72,11 @@ package "Modules" {
 
 Entry --> Server
 Server --> Tools
-Server --> Templates
 Server --> Types
 Tools --> Templates
 Tools --> Workspace
 Tools --> Types
+Workspace --> Templates
 Templates --> Types
 @enduml
 ----
@@ -121,7 +121,7 @@ Templates --> Types
 | TypeScript strict mode throughout
 
 | *Comprehensive testing*
-| Unit tests with 80%+ coverage threshold
+| Unit, integration, and contract tests with coverage thresholds
 |===
 
 === Maintainability
@@ -193,8 +193,8 @@ end note
 
 package "FormatTemplatePlugin Interface" {
     rectangle "Per Language (EN, DE, etc.)" as Lang
-    component "markdownPlugin\n(templates-md.ts)" as MDP
-    component "asciidocPlugin\n(templates-adoc.ts)" as ADP
+    component "markdownPlugin\n(templates-markdown.ts)" as MDP
+    component "asciidocPlugin\n(templates-asciidoc.ts)" as ADP
 }
 
 MD -[hidden]-> MDP
@@ -207,10 +207,10 @@ ADOC -[hidden]-> ADP
 | Approach | Implementation
 
 | *Native Templates*
-| Each language has native AsciiDoc templates from vendor sources
+| Each language has AsciiDoc templates based on the official arc42 template
 
 | *Markdown Templates*
-| Generated from arc42 content with proper Markdown syntax
+| Each language has Markdown templates with the same structure
 
 | *Plugin Architecture*
 | `FormatTemplatePlugin` interface for extensible format support
@@ -219,10 +219,10 @@ ADOC -[hidden]-> ADP
 | `createLanguageStrategy()` creates strategies with format plugins
 
 | *Fallback Support*
-| `createFormatPluginsWithFallback()` for missing format templates
+| `createFormatPluginsWithFallback()` for a language without templates in one format. All 11 languages have both
 
 | *Format Detection*
-| Auto-detect format from file extension or config.yaml
+| `config.yaml` names the format. Without it, the existing section files decide
 |===
 
 == 4.5 Organizational Decisions
@@ -235,7 +235,7 @@ ADOC -[hidden]-> ADP
 | GitHub-based with issues, PRs, and community contributions
 
 | *CI/CD Pipeline*
-| GitHub Actions for automated testing and Docker builds
+| GitHub Actions for tests, Docker builds, and publishing to npm
 
 | *Documentation as Code*
 | arc42 documentation stored alongside source code
@@ -244,5 +244,5 @@ ADOC -[hidden]-> ADP
 | Clear version management for npm package
 
 | *Multi-platform Distribution*
-| npm package + Docker image
+| npm package, and a Dockerfile to build an image
 |===

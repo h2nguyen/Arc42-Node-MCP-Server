@@ -16,6 +16,7 @@ rectangle "Business Context" {
     actor "Development\nTeams" as DT
     
     component "MCP Clients" as MCP {
+        component "Claude Code" as CC
         component "Claude Desktop" as CD
         component "Cursor" as CU
         component "Cline" as CL
@@ -69,6 +70,7 @@ skinparam backgroundColor transparent
 
 rectangle "Technical Context" {
     rectangle "MCP Client" as Client {
+        component "Claude Code" as CC
         component "Claude Desktop" as CD
         component "Cursor" as CU
         component "Cline" as CL
@@ -119,8 +121,8 @@ rectangle "Technical Context" {
 
 | *Git Submodule*
 | Git
-| Properties file
-| arc42 template version info
+| Properties file, AsciiDoc
+| Version and help texts of the arc42 template. The help texts are converted to source files during development (ADR-017)
 |===
 
 == 3.3 External Interfaces
