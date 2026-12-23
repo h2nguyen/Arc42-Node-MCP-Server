@@ -120,7 +120,7 @@ Use the `targetFolder` parameter when working with multiple projects simultaneou
 
 ### Documentation Folder
 
-The server finds existing documentation in `arc42-docs`, `arc42`, `docs/arc42`, `docs/arc42-docs`, `docs/architecture`, and `architecture`. For any other folder of the project, add `--docs-folder` to the startup arguments of every client that works on the project (server versions after 3.0.1):
+From version 3.1.0, the server finds existing documentation in `arc42-docs`, `arc42`, `docs/arc42`, `docs/arc42-docs`, `docs/architecture`, and `architecture`. For any other folder of the project, add `--docs-folder` to the startup arguments of every client that works on the project:
 
 ```json
 "args": ["-y", "@h2nguyen/arc42-node-mcp-server", "/path/to/project", "--docs-folder", "documentation/software"]
