@@ -92,7 +92,7 @@ function failure(message: string): { ok: false; response: ToolResponse } {
 /** Locate the workspace of the project, or of an optional targetFolder. */
 export function locateWorkspace(context: ToolContext, targetFolder?: string): Result<WorkspaceLocation> {
   const located = resolveLocation(context, targetFolder);
-  return located.ok ? refuseLinkOutside(located.value) : located;
+  return located.ok ? refuseLinkOutside(context, located.value) : located;
 }
 
 /** Locate the folder for arc42-init: an existing workspace, or where to create one. */
@@ -122,13 +122,18 @@ export function locateNewWorkspace(
       'Work with the existing one. If the user wants it in the other folder, they can move it: the tools find it there.'
     );
   }
-  return refuseLinkOutside({ projectPath, root, detected: false, others: [] });
+  return refuseLinkOutside(context, { projectPath, root, detected: false, others: [] });
 }
 
-function refuseLinkOutside(location: WorkspaceLocation): Result<WorkspaceLocation> {
-  const escape = findLinkOutside(location);
+function refuseLinkOutside(context: ToolContext, location: WorkspaceLocation): Result<WorkspaceLocation> {
+  const { root } = location;
+  // A targetFolder may lead through a link in the project of the server. Server 3.0
+  // accepted that for arc42-docs, and people use it for linked projects.
+  const projectPath = basename(root) !== DEFAULT_DOCS_FOLDER && isBehindLinkOutside(context.projectPath, root)
+    ? context.projectPath
+    : location.projectPath;
+  const escape = findLinkOutside(projectPath, root);
   if (!escape) return { ok: true, value: location };
-  const { projectPath, root } = location;
   const { path, target } = escape;
   let advice = 'Ask the user to replace the link with a file or folder of the project. ' +
     'If the target belongs to the project, the user can also start the server for the project with --docs-folder.';
@@ -146,12 +151,11 @@ function refuseLinkOutside(location: WorkspaceLocation): Result<WorkspaceLocatio
  * A cloned project may contain links that somebody else placed there. Without
  * this check they would lead the tools to any file the user can access.
  */
-function findLinkOutside({ projectPath, root }: WorkspaceLocation): { path: string; target: string } | undefined {
+function findLinkOutside(projectPath: string, root: string): { path: string; target: string } | undefined {
   if (!existsSync(projectPath)) return undefined;
   const project = realpathSync.native(projectPath);
   // The folder may not exist yet, but be about to be created behind a link.
-  let parent = dirname(root);
-  while (!existsSync(parent)) parent = dirname(parent);
+  const parent = closestExisting(dirname(root));
   const paths = ['', 'sections', 'images', BACKUP_DIR, join(BACKUP_DIR, 'sections'), ...GENERATED_FILES]
     .map(name => join(root, name));
   for (const path of root === projectPath ? paths : [...paths, parent]) {
@@ -160,6 +164,27 @@ function findLinkOutside({ projectPath, root }: WorkspaceLocation): { path: stri
     if (!isInside(project, target)) return { path, target };
   }
   return undefined;
+}
+
+function closestExisting(path: string): string {
+  while (!existsSync(path)) path = dirname(path);
+  return path;
+}
+
+/**
+ * Whether a path goes through a project and leaves it behind a link. Compares
+ * real paths, because a client may spell the path of the project in another way.
+ */
+function isBehindLinkOutside(projectPath: string, path: string): boolean {
+  if (!existsSync(projectPath)) return false;
+  const project = realpathSync.native(projectPath);
+  let folder = closestExisting(path);
+  if (isInside(project, realpathSync.native(folder))) return false;
+  while (folder !== dirname(folder)) {
+    folder = dirname(folder);
+    if (realpathSync.native(folder) === project) return true;
+  }
+  return false;
 }
 
 export function isInside(base: string, path: string): boolean {
@@ -205,16 +230,9 @@ function isDocsFolder(targetFolder: string, preferred: string): boolean {
 
 /** The folder that links must not leave if targetFolder is the documentation folder itself. */
 function boundaryOf(targetFolder: string, serverProject: string): string {
-  const project = existsSync(serverProject) ? realpathSync.native(serverProject) : undefined;
-  const target = realpathSync.native(targetFolder);
-  if (basename(targetFolder) === DEFAULT_DOCS_FOLDER) return target === project ? targetFolder : dirname(targetFolder);
-  if (project === undefined || isInside(project, target)) return targetFolder;
-  // The folder may be behind a link that somebody placed in the project of the server.
-  // Real paths, because the client may spell the path of the project in another way.
-  for (let parent = dirname(targetFolder); parent !== dirname(parent); parent = dirname(parent)) {
-    if (realpathSync.native(parent) === project) return serverProject;
-  }
-  return targetFolder;
+  if (basename(targetFolder) !== DEFAULT_DOCS_FOLDER) return targetFolder;
+  const isServerProject = existsSync(serverProject) && distinctFolders([serverProject, targetFolder]).length === 1;
+  return isServerProject ? targetFolder : dirname(targetFolder);
 }
 
 /** Existing folders without those that are the same one behind a link. */

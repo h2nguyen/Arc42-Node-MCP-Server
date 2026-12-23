@@ -669,7 +669,7 @@ The following rules protect files that belong to somebody else:
 * Several matches without the preferred folder are an error that names them, because a write to the wrong documentation is worse than a question
 * A project has one workspace. `arc42-init` does not create a second one next to a workspace it finds, and `force` only starts over in a folder that the call or the server names
 * `arc42-init` leaves a README or main document of somebody else alone, also with `force`, and does not replace a `config.yaml` in a folder without section files
-* Documentation behind a link that leads out of the project of the server is refused, also if `targetFolder` names it. As before, this does not apply to a `targetFolder` that is a project or is named `arc42-docs`
+* Documentation behind a link that leads out of the project of the server is refused, also if `targetFolder` names it. The exception is `arc42-docs`: as before, `targetFolder` may lead to it through a linked folder, because people use this for linked projects
 
 === Consequences
 

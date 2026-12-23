@@ -412,10 +412,32 @@ describe('documentation folder', () => {
       symlinkSync(project, alias);
 
       for (const base of [project, alias]) {
-        const read = await call('get-section', { section: SECTION, targetFolder: join(base, 'docs/arc42') }, option);
-        expect(read.success).toBe(false);
-        expect(JSON.stringify(read)).not.toContain('Secret.');
+        for (const folder of link === 'docs' ? ['docs/arc42', 'docs'] : ['docs/arc42']) {
+          const read = await call('get-section', { section: SECTION, targetFolder: join(base, folder) }, option);
+          expect(read.success).toBe(false);
+          expect(JSON.stringify(read)).not.toContain('Secret.');
+        }
       }
+    });
+
+    it('does not create a new kind of folder in a linked targetFolder', async () => {
+      symlinkSync(outside, path('docs'));
+
+      for (const [args, option] of [[{ docsFolder: 'arc42' }, undefined], [{}, 'handbook']] as const) {
+        const refused = await call('arc42-init', { projectName: 'Shop', targetFolder: path('docs'), ...args }, option);
+        expect(refused.success).toBe(false);
+        expect(refused.message).toContain(path('docs'));
+      }
+      expect(readdirSync(outside)).toEqual([]);
+    });
+
+    it('still works with arc42-docs of a linked project that targetFolder names', async () => {
+      symlinkSync(outside, path('service'));
+
+      const created = await call('arc42-init', { projectName: 'Service', targetFolder: path('service') });
+
+      expect(created.data.workspaceRoot).toBe(path('service/arc42-docs'));
+      expect((await call('arc42-status', { targetFolder: path('service') })).success).toBe(true);
     });
 
     it.each([
