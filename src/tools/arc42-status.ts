@@ -95,7 +95,7 @@ export async function arc42StatusHandler(
   const opened = openWorkspace(context, args.targetFolder as string | undefined);
   if (!opened.ok) return opened.response;
   const workspace = opened.value;
-  const { config, root } = workspace;
+  const { config, root, others } = workspace;
   const full = args.detail === 'full';
 
   try {
@@ -106,6 +106,12 @@ export async function arc42StatusHandler(
     const progress: Partial<Record<SectionState, number>> = {};
     for (const [, { state }] of entries) progress[state] = (progress[state] ?? 0) + 1;
 
+    const warnings = [
+      ...(config.problem ? [config.problem] : []),
+      ...(others.length > 0
+        ? [`The project also has arc42 documentation in ${others.join(' and ')}, which the tools do not use. Ask the user which one to keep`]
+        : [])
+    ];
     const next = WRITING_ORDER.find(section => sections[section].state !== 'written');
     return {
       success: true,
@@ -118,7 +124,7 @@ export async function arc42StatusHandler(
         progress,
         sections,
         ...(full && { arc42Template: getArc42ReferenceString(config.language) }),
-        ...(config.problem && { warnings: [config.problem] })
+        ...(warnings.length > 0 && { warnings })
       },
       nextSteps: [
         next
