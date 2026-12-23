@@ -1,7 +1,7 @@
 ---
 name: arc42-docs
 description: Use this skill when the user asks to "create architecture documentation", "document the architecture", "arc42", "initialize arc42", "update architecture docs", discusses architecture documentation, or wants to document system design decisions, quality requirements, deployment views, building blocks, or any of the 12 arc42 sections. Also use when the user mentions ADRs (Architecture Decision Records) in the context of arc42.
-version: 3.0.0
+version: 3.1.0
 ---
 
 # Arc42 Architecture Documentation Skill
@@ -12,7 +12,7 @@ Guide for using the `arc42-mcp-server` MCP server to create and maintain archite
 
 The `arc42-mcp-server` MCP server must be configured and running. See [setup instructions](references/setup.md) for installation and configuration.
 
-**Compatibility:** This skill requires server version 3.0.0 or later, which has 9 tools. If `edit-section`, `add-decision`, and `arc42-check` are missing, the server is older: use `update-section` with `mode: "append"` for ADRs, and pass `language` and `format` to `generate-template` explicitly.
+**Compatibility:** This skill requires server version 3.0.0 or later, which has 9 tools. If `edit-section`, `add-decision`, and `arc42-check` are missing, the server is older: use `update-section` with `mode: "append"` for ADRs, and pass `language` and `format` to `generate-template` explicitly. If `arc42-init` has no `docsFolder` parameter, the server is older than 3.1.0: it only knows `arc42-docs`, and `targetFolder` must be the folder that contains `arc42-docs`. If the documentation is elsewhere, ask the user to update the server instead of calling `arc42-init`.
 
 ---
 
@@ -51,7 +51,7 @@ Language and format come from the workspace. Pass `language` or `format` to `gen
 
 **Overwriting:** `arc42-init` with `force: true` starts over with empty sections. The previous files move to `.backup/` in the documentation folder. Only use it when the user explicitly asks for it.
 
-**Documentation folder:** The tools find the documentation in `arc42-docs`, `arc42`, `docs/arc42`, `docs/arc42-docs`, `docs/architecture`, and `architecture`. To create it in one of these folders, pass `docsFolder` to `arc42-init` (server versions after 3.0.1; older ones only know `arc42-docs`). Do not pass the new folder as `targetFolder`: that would create `arc42-docs` inside it. If a tool reports several folders, ask the user which one to use.
+**Documentation folder:** The tools find the documentation in `arc42-docs`, `arc42`, `docs/arc42`, `docs/arc42-docs`, `docs/architecture`, and `architecture`. To create it in one of these folders, pass `docsFolder` to `arc42-init` (server version 3.1.0 or later; older ones only know `arc42-docs`). Do not pass the new folder as `targetFolder`: that would create `arc42-docs` inside it. If a tool reports several folders, ask the user which one to use.
 
 ---
 

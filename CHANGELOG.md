@@ -5,26 +5,27 @@ All notable changes to the arc42 MCP Server will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [3.1.0] - 2026-12-23
 
 ### Added
 - **Documentation in other folders than `arc42-docs/`**: the tools find existing documentation in `arc42`, `docs/arc42`, `docs/arc42-docs`, `docs/architecture`, `architecture`, and the project folder itself without any configuration, if it has the layout `sections/01_introduction_and_goals.adoc` or `.md`. Until now, such projects needed a link
-  - `arc42-init` accepts `docsFolder` and creates the documentation in one of these folders
+  - `arc42-init` accepts `docsFolder` and creates the documentation in one of the named folders
   - The server option `--docs-folder` replaces `arc42-docs` as the preferred folder by any other folder of the project
   - `targetFolder` accepts the documentation folder itself, whatever its name is
-  - If the preferred folder has no documentation and several others do, the tools ask instead of guessing. `arc42-status` names documentation that is not in use
+  - If the preferred folder has no documentation and several others do, the tools ask instead of guessing. `arc42-status` names documentation in these folders that is not in use
 - `arc42-check` reports the folder it checked as `workspaceRoot`
 
 ### Changed
 - `arc42-init` does not create a second workspace in a project that has documentation in one of the folders above
 - `arc42-init` leaves a README or main document of somebody else as it is, also with `force`, and names it in `warnings`. It used to replace or remove the file and keep a backup
-- The server does not start with an unknown command line option. It used to take the option for the project path
+- The server does not start with an unknown command line option. It used to ignore the option after the project path, and otherwise took it for the project path
+- The Claude skill 3.1.0 describes the documentation folder. It still works with server version 3.0.0 or later
 
 ### Removed
 - The folder `.spec-workflow/` with old planning documents is no longer part of the repository, and the README no longer describes that workflow. The npm package never contained the folder
 
 ### Security
-- The check for links that lead out of the project also covers the parent folders of documentation that does not exist yet
+- The check for links that lead out of the project also covers the parent folders of documentation that does not exist yet. As before, a `targetFolder` may lead to a folder named `arc42-docs` through a linked folder
 
 ## [3.0.1] - 2026-12-22
 
