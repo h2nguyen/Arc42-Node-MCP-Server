@@ -128,7 +128,7 @@ describe('templates', () => {
       });
 
       it('should include sequence diagram support', () => {
-        expect(template.toLowerCase()).toContain('sequence');
+        expect(template).toMatch(/```plantuml\n@startuml\nactor User\nparticipant /);
       });
     });
 

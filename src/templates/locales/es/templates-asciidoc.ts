@@ -156,7 +156,7 @@ Rel(sistema, externo, "Llama")
 [options="header",cols="1,2,2"]
 |===
 |Socio |Entrada |Salida
-|[Nombre de Usuario/Sistema] |[Lo que envian] |[Lo que reciben]
+|[Nombre de Usuario/Sistema] |[Lo que envían] |[Lo que reciben]
 |===
 
 == Contexto Técnico
@@ -313,7 +313,7 @@ Web --> Usuario: Panel de control
 
 === Descripción
 
-[Describa los pasos e interacciones]
+_[Describa los pasos e interacciones]_
 
 .Información Adicional
 Vea link:https://docs.arc42.org/section-6/[Vista de Ejecución] en la documentación de arc42.
@@ -350,11 +350,15 @@ Deployment_Node(nube, "Proveedor Cloud", "AWS/Azure/GCP") {
 
 === Motivación
 
-[Por qué se eligió esta arquitectura de despliegue]
+_[Por qué se eligió esta arquitectura de despliegue]_
 
 === Características de Calidad y Rendimiento
 
-[Cómo este despliegue soporta las metas de calidad]
+_[Cómo este despliegue soporta las metas de calidad]_
+
+=== Mapeo de los Bloques de Construcción a Infraestructura
+
+_[Qué bloque de construcción se ejecuta en qué elemento de la infraestructura]_
 
 == Nivel de Infraestructura 2
 
@@ -405,15 +409,15 @@ Usuario "1" -- "*" Pedido : realiza
 
 === Autenticación
 
-[Describa el enfoque de autenticación: JWT, OAuth2, etc.]
+_[Describa el enfoque de autenticación: JWT, OAuth2, etc.]_
 
 === Autorización
 
-[Describa el enfoque de autorización: RBAC, ABAC, etc.]
+_[Describa el enfoque de autorización: RBAC, ABAC, etc.]_
 
 == Manejo de Errores
 
-[Describa cómo se manejan los errores en el sistema]
+_[Describa cómo se manejan los errores en el sistema]_
 
 * [ej., Manejador de errores global]
 * [ej., Respuestas de error estructuradas]
@@ -453,15 +457,15 @@ function getArchitectureDecisionsTemplate(): string {
 
 === Estado
 
-[Propuesta | Aceptada | Obsoleta | Reemplazada]
+_[Propuesta | Aceptada | Obsoleta | Reemplazada]_
 
 === Contexto
 
-[Describa el problema que motiva esta decisión]
+_[Describa el problema que motiva esta decisión]_
 
 === Decisión
 
-[Describa la decisión que se tomó]
+_[Describa la decisión que se tomó]_
 
 === Consecuencias
 
@@ -579,7 +583,7 @@ function getTechnicalRisksTemplate(): string {
 
 == Monitoreo de Riesgos
 
-[Describa cómo se monitorean y revisan los riesgos]
+_[Describa cómo se monitorean y revisan los riesgos]_
 
 * [ej., Reuniones semanales de revisión de riesgos]
 * [ej., Alertas de monitoreo automatizado]

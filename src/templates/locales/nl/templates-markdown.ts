@@ -36,896 +36,556 @@ function getIntroductionAndGoalsTemplate(): string {
 
 ## Requirements Overzicht
 
-**Doel**: Beschrijft de essentiële vereisten en drijvende krachten die moeten worden overwogen bij de implementatie van de softwarearchitectuur en ontwikkeling van het systeem.
+**Doel**: Beschrijft de relevante requirements en het krachtenveld waar software architecten en het development team rekening mee moeten houden.
 
-### Essentiële Vereisten
+### Belangrijke Requirements
 
-<!-- Lijst de top 3-5 functionele vereisten -->
+<!-- Lijst de top 3-5 functionele requirements -->
 
-| ID | Vereiste | Prioriteit |
-|----|----------|------------|
+| ID | Requirement | Prioriteit |
+|----|-------------|------------|
 | REQ-1 | [Korte beschrijving] | Hoog |
-| REQ-2 | [Korte beschrijving] | Medium |
+| REQ-2 | [Korte beschrijving] | Gemiddeld |
 
-### Functionaliteiten
+### Features
 
-<!-- Essentiële functionaliteiten van het systeem -->
+<!-- Essentiële features van het systeem -->
 
-- Functionaliteit 1: [Beschrijving]
-- Functionaliteit 2: [Beschrijving]
+- Feature 1: [Beschrijving]
+- Feature 2: [Beschrijving]
 
 ## Kwaliteits Doelen
 
-**Doel**: De top 3 tot 5 kwaliteitseisen voor de architectuur, waarvan de vervulling bijzonder belangrijk is voor de belangrijkste stakeholders.
+**Doel**: Definieer de top 3-5 kwaliteits doelen die het meest van belang zijn voor belanghebbenden.
 
 <!-- Gebaseerd op ISO 25010:2023, prioriteer kwaliteiten zoals: -->
-<!-- Prestaties, Beveiliging, Betrouwbaarheid, Onderhoudbaarheid, Bruikbaarheid, etc. -->
+<!-- Performance, Security, Betrouwbaarheid, Onderhoudbaarheid, Bruikbaarheid, etc. -->
 
-| Prioriteit | Kwaliteitsdoel | Motivatie |
-|------------|----------------|-----------|
-| 1 | [bijv. Prestaties] | [Waarom dit kritiek is] |
-| 2 | [bijv. Beveiliging] | [Waarom dit kritiek is] |
+| Prioriteit | Kwaliteits Doel | Motivatie |
+|------------|-----------------|-----------|
+| 1 | [bijv. Performance] | [Waarom dit kritiek is] |
+| 2 | [bijv. Security] | [Waarom dit kritiek is] |
 | 3 | [bijv. Onderhoudbaarheid] | [Waarom dit kritiek is] |
 
 ## Belanghebbenden
 
-**Doel**: Expliciet overzicht van de stakeholders van het systeem.
+**Doel**: Identificeer alle personen die van de architectuur op de hoogte moeten zijn.
 
 Vermeld wat ieder van hen van deze documentatie nodig heeft. Herhaal niet hun eisen aan het systeem.
 
-| Rol/Naam | Contact | Verwachtingen |
-|----------|---------|---------------|
+| Rol/Naam | Contact persoon | Verwachtingen |
+|----------|-----------------|---------------|
 | Product Owner | [Naam/Email] | [bijv. overzicht van vereisten en kwaliteitsdoelen (sectie 1)] |
-| Ontwikkelteam | [Teamnaam] | [bijv. bouwstenen en runtime-scenario's (secties 5 en 6)] |
+| Development Team | [Team naam] | [bijv. bouwstenen en runtime-scenario's (secties 5 en 6)] |
 | Operations | [Team/Persoon] | [bijv. deployment-weergave en concepten voor monitoring en logging (secties 7 en 8)] |
 | Management | [Naam/Email] | [bijv. redenen voor beslissingen en risico's (secties 9 en 11)] |
 
-## Succescriteria
+**Verdere Informatie**
 
-<!-- Wat definieert succes voor dit systeem? -->
-
-- [ ] Criterium 1
-- [ ] Criterium 2
-- [ ] Criterium 3
+Zie [Introductie en Doelen](https://docs.arc42.org/section-1/) in de arc42 documentatie.
 `;
 }
 
 function getArchitectureConstraintsTemplate(): string {
   return `# 2. Architectuur Beperkingen
 
+**Doel**: Documenteer requirements die de architecten beperken in hun vrijheid met betrekking tot ontwerp en implementatie beslissingen.
+
 ## Technische Beperkingen
 
-**Hardware-beperkingen**
-
-| Beperking | Achtergrond/Motivatie |
-|-----------|----------------------|
-| [bijv. Cloud platform] | [Waarom deze beperking bestaat] |
-
-**Software/Technologie-beperkingen**
-
-| Beperking | Achtergrond/Motivatie |
-|-----------|----------------------|
-| [bijv. Java 17+ vereist] | [Reden voor beperking] |
-| [bijv. PostgreSQL vereist] | [Waarom dit is gekozen] |
-
-**Programmeerrichtlijnen**
-
-- Programmeertaal: [Taal]
-- Framework: [Framework en versie]
-- Bibliotheken: [Verplichte of verboden bibliotheken]
+| Beperking | Uitleg |
+|-----------|--------|
+| [bijv. Moet draaien op Linux] | [Waarom deze beperking bestaat] |
+| [bijv. Java 17 minimum] | [Organisatorische requirement] |
 
 ## Organisatorische Beperkingen
 
-**Organisatie en Structuur**
-
-| Beperking | Achtergrond/Motivatie |
-|-----------|----------------------|
-| [bijv. Teamstructuur] | [Hoe dit de architectuur beïnvloedt] |
-| [bijv. Agile methodologie] | [Impact op ontwikkelproces] |
-
-**Resources**
-
-- Budget: [Budgetbeperkingen]
-- Tijd: [Tijdsbeperkingen]
-- Team: [Teamgrootte en vaardigheden]
+| Beperking | Uitleg |
+|-----------|--------|
+| [bijv. Team grootte: 5 ontwikkelaars] | [Impact op architectuur] |
+| [bijv. Tijdlijn: 6 maanden] | [Oplever beperkingen] |
 
 ## Conventies
 
-**Architectuur- en Ontwerpconventies**
+| Conventie | Uitleg |
+|-----------|--------|
+| [bijv. Code stijl: Google Java Style] | [Link naar stijlgids] |
+| [bijv. Documentatie: arc42] | [Documentatie requirements] |
 
-- [bijv. Microservices architectuurpatroon]
-- [bijv. RESTful API-ontwerp]
-- [bijv. Domain-Driven Design]
+**Verdere Informatie**
 
-**Coderingconventies**
-
-- Codestijl: [Link naar stijlgids]
-- Documentatie: [Documentatiestandaarden]
-- Testen: [Testvereisten]
-
-**Compliance-vereisten**
-
-- [bijv. AVG-compliance]
-- [bijv. Industriespecifieke regelgeving]
-- [bijv. Toegankelijkheidsstandaarden]
+Zie [Architectuur Beperkingen](https://docs.arc42.org/section-2/) in de arc42 documentatie.
 `;
 }
 
 function getContextAndScopeTemplate(): string {
   return `# 3. Context en Systeem Scope
 
+**Doel**: Maakt onderscheid tussen het eigen systeem en alle communicatie partners (buur systemen en gebruikers).
+
 ## Business Context
 
-**Doel**: Toont de zakelijke omgeving van het systeem en de belangrijkste externe afhankelijkheden.
+**Doel**: Specificeer alle communicatie partners (gebruikers, IT-systemen, ...) met uitleg van domein specifieke inputs en outputs.
 
-### Contextdiagram
+<!-- Voeg hier een context diagram toe (PlantUML, Mermaid, of afbeelding) -->
 
+\`\`\`plantuml
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+Person(user, "Gebruiker", "Systeem gebruiker")
+System(system, "Jouw Systeem", "Beschrijving")
+System_Ext(external, "Extern Systeem", "Beschrijving")
+
+Rel(user, system, "Gebruikt")
+Rel(system, external, "Roept aan")
+@enduml
 \`\`\`
-[Maak een diagram dat uw systeem en externe systemen/gebruikers toont]
-U kunt gebruiken:
-- Mermaid-diagrammen
-- PlantUML
-- ASCII-art
-- Of verwijs naar een afbeelding in /images/
-\`\`\`
 
-### Externe Interfaces
-
-| Extern Systeem | Interface | Doel |
-|----------------|-----------|------|
-| [Extern Systeem 1] | [API/Protocol] | [Welke gegevens/functies worden uitgewisseld] |
-| [Gebruikerstype 1] | [UI/API] | [Hoe gebruikers interacteren] |
-
-### Ondersteunde Bedrijfsprocessen
-
-<!-- Welke bedrijfsprocessen ondersteunt dit systeem? -->
-
-1. **Proces 1**: [Beschrijving]
-   - Actoren: [Wie is betrokken]
-   - Flow: [High-level flow]
-
-2. **Proces 2**: [Beschrijving]
+| Partner | Input | Output |
+|---------|-------|--------|
+| [Gebruiker/Systeem naam] | [Wat zij versturen] | [Wat zij ontvangen] |
 
 ## Technische Context
 
-**Doel**: Toont technische interfaces en kanalen tussen systeem en omgeving.
+**Doel**: Specificeer de technische kanalen en protocollen tussen het systeem en haar context.
 
-### Technische Interfaces
+<!-- Technische infrastructuur met protocollen -->
 
-| Interface | Technologie | Protocol | Formaat |
-|-----------|-------------|----------|---------|
-| [API 1] | [REST API] | [HTTPS] | [JSON] |
-| [Database] | [PostgreSQL] | [TCP/IP] | [SQL] |
+| Partner | Kanaal | Protocol |
+|---------|--------|----------|
+| [Systeem naam] | [bijv. REST API] | [bijv. HTTPS, JSON] |
+| [Systeem naam] | [bijv. Message Queue] | [bijv. AMQP] |
 
-### Kanalen en Transmissie
+**Verdere Informatie**
 
-| Kanaal | Technologie | Beschrijving |
-|--------|-------------|--------------|
-| [Message Queue] | [RabbitMQ] | [Asynchrone communicatie tussen services] |
-
-### Mapping: Zakelijk naar Technisch
-
-| Zakelijke Context | Technische Realisatie |
-|-------------------|----------------------|
-| [Gebruikersinterface] | [React SPA via HTTPS] |
-| [Extern Systeem A] | [REST API via HTTPS] |
+Zie [Context en Systeem Scope](https://docs.arc42.org/section-3/) in de arc42 documentatie.
 `;
 }
 
 function getSolutionStrategyTemplate(): string {
   return `# 4. Oplossing Strategie
 
-**Doel**: Vat de fundamentele beslissingen en oplossingsstrategieën samen die de systeemarchitectuur vormgeven.
+**Doel**: Samenvatting van de fundamentele beslissingen en oplossings strategieën die de architectuur vormen.
 
-## Kernoplossingsbeslissingen
+## Technologie Beslissingen
 
-### Architectuurpatronen
+| Beslissing | Keuze | Motivatie |
+|------------|-------|-----------|
+| Programmeertaal | [bijv. TypeScript] | [Waarom deze keuze] |
+| Framework | [bijv. NestJS] | [Waarom deze keuze] |
+| Database | [bijv. PostgreSQL] | [Waarom deze keuze] |
 
-| Patroon | Motivatie | Gevolgen |
-|---------|-----------|----------|
-| [bijv. Microservices] | [Waarom dit patroon is gekozen] | [Voordelen en afwegingen] |
+## Top-level Decompositie
 
-### Technologiebeslissingen
+Beschrijf de structuur op hoog niveau:
 
-| Component | Technologie | Reden |
-|-----------|-------------|-------|
-| Backend | [bijv. Node.js] | [Waarom dit is gekozen] |
-| Frontend | [bijv. React] | [Redenen] |
-| Database | [bijv. PostgreSQL] | [Redenen] |
+- [bijv. Gelaagde architectuur]
+- [bijv. Microservices]
+- [bijv. Event-driven]
 
-### Top-Level Decompositie
+## Kwaliteits Doelen Strategieën
 
-<!-- Hoe is het systeem op het hoogste niveau gestructureerd? -->
+| Kwaliteits Doel | Behaal Strategie |
+|-----------------|------------------|
+| [Performance] | [bijv. Caching, asynchrone verwerking] |
+| [Security] | [bijv. OAuth2, encryptie at rest] |
+| [Onderhoudbaarheid] | [bijv. Clean architecture, uitgebreide tests] |
 
-\`\`\`
-[High-level componentendiagram]
-\`\`\`
+**Verdere Informatie**
 
-Beschrijving:
-- Component 1: [Doel en verantwoordelijkheid]
-- Component 2: [Doel en verantwoordelijkheid]
-
-## Realisatie van Kwaliteitsdoelen
-
-### Mapping: Kwaliteitsdoelen naar Oplossingsbenaderingen
-
-| Kwaliteitsdoel | Oplossingsbenadering |
-|----------------|---------------------|
-| [Prestaties] | [Cachingstrategie, asynchrone verwerking, CDN] |
-| [Beveiliging] | [Authenticatie, autorisatie, encryptie] |
-| [Schaalbaarheid] | [Horizontale schaling, load balancing] |
-
-### Kernontwerp beslissingen
-
-1. **Beslissing 1**: [bijv. Event-driven architectuur]
-   - Reden: [Waarom deze benadering]
-   - Impact: [Hoe het helpt kwaliteitsdoelen te bereiken]
-
-2. **Beslissing 2**: [Beschrijving]
-   - Reden: [Motivatie]
-   - Impact: [Impact op kwaliteitsdoelen]
-
-## Ontwikkelstrategie
-
-- Ontwikkelbenadering: [Agile, Scrum, etc.]
-- Deploymentstrategie: [CI/CD, Blue-Green, etc.]
-- Teststrategie: [Unit, Integratie, E2E]
+Zie [Oplossing Strategie](https://docs.arc42.org/section-4/) in de arc42 documentatie.
 `;
 }
 
 function getBuildingBlockViewTemplate(): string {
   return `# 5. Bouwstenen View
 
-**Doel**: Statische decompositie van het systeem in bouwstenen en hun relaties.
+**Doel**: Statische decompositie van het systeem in bouwstenen met hun onderlinge afhankelijkheden.
 
-## Niveau 1: Systeemcontext
+## Niveau 1: Gehele Systeem
 
-### Whitebox: Totaalsysteem
+**Doel**: De white-box beschrijving toont de interne structuur van het gehele systeem.
 
-**Doel**: [Wat het systeem doet]
+### White Box Beschrijving
 
+<!-- Voeg hier een component diagram toe -->
+
+\`\`\`plantuml
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+Container(web, "Web Applicatie", "React", "Gebruikersinterface")
+Container(api, "API Server", "Node.js", "Business logica")
+ContainerDb(db, "Database", "PostgreSQL", "Data opslag")
+
+Rel(web, api, "Roept aan", "REST/JSON")
+Rel(api, db, "Leest/Schrijft", "SQL")
+@enduml
 \`\`\`
-[Componentendiagram met de belangrijkste bouwstenen]
-\`\`\`
 
-**Bevatte Bouwstenen**:
+### Ingesloten Bouwstenen
 
-| Component | Verantwoordelijkheid |
-|-----------|---------------------|
-| [Component 1] | [Wat het doet] |
-| [Component 2] | [Wat het doet] |
-
-**Belangrijke Interfaces**:
-
-| Interface | Beschrijving |
+| Bouwsteen | Beschrijving |
 |-----------|--------------|
-| [API 1] | [Doel en protocol] |
+| [Component A] | [Verantwoordelijkheid en doel] |
+| [Component B] | [Verantwoordelijkheid en doel] |
 
-## Niveau 2: Componentdetails
+## Niveau 2: [Subsysteem Naam]
 
-### Component 1 (Whitebox)
+**Doel**: Decomposeer de hoofd componenten in kleinere bouwstenen.
 
-**Doel**: [Gedetailleerd doel]
+### White Box [Component A]
 
-**Interfaces**:
-- Invoer: [Wat het ontvangt]
-- Uitvoer: [Wat het produceert]
+<!-- Beschrijf de interne structuur van Component A -->
 
-**Interne Structuur**:
+| Bouwsteen | Beschrijving |
+|-----------|--------------|
+| [Sub-component A.1] | [Verantwoordelijkheid] |
+| [Sub-component A.2] | [Verantwoordelijkheid] |
 
-\`\`\`
-[Diagram van interne modules/klassen]
-\`\`\`
+**Verdere Informatie**
 
-**Bevatte Elementen**:
-
-| Element | Verantwoordelijkheid |
-|---------|---------------------|
-| [Module A] | [Doel] |
-| [Module B] | [Doel] |
-
-### Component 2 (Whitebox)
-
-[Vergelijkbare structuur]
-
-## Niveau 3: Detailweergaven
-
-<!-- Alleen Niveau 3 opnemen voor componenten die aanvullende details nodig hebben -->
-
-### Module A Details
-
-[Gedetailleerde klassendiagrammen, pakketstructuur, etc.]
+Zie [Bouwstenen View](https://docs.arc42.org/section-5/) in de arc42 documentatie.
 `;
 }
 
 function getRuntimeViewTemplate(): string {
   return `# 6. Runtime View
 
-**Doel**: Toont het gedrag en de interactie van bouwstenen tijdens runtime.
+**Doel**: Documenteer gedrag en interacties tussen bouwstenen tijdens runtime.
 
-## Belangrijke Scenario's
+## Scenario 1: [bijv. Gebruiker Login]
 
-### Scenario 1: [Naam, bijv. "Gebruikerslogin"]
+<!-- Beschrijf het runtime gedrag voor een belangrijk scenario -->
 
-**Beschrijving**: [Wat er in dit scenario gebeurt]
+\`\`\`plantuml
+@startuml
+actor Gebruiker
+participant "Web App" as Web
+participant "API Server" as API
+participant "Auth Service" as Auth
+database "Gebruiker DB" as DB
 
-**Sequentiediagram**:
-
-\`\`\`mermaid
-sequenceDiagram
-    participant Gebruiker
-    participant Frontend
-    participant API
-    participant Database
-
-    Gebruiker->>Frontend: Inloggegevens invoeren
-    Frontend->>API: POST /login
-    API->>Database: Inloggegevens valideren
-    Database-->>API: Gebruikersgegevens
-    API-->>Frontend: JWT-token
-    Frontend-->>Gebruiker: Login succesvol
+Gebruiker -> Web: Voer gegevens in
+Web -> API: POST /auth/login
+API -> Auth: Valideer gegevens
+Auth -> DB: Query gebruiker
+DB --> Auth: Gebruiker data
+Auth --> API: JWT token
+API --> Web: Succes + token
+Web --> Gebruiker: Dashboard
+@enduml
 \`\`\`
 
-**Stappen**:
+### Beschrijving
 
-1. Gebruiker voert inloggegevens in
-2. Frontend stuurt loginverzoek
-3. API valideert met database
-4. Token wordt gegenereerd en teruggestuurd
-5. Gebruiker is geauthenticeerd
+1. Gebruiker voert gegevens in via de web applicatie
+2. Web app stuurt login verzoek naar API server
+3. API valideert gegevens tegen auth service
+4. Bij succes wordt JWT token teruggegeven
 
-### Scenario 2: [Naam]
+## Scenario 2: [bijv. Data Verwerking]
 
-[Vergelijkbare structuur]
+<!-- Documenteer een ander belangrijk runtime scenario -->
 
-## Gegevensstromen
+### Beschrijving
 
-### Stroom 1: [Naam]
+_[Beschrijf de stappen en interacties]_
 
-**Doel**: [Welke gegevens waarheen stromen]
+**Verdere Informatie**
 
-**Diagram**:
-
-\`\`\`
-[Gegevensstroomdiagram]
-\`\`\`
-
-**Beschrijving**:
-- Stap 1: [Wat er gebeurt]
-- Stap 2: [Wat er gebeurt]
-
-## Toestandsautomaten
-
-### Toestandsautomaat voor [Entiteit]
-
-**Toestanden**:
-- Toestand 1: [Beschrijving]
-- Toestand 2: [Beschrijving]
-
-**Overgangen**:
-
-| Van | Gebeurtenis | Naar | Actie |
-|-----|-------------|------|-------|
-| [Toestand 1] | [Gebeurtenis] | [Toestand 2] | [Wat er gebeurt] |
+Zie [Runtime View](https://docs.arc42.org/section-6/) in de arc42 documentatie.
 `;
 }
 
 function getDeploymentViewTemplate(): string {
   return `# 7. Deployment View
 
-**Doel**: Beschrijft de technische infrastructuur en hoe software wordt gedistribueerd.
+**Doel**: Technische infrastructuur met omgevingen, computers, processors, topologieën.
 
-## Infrastructuuroverzicht
+## Infrastructuur Niveau 1
 
-### Deploymentdiagram
+**Doel**: Overzicht van de deployment infrastructuur.
 
+\`\`\`plantuml
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Deployment.puml
+
+Deployment_Node(cloud, "Cloud Provider", "AWS/Azure/GCP") {
+    Deployment_Node(web_tier, "Web Laag") {
+        Container(web, "Web Server", "nginx", "Statische bestanden + reverse proxy")
+    }
+    Deployment_Node(app_tier, "Applicatie Laag") {
+        Container(api, "API Server", "Node.js", "Business logica")
+    }
+    Deployment_Node(data_tier, "Data Laag") {
+        ContainerDb(db, "Database", "PostgreSQL", "Primaire opslag")
+    }
+}
+@enduml
 \`\`\`
-[Diagram met servers, containers, netwerken]
-\`\`\`
 
-## Omgevingen
+### Motivatie
 
-### Productieomgeving
+_[Waarom deze deployment architectuur is gekozen]_
 
-**Infrastructuur**:
+### Kwaliteit en Performance Eigenschappen
 
-| Component | Technologie | Configuratie |
-|-----------|-------------|--------------|
-| [Applicatieserver] | [AWS ECS] | [Specificaties] |
-| [Database] | [RDS PostgreSQL] | [Specificaties] |
-| [Cache] | [Redis] | [Specificaties] |
+_[Hoe deze deployment de kwaliteits doelen ondersteunt]_
 
-**Netwerk**:
-- VPC: [Configuratie]
-- Subnets: [Public/Private setup]
-- Security Groups: [Regels]
+### Mapping van Bouwstenen naar Infrastructuur
 
-### Stagingomgeving
+_[Welke bouwsteen op welk infrastructuurelement draait]_
 
-[Vergelijkbare structuur]
+## Infrastructuur Niveau 2
 
-### Ontwikkelomgeving
+**Doel**: Gedetailleerde weergave van specifieke deployment nodes.
 
-[Vergelijkbare structuur]
+### [Node Naam]
 
-## Deploymentstrategie
+| Aspect | Beschrijving |
+|--------|--------------|
+| Hardware | [bijv. 4 vCPU, 16GB RAM] |
+| Software | [bijv. Ubuntu 22.04, Docker 24.x] |
+| Netwerk | [bijv. VPC, security groups] |
 
-### CI/CD Pipeline
+**Verdere Informatie**
 
-1. **Build**: [Wat er gebeurt]
-2. **Test**: [Geautomatiseerde tests]
-3. **Deploy**: [Deploymentproces]
-
-### Rollback-strategie
-
-[Hoe deployments worden teruggedraaid]
-
-## Schaalstrategie
-
-### Horizontaal Schalen
-
-| Component | Schalingstrigger | Max. Instanties |
-|-----------|------------------|-----------------|
-| [API-server] | [CPU > 70%] | [10] |
-
-### Verticaal Schalen
-
-[Wanneer en hoe verticaal te schalen]
-
-## Monitoring en Operations
-
-### Health Checks
-
-| Component | Check | Drempel |
-|-----------|-------|---------|
-| [API] | [/health endpoint] | [Responstijd < 1s] |
-
-### Logging
-
-- Log-aggregatie: [ELK, CloudWatch, etc.]
-- Log-retentie: [Beleid]
-
-### Metrieken
-
-- Belangrijke metrieken: [CPU, geheugen, aanvraagsnelheid]
-- Alerting: [Alert-condities]
+Zie [Deployment View](https://docs.arc42.org/section-7/) in de arc42 documentatie.
 `;
 }
 
 function getConceptsTemplate(): string {
   return `# 8. Cross-cutting Concepten
 
-**Doel**: Overkoepelende regelingen en oplossingsideeën die relevant zijn voor meerdere delen van het systeem.
+**Doel**: Algemene uitgangspunten en oplossings ideeën die relevant zijn voor meerdere bouwstenen.
 
-## Domeinmodellen
+## Domein Model
 
-### Kerndomeinconcepten
+<!-- Kern domein concepten en hun relaties -->
 
+\`\`\`plantuml
+@startuml
+class Gebruiker {
+  +id: UUID
+  +email: String
+  +naam: String
+}
+class Bestelling {
+  +id: UUID
+  +status: BestelStatus
+  +aangemaakt: DateTime
+}
+Gebruiker "1" -- "*" Bestelling : plaatst
+@enduml
 \`\`\`
-[Domeinmodeldiagram of klassendiagram]
-\`\`\`
 
-**Belangrijke Entiteiten**:
-
-| Entiteit | Verantwoordelijkheid | Relaties |
-|----------|---------------------|----------|
-| [Entiteit 1] | [Doel] | [Gerelateerde entiteiten] |
-
-## Beveiliging
+## Security Concept
 
 ### Authenticatie
 
-- Methode: [JWT, OAuth2, etc.]
-- Implementatie: [Hoe het werkt]
+_[Beschrijf de authenticatie aanpak: JWT, OAuth2, etc.]_
 
 ### Autorisatie
 
-- Model: [RBAC, ABAC, etc.]
-- Rollen: [Lijst van rollen en rechten]
-
-### Gegevensbescherming
-
-- Encryptie at rest: [Hoe]
-- Encryptie in transit: [TLS-versie]
-- Omgang met gevoelige gegevens: [Benadering]
+_[Beschrijf de autorisatie aanpak: RBAC, ABAC, etc.]_
 
 ## Foutafhandeling
 
-### Foutcategorieën
+_[Beschrijf hoe fouten worden afgehandeld in het systeem]_
 
-| Categorie | Afhandelingstrategie |
-|-----------|---------------------|
-| [Validatiefouten] | [400 met details retourneren] |
-| [Systeemfouten] | [Loggen en 500 retourneren] |
-
-### Foutresponsformaat
-
-\`\`\`json
-{
-  "error": {
-    "code": "ERROR_CODE",
-    "message": "Leesbare boodschap",
-    "details": {}
-  }
-}
-\`\`\`
+- [bijv. Globale error handler]
+- [bijv. Gestructureerde foutmeldingen]
+- [bijv. Error logging strategie]
 
 ## Logging en Monitoring
 
-### Loggingstrategie
+| Aspect | Aanpak |
+|--------|--------|
+| Logging | [bijv. Gestructureerde JSON logs, ELK stack] |
+| Metrics | [bijv. Prometheus, Grafana] |
+| Tracing | [bijv. OpenTelemetry, Jaeger] |
 
-- Log-levels: [DEBUG, INFO, WARN, ERROR]
-- Gestructureerd loggen: [JSON-formaat]
-- Correlatie-ID's: [Voor request-tracing]
+## Test Strategie
 
-### Monitoring
+| Type | Scope | Dekking Doel |
+|------|-------|--------------|
+| Unit Tests | Individuele functies/classes | 80% |
+| Integratie Tests | Component interacties | Belangrijke paden |
+| E2E Tests | Volledige gebruikers flows | Kritieke flows |
 
-- APM: [Application Performance Monitoring tool]
-- Metrieken: [Belangrijke zakelijke en technische metrieken]
+**Verdere Informatie**
 
-## Configuratiebeheer
-
-### Configuratiebronnen
-
-1. Omgevingsvariabelen
-2. Configuratiebestanden
-3. Secret Management: [Vault, AWS Secrets Manager]
-
-### Configuratie per Omgeving
-
-| Instelling | Dev | Staging | Prod |
-|------------|-----|---------|------|
-| [Log-level] | [DEBUG] | [INFO] | [WARN] |
-
-## Teststrategie
-
-### Testniveaus
-
-| Niveau | Dekking | Tools |
-|--------|---------|-------|
-| Unit Tests | [Doel %] | [Framework] |
-| Integratietests | [Scope] | [Tools] |
-| E2E-tests | [Belangrijke flows] | [Tools] |
-
-### Testgegevensbeheer
-
-[Hoe testgegevens worden aangemaakt en beheerd]
-
-## Ontwikkelconcepten
-
-### Code-organisatie
-
-- Pakketstructuur: [Benadering]
-- Naamgevingsconventies: [Standaarden]
-
-### Build- en Dependency-management
-
-- Build-tool: [Maven, Gradle, npm, etc.]
-- Dependency-management: [Strategie]
-
-## Operationele Concepten
-
-### Backup en Recovery
-
-- Backupfrequentie: [Dagelijks, per uur, etc.]
-- Retentie: [Beleid]
-- Recovery-procedure: [Stappen]
-
-### Disaster Recovery
-
-- RTO: [Recovery Time Objective]
-- RPO: [Recovery Point Objective]
-- DR-strategie: [Benadering]
+Zie [Cross-cutting Concepten](https://docs.arc42.org/section-8/) in de arc42 documentatie.
 `;
 }
 
 function getArchitectureDecisionsTemplate(): string {
   return `# 9. Architectuur Beslissingen
 
-**Doel**: Documenteert belangrijke, kostbare, kritieke of risicovolle architectuurbeslissingen inclusief motivatie.
+**Doel**: Documenteer belangrijke, kostbare, ver reikende of risicovolle architectuur beslissingen.
 
-## ADR-formaat
+## ADR-001: [Beslissing Titel]
 
-Elke beslissing volgt deze structuur:
-- **Context**: Wat is het probleem dat we aanpakken?
-- **Beslissing**: Wat we hebben besloten te doen
-- **Gevolgen**: Wat hierdoor makkelijker of moeilijker wordt
+### Status
 
-## Beslissingslogboek
+_[Voorgesteld | Geaccepteerd | Verouderd | Vervangen]_
 
-### ADR-001: [Beslissingsnaam]
+### Context
 
-**Datum**: [JJJJ-MM-DD]
-**Status**: [Voorgesteld | Geaccepteerd | Verouderd | Vervangen]
-**Beslissers**: [Namen]
+_[Beschrijf het probleem dat deze beslissing motiveert]_
 
-**Context**:
+### Beslissing
 
-[Beschrijf de krachten die spelen, technisch, politiek, sociaal en projectspecifiek. Deze krachten staan waarschijnlijk op gespannen voet met elkaar en moeten als zodanig worden benoemd.]
+_[Beschrijf de genomen beslissing]_
 
-**Beslissing**:
+### Consequenties
 
-[Beschrijf onze reactie op deze krachten. Hier nemen we onze beslissing.]
+**Positief:**
 
-**Gevolgen**:
-
-Positief:
 - [Voordeel 1]
 - [Voordeel 2]
 
-Negatief:
-- [Afweging 1]
-- [Afweging 2]
+**Negatief:**
 
-Risico's:
-- [Risico 1 en mitigatie]
+- [Nadeel 1]
+- [Nadeel 2]
 
-### ADR-002: [Volgende beslissing]
+### Overwogen Alternatieven
 
-[Vergelijkbare structuur]
+| Alternatief | Voordelen | Nadelen |
+|-------------|-----------|---------|
+| [Optie A] | [Voordelen] | [Nadelen] |
+| [Optie B] | [Voordelen] | [Nadelen] |
 
-## Beslissingscategorieën
+---
 
-### Structurele Beslissingen
+## ADR-002: [Beslissing Titel]
 
-| Beslissing | Motivatie | Datum |
-|------------|-----------|-------|
-| [Microservices vs Monolith] | [Waarom gekozen] | [Datum] |
+<!-- Gebruik hetzelfde template voor aanvullende beslissingen -->
 
-### Technologiebeslissingen
+**Verdere Informatie**
 
-| Component | Technologie | Overwogen Alternatief | Waarom Gekozen |
-|-----------|-------------|----------------------|----------------|
-| [Backend] | [Node.js] | [Python, Java] | [Redenen] |
-
-### Procesbeslissingen
-
-| Beslissing | Impact | Datum |
-|------------|--------|-------|
-| [Agile methodologie] | [Hoe het de architectuur beïnvloedt] | [Datum] |
-
-## Verouderde Beslissingen
-
-| Beslissing | Datum Verouderd | Reden | Vervangen door |
-|------------|-----------------|-------|----------------|
-| [Oude beslissing] | [Datum] | [Waarom verouderd] | [ADR-XXX] |
+Zie [Architectuur Beslissingen](https://docs.arc42.org/section-9/) in de arc42 documentatie.
 `;
 }
 
 function getQualityRequirementsTemplate(): string {
   return `# 10. Kwaliteits Requirements
 
-**Doel**: Definieert kwaliteitseisen met concrete scenario's.
+**Doel**: Concrete kwaliteits requirements met scenarios voor evaluatie.
 
 ## Kwaliteits Boom
 
-### Top-Level Kwaliteitsdoelen
+<!-- Visuele weergave van kwaliteits doelen en hun verfijningen -->
 
-\`\`\`
-Kwaliteit
-├── Prestaties
-│   ├── Responstijd
-│   └── Doorvoer
-├── Beveiliging
-│   ├── Authenticatie
-│   └── Gegevensbescherming
-├── Betrouwbaarheid
-│   ├── Beschikbaarheid
-│   └── Fouttolerantie
-└── Onderhoudbaarheid
-    ├── Testbaarheid
-    └── Wijzigbaarheid
+\`\`\`plantuml
+@startmindmap
+* Kwaliteit
+** Performance
+*** Responstijd
+*** Doorvoer
+** Security
+*** Authenticatie
+*** Autorisatie
+** Onderhoudbaarheid
+*** Modulariteit
+*** Testbaarheid
+@endmindmap
 \`\`\`
 
 ## Kwaliteits Scenarios
 
-### Prestatiescenario's
+### Performance Scenarios
 
-**Scenario 1: Normale Belasting Responstijd**
+| ID | Scenario | Verwachte Respons | Prioriteit |
+|----|----------|-------------------|------------|
+| PERF-1 | Gebruiker vraagt dashboard op onder normale belasting | < 200ms | Hoog |
+| PERF-2 | Systeem verwerkt 1000 gelijktijdige gebruikers | Geen degradatie | Gemiddeld |
 
-| Aspect | Beschrijving |
-|--------|--------------|
-| Scenario | Gebruiker vraagt gegevens op onder normale belasting |
-| Bron | Eindgebruiker |
-| Stimulus | HTTP-verzoek aan API |
-| Omgeving | Normale werking, 100 gelijktijdige gebruikers |
-| Reactie | Systeem retourneert gegevens |
-| Maatstaf | 95e percentiel responstijd < 200ms |
+### Security Scenarios
 
-**Scenario 2: Piekbelasting Afhandeling**
+| ID | Scenario | Verwacht Gedrag | Prioriteit |
+|----|----------|-----------------|------------|
+| SEC-1 | Ongeldige login poging | Account blokkering na 5 pogingen | Hoog |
+| SEC-2 | Ongeautoriseerde API toegang | 401 response, audit gelogd | Hoog |
 
-| Aspect | Beschrijving |
-|--------|--------------|
-| Scenario | Systeem onder piekbelasting |
-| Bron | Meerdere gebruikers |
-| Stimulus | 1000 gelijktijdige verzoeken |
-| Omgeving | Piekuren |
-| Reactie | Systeem verwerkt alle verzoeken |
-| Maatstaf | Geen verzoek faalt, responstijd < 1s |
+### Onderhoudbaarheid Scenarios
 
-### Beveiligingsscenario's
+| ID | Scenario | Verwachte Inspanning | Prioriteit |
+|----|----------|----------------------|------------|
+| MAINT-1 | Nieuw entiteitstype toevoegen | < 2 dagen ontwikkeling | Gemiddeld |
+| MAINT-2 | Dependency versie updaten | < 4 uur inclusief tests | Gemiddeld |
 
-**Scenario 3: Ongeautoriseerde Toegangspoging**
+**Verdere Informatie**
 
-| Aspect | Beschrijving |
-|--------|--------------|
-| Scenario | Ongeautoriseerde gebruiker probeert toegang tot beschermde resource |
-| Bron | Externe aanvaller |
-| Stimulus | HTTP-verzoek zonder geldig token |
-| Omgeving | Normale werking |
-| Reactie | Systeem weigert toegang |
-| Maatstaf | Retourneert 401, logt poging, geen gegevens blootgesteld |
-
-### Betrouwbaarheidsscenario's
-
-**Scenario 4: Service-uitval Herstel**
-
-| Aspect | Beschrijving |
-|--------|--------------|
-| Scenario | Databaseverbinding faalt |
-| Bron | Infrastructuurstoring |
-| Stimulus | Database wordt onbeschikbaar |
-| Omgeving | Normale werking |
-| Reactie | Systeem blijft werken met gecachte gegevens |
-| Maatstaf | Service-degradatie < 5%, herstel < 30s |
-
-### Onderhoudbaarheidsscenario's
-
-**Scenario 5: Nieuwe Functionaliteit Toevoegen**
-
-| Aspect | Beschrijving |
-|--------|--------------|
-| Scenario | Ontwikkelaar voegt nieuw API-eindpunt toe |
-| Bron | Ontwikkelteam |
-| Stimulus | Nieuwe vereiste |
-| Omgeving | Ontwikkeling |
-| Reactie | Functionaliteit wordt toegevoegd |
-| Maatstaf | < 2 dagen, < 5 bestanden gewijzigd, tests slagen |
-
-## Kwaliteitseisen Prioritering
-
-| Kwaliteitsattribuut | Prioriteit | Doelmaatstaf |
-|---------------------|------------|--------------|
-| Beschikbaarheid | Hoog | 99,9% uptime |
-| Responstijd | Hoog | < 200ms (p95) |
-| Beveiliging | Kritiek | Nul datalekken |
-| Onderhoudbaarheid | Medium | Testdekking > 80% |
-| Bruikbaarheid | Medium | Gebruikerstaak succes > 95% |
+Zie [Kwaliteits Requirements](https://docs.arc42.org/section-10/) in de arc42 documentatie.
 `;
 }
 
 function getTechnicalRisksTemplate(): string {
   return `# 11. Risico's en Technical Debt
 
-**Doel**: Documenteert bekende problemen, risico's en technische schuld.
+**Doel**: Identificeer en volg bekende technische risico's en opgebouwde technical debt.
 
-## Risico's
+## Technische Risico's
 
-### Risicobeoordelingsmatrix
+| Risico | Beschrijving | Waarschijnlijkheid | Mitigatie |
+|--------|--------------|--------------------|-----------|
+| [bijv. Third-party API storing] | [Externe service waarvan we afhankelijk zijn] | Gemiddeld | [Circuit breaker, fallback] |
+| [bijv. Data verlies] | [Database corruptie] | Laag | [Backups, replicatie] |
 
-| Risico | Waarschijnlijkheid | Impact | Ernst | Status |
-|--------|-------------------|--------|-------|--------|
-| [Risico 1] | [Hoog/Medium/Laag] | [Hoog/Medium/Laag] | [Kritiek/Hoog/Medium/Laag] | [Open/Gemitigeerd] |
+## Technical Debt
 
-### Gedetailleerde Risico's
+| Item | Beschrijving | Impact | Prioriteit |
+|------|--------------|--------|------------|
+| [bijv. Legacy authenticatie] | [Oude auth systeem moet vervangen worden] | Hoog | Gemiddeld |
+| [bijv. Ontbrekende tests] | [Dekking onder doel in module X] | Gemiddeld | Laag |
 
-**Risico 1: [Risiconaam]**
+## Risico Monitoring
 
-- **Beschrijving**: [Wat is het risico]
-- **Waarschijnlijkheid**: [Hoog/Medium/Laag]
-- **Impact**: [Hoog/Medium/Laag - en wat er gebeurt]
-- **Mitigatie**: [Wat we eraan doen]
-- **Noodplan**: [Plan als het risico zich voordoet]
-- **Eigenaar**: [Wie is verantwoordelijk]
-- **Status**: [Open/Wordt gemitigeerd/Gesloten]
+_[Beschrijf hoe risico's worden gemonitord en beoordeeld]_
 
-**Risico 2: [Titel]**
+- [bijv. Wekelijkse risico review meetings]
+- [bijv. Geautomatiseerde monitoring alerts]
 
-[Vergelijkbare structuur]
+**Verdere Informatie**
 
-## Technische Schuld
-
-### Schuldregistraties
-
-| Item | Type | Impact | Inspanning | Prioriteit |
-|------|------|--------|------------|------------|
-| [Schuld 1] | [Code/Architectuur/Testing] | [Hoog/Medium/Laag] | [Dagen] | [1-5] |
-
-### Gedetailleerde Schuldregistraties
-
-**Schuld 1: [Titel]**
-
-- **Beschrijving**: [Wat moet worden opgelost]
-- **Waarom het bestaat**: [Hoe is dit gebeurd]
-- **Impact**: [Welke problemen het veroorzaakt]
-- **Voorgestelde oplossing**: [Hoe het op te lossen]
-- **Inspanningsschatting**: [Benodigde tijd]
-- **Prioriteit**: [Wanneer moeten we het oplossen]
-
-### Schuldafbouwplan
-
-| Kwartaal | Te Adresseren Schuld | Verwachte Impact |
-|----------|---------------------|------------------|
-| Q1 2024 | [Items 1, 2] | [Verbetering in X] |
-
-## Bekende Problemen
-
-### Openstaande Problemen
-
-| Probleem | Ernst | Workaround | Doel Oplossingsdatum |
-|----------|-------|------------|---------------------|
-| [Probleem 1] | [Hoog/Medium/Laag] | [Indien beschikbaar] | [Datum] |
-
-### Beperkingen
-
-| Beperking | Impact | Motivatie | Toekomstplannen |
-|-----------|--------|-----------|-----------------|
-| [Beperking 1] | [Effect] | [Waarom het bestaat] | [Wanneer/of te adresseren] |
-
-## Beveiligingskwetsbaarheden
-
-### Bekende Kwetsbaarheden
-
-| CVE | Component | Ernst | Status | Mitigatie |
-|-----|-----------|-------|--------|-----------|
-| [CVE-ID] | [Bibliotheek] | [Kritiek/Hoog/Medium] | [Open/Opgelost] | [Genomen maatregelen] |
-
-## Prestatieproblemen
-
-| Probleem | Impact | Workaround | Oplossingsplan |
-|----------|--------|------------|----------------|
-| [Probleem] | [Gebruikersimpact] | [Tijdelijke oplossing] | [Permanente oplossing] |
+Zie [Risico's en Technical Debt](https://docs.arc42.org/section-11/) in de arc42 documentatie.
 `;
 }
 
 function getGlossaryTemplate(): string {
   return `# 12. Woordenlijst
 
-**Doel**: Definieert belangrijke zakelijke en technische termen om consistente terminologie te waarborgen.
+**Doel**: Definieer belangrijke domein en technische termen die in de architectuur documentatie worden gebruikt.
 
-## Zakelijke Termen
+## Domein Termen
 
 | Term | Definitie |
 |------|-----------|
-| [Zakelijke Term 1] | [Duidelijke, beknopte definitie] |
-| [Zakelijke Term 2] | [Definitie] |
+| [Domein Term 1] | [Heldere, bondige definitie] |
+| [Domein Term 2] | [Heldere, bondige definitie] |
 
 ## Technische Termen
 
-| Term | Definitie | Synoniemen |
-|------|-----------|------------|
-| [Technische Term 1] | [Definitie] | [Alternatieve namen] |
-| [Technische Term 2] | [Definitie] | [Alternatieve namen] |
+| Term | Definitie |
+|------|-----------|
+| [Technische Term 1] | [Heldere, bondige definitie] |
+| [Technische Term 2] | [Heldere, bondige definitie] |
 
-## Afkortingen en Acroniemen
+## Afkortingen
 
-| Afkorting | Volledige Naam | Context |
-|-----------|----------------|---------|
-| API | Application Programming Interface | [Wanneer/waar gebruikt] |
-| SLA | Service Level Agreement | [Context] |
-| JWT | JSON Web Token | [Gebruik] |
+| Afkorting | Betekenis |
+|-----------|-----------|
+| API | Application Programming Interface |
+| JWT | JSON Web Token |
+| REST | Representational State Transfer |
 
-## Bedrijfsconcepten
+**Verdere Informatie**
 
-| Concept | Beschrijving | Gerelateerde Termen |
-|---------|--------------|---------------------|
-| [Concept 1] | [Gedetailleerde uitleg] | [Gerelateerde concepten] |
-
-## Systeemspecifieke Termen
-
-| Term | Definitie | Voorbeeld |
-|------|-----------|-----------|
-| [Systeemterm 1] | [Wat het betekent in dit systeem] | [Gebruiksvoorbeeld] |
-
-## Verouderde Termen
-
-| Oude Term | Vervangen door | Reden |
-|-----------|----------------|-------|
-| [Oude term] | [Nieuwe term] | [Waarom gewijzigd] |
-
----
-
-**Opmerking**: Houd deze woordenlijst up-to-date wanneer nieuwe termen verschijnen. Link vanuit andere delen van de documentatie naar deze sectie wanneer deze termen worden gebruikt.
+Zie [Woordenlijst](https://docs.arc42.org/section-12/) in de arc42 documentatie.
 `;
 }
 

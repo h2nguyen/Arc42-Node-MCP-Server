@@ -7,7 +7,7 @@ import { analyze, headingsOf, type ContentAnalysis, type SectionReference } from
 import { getSectionHelp } from './templates/arc42-help/index.js';
 import { SUPPORTED_OUTPUT_FORMAT_CODES, type OutputFormatCode } from './templates/formats/index.js';
 import { templateProvider, type LanguageCode } from './templates/locales/index.js';
-import { PREVIOUS_PART_TITLES, PREVIOUS_TEMPLATE_LINES } from './templates/previous-templates.js';
+import { getPreviousTemplates, PREVIOUS_PART_TITLES } from './templates/previous-templates/index.js';
 import type { Arc42Section } from './types.js';
 
 /**
@@ -49,12 +49,14 @@ export async function getPartTitles(section: Arc42Section, language: LanguageCod
 }
 
 async function buildReference(section: Arc42Section, language: LanguageCode): Promise<SectionReference> {
-  const templates = [...new Set<LanguageCode>([language, 'EN'])].flatMap(code =>
-    SUPPORTED_OUTPUT_FORMAT_CODES.flatMap(format => [
-      templateProvider.getTemplateForFormat(section, code, format),
-      PREVIOUS_TEMPLATE_LINES[section]?.[code]?.[format] ?? ''
-    ].map(content => ({ content, format })))
-  );
+  const templates: Array<SectionReference['templates'][number]> = [];
+  for (const code of new Set<LanguageCode>([language, 'EN'])) {
+    for (const format of SUPPORTED_OUTPUT_FORMAT_CODES) {
+      const current = templateProvider.getTemplateForFormat(section, code, format);
+      const previous = await getPreviousTemplates(section, code, format);
+      templates.push(...[current, ...previous].map(content => ({ content, format })));
+    }
+  }
   const expected = EXPECTED_PARTS[section];
   if (!expected) return { templates, parts: [] };
   const titles = await getPartTitles(section, language);
