@@ -125,6 +125,7 @@ The upstream arc42 template may change structure, breaking our template alignmen
 
 * Use git submodule for controlled updates
 * `npm run check:arc42-help` fails if the generated help texts do not match the submodule
+* Tests compare the titles of our templates with the submodule, and the structure across all languages and formats
 * Test after submodule updates
 * Version-lock submodule commit
 
