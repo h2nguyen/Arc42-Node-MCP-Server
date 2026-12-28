@@ -374,7 +374,7 @@
 | Quality requirements and scenarios
 
 | 11
-| Risks and Technical Debt
+| Risks and Technical Debts
 | Known problems and risks
 
 | 12

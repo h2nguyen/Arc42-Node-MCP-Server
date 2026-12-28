@@ -15,12 +15,12 @@ import type { Arc42Section } from '../../../types.js';
  */
 export const SECTION_TITLES: Record<Arc42Section, string> = {
   '01_introduction_and_goals': 'Введение и цели',
-  '02_architecture_constraints': 'Ограничения архитектуры',
-  '03_context_and_scope': 'Контекст и область',
+  '02_architecture_constraints': 'Архитектурные ограничения',
+  '03_context_and_scope': 'Контекст и рамки',
   '04_solution_strategy': 'Стратегия решения',
   '05_building_block_view': 'Представление строительных блоков',
   '06_runtime_view': 'Представление времени выполнения',
-  '07_deployment_view': 'Представление развертывания',
+  '07_deployment_view': 'Представления развертывания',
   '08_concepts': 'Сквозные концепции',
   '09_architecture_decisions': 'Архитектурные решения',
   '10_quality_requirements': 'Требования к качеству',

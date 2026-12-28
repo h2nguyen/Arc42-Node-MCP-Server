@@ -7,7 +7,7 @@ import { analyze, headingsOf, type ContentAnalysis, type SectionReference } from
 import { getSectionHelp } from './templates/arc42-help/index.js';
 import { SUPPORTED_OUTPUT_FORMAT_CODES, type OutputFormatCode } from './templates/formats/index.js';
 import { templateProvider, type LanguageCode } from './templates/locales/index.js';
-import { PREVIOUS_TEMPLATE_LINES } from './templates/previous-lines.js';
+import { PREVIOUS_PART_TITLES, PREVIOUS_TEMPLATE_LINES } from './templates/previous-templates.js';
 import type { Arc42Section } from './types.js';
 
 /**
@@ -43,6 +43,7 @@ export async function getPartTitles(section: Arc42Section, language: LanguageCod
         .filter(heading => heading.level === 2);
       own.slice(0, official.length).forEach((heading, index) => titles[index].push(heading.text));
     }
+    PREVIOUS_PART_TITLES[section]?.[code]?.forEach((previous, index) => titles[index].push(...previous));
   }
   return titles.map(accepted => [...new Set(accepted)]);
 }

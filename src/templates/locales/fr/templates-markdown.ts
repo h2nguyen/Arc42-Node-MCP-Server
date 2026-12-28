@@ -91,7 +91,7 @@ Indiquez ce dont chacune a besoin dans cette documentation. Ne répétez pas ses
 }
 
 function getArchitectureConstraintsTemplate(): string {
-  return `# 2. Contraintes Architecturales
+  return `# 2. Contraintes d'Architecture
 
 ## Contraintes Techniques
 
@@ -152,9 +152,9 @@ function getArchitectureConstraintsTemplate(): string {
 }
 
 function getContextAndScopeTemplate(): string {
-  return `# 3. Portée et Contexte
+  return `# 3. Contexte et périmètre
 
-## Contexte Métier
+## Contexte métier
 
 **Objectif**: Montre l'environnement métier du système et les dépendances externes clés.
 
@@ -213,7 +213,7 @@ Vous pouvez utiliser :
 }
 
 function getSolutionStrategyTemplate(): string {
-  return `# 4. Stratégie de Solution
+  return `# 4. Stratégie de solution
 
 **Objectif**: Résume les décisions fondamentales et les stratégies de solution qui façonnent l'architecture du système.
 
@@ -274,7 +274,7 @@ Description :
 }
 
 function getBuildingBlockViewTemplate(): string {
-  return `# 5. Vue des Blocs de Construction
+  return `# 5. Vue en Briques
 
 **Objectif**: Décomposition statique du système en blocs de construction et leurs relations.
 
@@ -339,7 +339,7 @@ function getBuildingBlockViewTemplate(): string {
 }
 
 function getRuntimeViewTemplate(): string {
-  return `# 6. Vue d'Exécution
+  return `# 6. Vue Exécution
 
 **Objectif**: Montre le comportement et l'interaction des blocs de construction à l'exécution.
 
@@ -411,7 +411,7 @@ sequenceDiagram
 }
 
 function getDeploymentViewTemplate(): string {
-  return `# 7. Vue de Déploiement
+  return `# 7. Vue Déploiement
 
 **Objectif**: Décrit l'infrastructure technique et comment le logiciel est distribué.
 
@@ -493,7 +493,7 @@ function getDeploymentViewTemplate(): string {
 }
 
 function getConceptsTemplate(): string {
-  return `# 8. Concepts Transversaux
+  return `# 8. Concepts transversaux
 
 **Objectif**: Règles et idées de solution transversales pertinentes dans plusieurs parties du système.
 
@@ -620,7 +620,7 @@ function getConceptsTemplate(): string {
 }
 
 function getArchitectureDecisionsTemplate(): string {
-  return `# 9. Décisions d'Architecture
+  return `# 9. Décisions d'architecture
 
 **Objectif**: Documente les décisions d'architecture importantes, coûteuses, critiques ou risquées avec leur justification.
 
@@ -693,7 +693,7 @@ Risques :
 }
 
 function getQualityRequirementsTemplate(): string {
-  return `# 10. Exigences de Qualité
+  return `# 10. Critères de qualité
 
 **Objectif**: Définit les exigences de qualité avec des scénarios concrets.
 
@@ -717,7 +717,7 @@ Qualité
     └── Modifiabilité
 \`\`\`
 
-## Scénarios de Qualité
+## Scénarios Qualité
 
 ### Scénarios de Performance
 
@@ -795,7 +795,7 @@ Qualité
 }
 
 function getTechnicalRisksTemplate(): string {
-  return `# 11. Risques et Dette Technique
+  return `# 11. Risques et Dettes techniques
 
 **Objectif**: Documente les problèmes connus, les risques et la dette technique.
 
@@ -988,16 +988,16 @@ generate-template(section: "01_introduction_and_goals", language: "FR")
 ## Les 12 Sections arc42
 
 1. **Introduction et Objectifs** - Commencez ici ! Définissez ce que vous construisez et pourquoi.
-2. **Contraintes Architecturales** - Qu'est-ce que vous ne pouvez PAS faire ?
-3. **Portée et Contexte** - Qu'est-ce qui est dedans et qu'est-ce qui est dehors ?
-4. **Stratégie de Solution** - Approche de haut niveau pour résoudre le problème.
-5. **Vue des Blocs de Construction** - Structure statique de votre système.
-6. **Vue d'Exécution** - Comportement dynamique et scénarios.
-7. **Vue de Déploiement** - Comment c'est déployé et opéré ?
-8. **Concepts Transversaux** - Patterns utilisés dans tout le système.
-9. **Décisions d'Architecture** - Décisions importantes et leur justification.
-10. **Exigences de Qualité** - Scénarios de qualité concrets.
-11. **Risques et Dette Technique** - Qu'est-ce qui pourrait mal tourner ?
+2. **Contraintes d'Architecture** - Qu'est-ce que vous ne pouvez PAS faire ?
+3. **Contexte et périmètre** - Qu'est-ce qui est dedans et qu'est-ce qui est dehors ?
+4. **Stratégie de solution** - Approche de haut niveau pour résoudre le problème.
+5. **Vue en Briques** - Structure statique de votre système.
+6. **Vue Exécution** - Comportement dynamique et scénarios.
+7. **Vue Déploiement** - Comment c'est déployé et opéré ?
+8. **Concepts transversaux** - Patterns utilisés dans tout le système.
+9. **Décisions d'architecture** - Décisions importantes et leur justification.
+10. **Critères de qualité** - Scénarios de qualité concrets.
+11. **Risques et Dettes techniques** - Qu'est-ce qui pourrait mal tourner ?
 12. **Glossaire** - Définissez vos termes.
 
 ## Bonnes Pratiques
@@ -1047,16 +1047,16 @@ Ce répertoire contient la documentation d'architecture pour ${name}, basée sur
 ## Les 12 Sections arc42
 
 1. **Introduction et Objectifs** - Spécifications, objectifs de qualité, parties prenantes
-2. **Contraintes Architecturales** - Contraintes techniques et organisationnelles
-3. **Portée et Contexte** - Contexte métier et technique
-4. **Stratégie de Solution** - Décisions et stratégies fondamentales
-5. **Vue des Blocs de Construction** - Décomposition statique
-6. **Vue d'Exécution** - Comportement dynamique
-7. **Vue de Déploiement** - Infrastructure et déploiement
-8. **Concepts Transversaux** - Règles et approches transversales
-9. **Décisions d'Architecture** - Décisions importantes (ADRs)
-10. **Exigences de Qualité** - Arbre de qualité et scénarios
-11. **Risques et Dette Technique** - Problèmes connus et risques
+2. **Contraintes d'Architecture** - Contraintes techniques et organisationnelles
+3. **Contexte et périmètre** - Contexte métier et technique
+4. **Stratégie de solution** - Décisions et stratégies fondamentales
+5. **Vue en Briques** - Décomposition statique
+6. **Vue Exécution** - Comportement dynamique
+7. **Vue Déploiement** - Infrastructure et déploiement
+8. **Concepts transversaux** - Règles et approches transversales
+9. **Décisions d'architecture** - Décisions importantes (ADRs)
+10. **Critères de qualité** - Arbre de qualité et scénarios
+11. **Risques et Dettes techniques** - Problèmes connus et risques
 12. **Glossaire** - Termes importants
 
 ## Pour Commencer

@@ -173,7 +173,7 @@ Rel(system, external, "Roept aan")
 |===
 
 .Verdere Informatie
-Zie link:https://docs.arc42.org/section-3/[Context en Scope] in de arc42 documentatie.
+Zie link:https://docs.arc42.org/section-3/[Context en Systeem Scope] in de arc42 documentatie.
 `;
 }
 
@@ -692,7 +692,7 @@ generate-template(section: "01_introduction_and_goals", language: "NL")
 
 . *Introductie en Doelen* - Begin hier! Definieer wat u bouwt en waarom.
 . *Architectuur Beperkingen* - Wat mag u NIET doen?
-. *Context en Scope* - Wat valt binnen en buiten scope?
+. *Context en Systeem Scope* - Wat valt binnen en buiten scope?
 . *Oplossing Strategie* - Aanpak op hoog niveau om het probleem op te lossen.
 . *Bouwstenen View* - Statische structuur van uw systeem.
 . *Runtime View* - Dynamisch gedrag en scenarios.
@@ -751,7 +751,7 @@ Deze directory bevat de architectuur documentatie voor ${name}, volgens het arc4
 
 . *Introductie en Doelen* - Requirements, kwaliteits doelen, belanghebbenden
 . *Architectuur Beperkingen* - Technische en organisatorische beperkingen
-. *Context en Scope* - Business en technische context
+. *Context en Systeem Scope* - Business en technische context
 . *Oplossing Strategie* - Fundamentele beslissingen en strategieen
 . *Bouwstenen View* - Statische decompositie
 . *Runtime View* - Dynamisch gedrag

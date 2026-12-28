@@ -32,9 +32,9 @@ export function getTemplate(section: Arc42Section): string {
 }
 
 function getIntroductionAndGoalsTemplate(): string {
-  return `# 1. Introduzione e Obiettivi
+  return `# 1. Introduzione e obiettivi
 
-## Descrizione dei Requisiti
+## Panoramica dei requisiti
 
 **Scopo**: Descrive i requisiti essenziali e le forze trainanti che devono essere considerate nell'implementazione dell'architettura software e nello sviluppo del sistema.
 
@@ -54,7 +54,7 @@ function getIntroductionAndGoalsTemplate(): string {
 - Funzionalità 1: [Descrizione]
 - Funzionalità 2: [Descrizione]
 
-## Obiettivi di Qualità
+## Obiettivi di qualità
 
 **Scopo**: I top-3 o top-5 obiettivi di qualità per l'architettura, il cui raggiungimento è di massima importanza per i principali stakeholder.
 
@@ -67,7 +67,7 @@ function getIntroductionAndGoalsTemplate(): string {
 | 2 | [es. Sicurezza] | [Perché è critico] |
 | 3 | [es. Manutenibilità] | [Perché è critico] |
 
-## Stakeholder
+## Stakeholders
 
 **Scopo**: Panoramica esplicita degli stakeholder del sistema.
 
@@ -91,7 +91,7 @@ Indicare di che cosa ciascuno ha bisogno in questa documentazione. Non ripetere 
 }
 
 function getArchitectureConstraintsTemplate(): string {
-  return `# 2. Vincoli dell'Architettura
+  return `# 2. Vincoli di architettura
 
 ## Vincoli Tecnici
 
@@ -152,7 +152,7 @@ function getArchitectureConstraintsTemplate(): string {
 }
 
 function getContextAndScopeTemplate(): string {
-  return `# 3. Contesto e Ambito
+  return `# 3. Ambito e contesto del sistema
 
 ## Contesto di Business
 
@@ -213,7 +213,7 @@ Puoi usare:
 }
 
 function getSolutionStrategyTemplate(): string {
-  return `# 4. Strategia di Soluzione
+  return `# 4. Strategia della soluzione
 
 **Scopo**: Riassume le decisioni fondamentali e le strategie di soluzione che modellano l'architettura del sistema.
 
@@ -274,7 +274,7 @@ Descrizione:
 }
 
 function getBuildingBlockViewTemplate(): string {
-  return `# 5. Vista dei Building Block
+  return `# 5. Building Block View
 
 **Scopo**: Decomposizione statica del sistema in building block e loro relazioni.
 
@@ -339,7 +339,7 @@ function getBuildingBlockViewTemplate(): string {
 }
 
 function getRuntimeViewTemplate(): string {
-  return `# 6. Vista Runtime
+  return `# 6. Runtime View
 
 **Scopo**: Mostra il comportamento e l'interazione dei building block durante l'esecuzione.
 
@@ -411,7 +411,7 @@ sequenceDiagram
 }
 
 function getDeploymentViewTemplate(): string {
-  return `# 7. Vista di Deployment
+  return `# 7. Deployment View
 
 **Scopo**: Descrive l'infrastruttura tecnica e come il software viene distribuito.
 
@@ -493,7 +493,7 @@ function getDeploymentViewTemplate(): string {
 }
 
 function getConceptsTemplate(): string {
-  return `# 8. Concetti Trasversali
+  return `# 8. Concetti trasversali
 
 **Scopo**: Regole e idee di soluzione trasversali, rilevanti in più parti del sistema.
 
@@ -620,7 +620,7 @@ function getConceptsTemplate(): string {
 }
 
 function getArchitectureDecisionsTemplate(): string {
-  return `# 9. Decisioni Architetturali
+  return `# 9. Decisioni di progettazione
 
 **Scopo**: Documenta decisioni architetturali importanti, costose, critiche o rischiose con le relative motivazioni.
 
@@ -697,7 +697,7 @@ function getQualityRequirementsTemplate(): string {
 
 **Scopo**: Definisce i requisiti di qualità con scenari concreti.
 
-## Albero della Qualità
+## Albero di qualità
 
 ### Obiettivi di Qualità di Alto Livello
 
@@ -717,7 +717,7 @@ Qualita
     +-- Modificabilita
 \`\`\`
 
-## Scenari di Qualità
+## Scenari di qualità
 
 ### Scenari di Prestazioni
 
@@ -795,7 +795,7 @@ Qualita
 }
 
 function getTechnicalRisksTemplate(): string {
-  return `# 11. Rischi e Debito Tecnico
+  return `# 11. Rischi e debiti tecnici
 
 **Scopo**: Documenta problemi noti, rischi e debito tecnico.
 
@@ -987,17 +987,17 @@ generate-template(section: "01_introduction_and_goals", language: "IT")
 
 ## Le 12 Sezioni arc42
 
-1. **Introduzione e Obiettivi** - Inizia da qui! Definisci cosa stai costruendo e perché.
-2. **Vincoli dell'Architettura** - Cosa NON puoi fare?
-3. **Contesto e Ambito** - Cosa è dentro e cosa è fuori?
-4. **Strategia di Soluzione** - Approccio di alto livello per risolvere il problema.
-5. **Vista dei Building Block** - Struttura statica del tuo sistema.
-6. **Vista Runtime** - Comportamento dinamico e scenari.
-7. **Vista di Deployment** - Come viene deployato e operato?
-8. **Concetti Trasversali** - Pattern usati in tutto il sistema.
-9. **Decisioni Architetturali** - Decisioni importanti e le loro motivazioni.
+1. **Introduzione e obiettivi** - Inizia da qui! Definisci cosa stai costruendo e perché.
+2. **Vincoli di architettura** - Cosa NON puoi fare?
+3. **Ambito e contesto del sistema** - Cosa è dentro e cosa è fuori?
+4. **Strategia della soluzione** - Approccio di alto livello per risolvere il problema.
+5. **Building Block View** - Struttura statica del tuo sistema.
+6. **Runtime View** - Comportamento dinamico e scenari.
+7. **Deployment View** - Come viene deployato e operato?
+8. **Concetti trasversali** - Pattern usati in tutto il sistema.
+9. **Decisioni di progettazione** - Decisioni importanti e le loro motivazioni.
 10. **Requisiti di Qualità** - Scenari di qualità concreti.
-11. **Rischi e Debito Tecnico** - Cosa potrebbe andare storto?
+11. **Rischi e debiti tecnici** - Cosa potrebbe andare storto?
 12. **Glossario** - Definisci i tuoi termini.
 
 ## Best Practice
@@ -1046,22 +1046,22 @@ Questa directory contiene la documentazione dell'architettura per ${name}, basat
 
 ## Le 12 Sezioni arc42
 
-1. **Introduzione e Obiettivi** - Requisiti, obiettivi di qualità, stakeholder
-2. **Vincoli dell'Architettura** - Vincoli tecnici e organizzativi
-3. **Contesto e Ambito** - Contesto di business e tecnico
-4. **Strategia di Soluzione** - Decisioni e strategie fondamentali
-5. **Vista dei Building Block** - Decomposizione statica
-6. **Vista Runtime** - Comportamento dinamico
-7. **Vista di Deployment** - Infrastruttura e deployment
-8. **Concetti Trasversali** - Regole e approcci trasversali
-9. **Decisioni Architetturali** - Decisioni importanti (ADR)
+1. **Introduzione e obiettivi** - Requisiti, obiettivi di qualità, stakeholder
+2. **Vincoli di architettura** - Vincoli tecnici e organizzativi
+3. **Ambito e contesto del sistema** - Contesto di business e tecnico
+4. **Strategia della soluzione** - Decisioni e strategie fondamentali
+5. **Building Block View** - Decomposizione statica
+6. **Runtime View** - Comportamento dinamico
+7. **Deployment View** - Infrastruttura e deployment
+8. **Concetti trasversali** - Regole e approcci trasversali
+9. **Decisioni di progettazione** - Decisioni importanti (ADR)
 10. **Requisiti di Qualità** - Albero della qualità e scenari
-11. **Rischi e Debito Tecnico** - Problemi noti e rischi
+11. **Rischi e debiti tecnici** - Problemi noti e rischi
 12. **Glossario** - Termini importanti
 
 ## Per Iniziare
 
-1. Inizia dalla Sezione 1: Introduzione e Obiettivi
+1. Inizia dalla Sezione 1: Introduzione e obiettivi
 2. Lavora attraverso le sezioni iterativamente
 3. Usa diagrammi per illustrare i concetti
 4. Concentrati sulle decisioni, non sui dettagli implementativi

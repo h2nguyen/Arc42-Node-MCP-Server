@@ -3,12 +3,12 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { analyze } from '../../content-analysis.js';
+import { analyze, headingsOf } from '../../content-analysis.js';
 import { analyzeSection, getSectionReference } from '../../section-reference.js';
 import { getGuidanceSource, getSectionGuidance, getSectionHelp } from '../../templates/arc42-help/index.js';
 import { SUPPORTED_OUTPUT_FORMAT_CODES, templateProvider } from '../../templates/index.js';
 import { languageRegistry, SUPPORTED_LANGUAGE_CODES } from '../../templates/locales/index.js';
-import { PREVIOUS_TEMPLATE_LINES } from '../../templates/previous-lines.js';
+import { PREVIOUS_PART_TITLES, PREVIOUS_TEMPLATE_LINES } from '../../templates/previous-templates.js';
 import { ARC42_SECTIONS } from '../../types.js';
 
 describe.each(SUPPORTED_LANGUAGE_CODES)('arc42 9.x content in %s', language => {
@@ -41,21 +41,55 @@ describe.each(SUPPORTED_LANGUAGE_CODES)('arc42 9.x content in %s', language => {
     }
   });
 
-  it.each(SUPPORTED_OUTPUT_FORMAT_CODES)('still knows the stakeholder table of %s templates until 3.1.1', async format => {
-    const section = '01_introduction_and_goals';
-    const previous = PREVIOUS_TEMPLATE_LINES[section]![language]![format];
-    const lines = templateProvider.getTemplateForFormat(section, language, format).split('\n');
-    // Only these rows end with the number of a section.
-    const isStakeholder = (line: string) => /^\|.*\d\D{0,4}\]\s*\|?$/.test(line);
-    const start = lines.findIndex(isStakeholder);
-    expect(lines.filter(isStakeholder)).toHaveLength(4);
-    lines.splice(start, 4, ...previous.split('\n'));
+  it('uses the titles of the arc42 template everywhere', async () => {
+    const titles: string[] = [];
+    for (const [index, section] of ARC42_SECTIONS.entries()) {
+      const [title, ...parts] = (await getSectionHelp(section, language)).map(part => part.title);
+      titles.push(title);
+      expect(templateProvider.getSectionMetadata(section, language).title).toBe(title);
+      for (const format of SUPPORTED_OUTPUT_FORMAT_CODES) {
+        const template = templateProvider.getTemplateForFormat(section, language, format);
+        const headings = headingsOf(template, format);
+        expect(headings[0].text, format).toBe(`${index + 1}. ${title}`);
+        if (['01', '03', '10'].includes(section.slice(0, 2))) {
+          const own = headings.filter(({ level }) => level === 2).map(({ text }) => text);
+          expect(own.slice(0, parts.length), `${section} ${format}`).toEqual(parts);
+        }
+        const link = /docs\.arc42\.org\/section-\d+\/\[([^\]]+)\]|\[([^\]]+)\]\(https:\/\/docs\.arc42\.org\/section/.exec(template);
+        if (link) expect(link[1] ?? link[2], `${section} ${format}`).toBe(title);
+      }
+    }
+    for (const format of SUPPORTED_OUTPUT_FORMAT_CODES) {
+      for (const text of [
+        templateProvider.getWorkflowGuideForFormat(language, format),
+        templateProvider.getReadmeContentForFormat(language, 'Shop', format)
+      ]) {
+        const listed = [...text.matchAll(/^(?:\. \*|\d+\. \*\*)([^*]+)\*{1,2} [-—] /gm)].map(match => match[1]);
+        expect(listed.slice(0, 12), format).toEqual(titles);
+      }
+    }
+  });
 
-    const { state, placeholders, untouched } = await analyzeSection(lines.join('\n'), section, format, language);
-    expect(state).toBe('template');
-    expect(untouched).toBe(true);
-    const cells = previous.split('\n').map(row => /(\[[^\]]+\])\s*\|?$/.exec(row)![1]);
-    expect(placeholders.map(({ text }) => text)).toEqual(expect.arrayContaining(cells));
+  it.each(SUPPORTED_OUTPUT_FORMAT_CODES)('still knows the %s templates of earlier versions', async format => {
+    for (const section of ARC42_SECTIONS) {
+      const previous = PREVIOUS_TEMPLATE_LINES[section]?.[language]?.[format];
+      if (!previous) continue;
+      const { state, untouched, placeholders } = await analyzeSection(previous, section, format, language);
+      expect(untouched, section).toBe(true);
+      expect(['empty', 'template'], section).toContain(state);
+      if (section === '01_introduction_and_goals') expect(placeholders.length).toBeGreaterThanOrEqual(6);
+    }
+  });
+
+  it('accepts the part titles of earlier versions', async () => {
+    for (const section of ARC42_SECTIONS) {
+      const official = (await getSectionHelp(section, language)).slice(1).map(part => part.title);
+      const previous = PREVIOUS_PART_TITLES[section]?.[language];
+      if (!previous) continue;
+      expect(previous).toHaveLength(official.length);
+      const content = official.map((title, index) => `## ${previous[index][0] ?? title}\n\nText.\n`).join('\n');
+      expect((await analyzeSection(content, section, 'markdown', language)).missingParts, section).toEqual([]);
+    }
   });
 
   it.each(SUPPORTED_OUTPUT_FORMAT_CODES)('lists all languages in the %s guide', format => {

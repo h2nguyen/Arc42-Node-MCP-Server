@@ -555,7 +555,7 @@ See link:https://docs.arc42.org/section-10/[Quality Requirements] in the arc42 d
 }
 
 function getTechnicalRisksTemplate(): string {
-  return `= 11. Technical Risks and Technical Debt
+  return `= 11. Risks and Technical Debts
 
 *Purpose*: Identify and track known technical risks and accumulated technical debt.
 
@@ -585,7 +585,7 @@ function getTechnicalRisksTemplate(): string {
 * [e.g., Automated monitoring alerts]
 
 .Further Information
-See link:https://docs.arc42.org/section-11/[Risks and Technical Debt] in the arc42 documentation.
+See link:https://docs.arc42.org/section-11/[Risks and Technical Debts] in the arc42 documentation.
 `;
 }
 
@@ -700,7 +700,7 @@ generate-template(section: "01_introduction_and_goals", language: "EN")
 . *Cross-cutting Concepts* - Patterns used across the system.
 . *Architecture Decisions* - Important decisions and their rationale.
 . *Quality Requirements* - Concrete quality scenarios.
-. *Risks and Technical Debt* - What could go wrong?
+. *Risks and Technical Debts* - What could go wrong?
 . *Glossary* - Define your terms.
 
 == Best Practices
@@ -759,7 +759,7 @@ This directory contains the architecture documentation for ${name}, following th
 . *Cross-cutting Concepts* - Overall regulations and approaches
 . *Architecture Decisions* - Important decisions (ADRs)
 . *Quality Requirements* - Quality tree and scenarios
-. *Risks and Technical Debt* - Known problems and risks
+. *Risks and Technical Debts* - Known problems and risks
 . *Glossary* - Important terms
 
 == Getting Started

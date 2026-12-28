@@ -22,7 +22,7 @@ export const SECTION_TITLES: Record<Arc42Section, string> = {
   '08_concepts': 'Cross-cutting Concepts',
   '09_architecture_decisions': 'Architecture Decisions',
   '10_quality_requirements': 'Quality Requirements',
-  '11_technical_risks': 'Risks and Technical Debt',
+  '11_technical_risks': 'Risks and Technical Debts',
   '12_glossary': 'Glossary'
 };
 

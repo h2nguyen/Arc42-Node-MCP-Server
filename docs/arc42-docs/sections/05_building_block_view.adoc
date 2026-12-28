@@ -417,7 +417,7 @@ src/
 │   ├── index.ts             # Template functions (facade)
 │   ├── arc42-reference.ts   # arc42 template reference
 │   ├── adr-labels.ts        # ADR labels in 11 languages
-│   ├── previous-lines.ts    # Template lines of earlier versions, to recognize them
+│   ├── previous-templates.ts # Titles and lines of earlier versions, to recognize them
 │   ├── arc42-help/          # Official help texts, generated from the submodule
 │   │
 │   ├── formats/             # Output format support

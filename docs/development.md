@@ -75,7 +75,7 @@ The official [arc42 template](https://github.com/arc42/arc42-template) is a Git 
 - **Help texts**: `npm run generate:arc42-help` converts them to Markdown and writes them to `src/templates/arc42-help/`. `generate-template` returns them as guidance.
 - **Version**: the server reads it from the submodule. The npm package does not contain the submodule and uses the generated `src/templates/arc42-help/version.ts`.
 
-Our own templates in `src/templates/locales/` are not generated. If the structure of arc42 changes, adapt them by hand.
+Our own templates in `src/templates/locales/` are not generated. If the structure or a title of arc42 changes, adapt them by hand, and add the previous titles and lines to `src/templates/previous-templates.ts`. The tests show every title that differs from the arc42 template.
 
 To update to the latest template:
 
@@ -83,7 +83,7 @@ To update to the latest template:
 npm run update:arc42
 ```
 
-This updates the submodule, generates the help texts, and shows the new version. Then run the tests, review the changes with `git diff`, and commit the submodule together with the generated files:
+This updates the submodule, generates the help texts, names the languages that changed, and shows the new version. Then run the tests, review the changes with `git diff`, and commit the submodule together with the generated files:
 
 ```bash
 git add vendor/arc42-template src/templates/arc42-help

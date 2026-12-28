@@ -71,7 +71,7 @@ function getIntroductionAndGoalsTemplate(): string {
 |3 |[ej., Mantenibilidad] |[Por qué es crítico]
 |===
 
-== Partes Interesadas (Stakeholders)
+== Partes interesadas (Stakeholders)
 
 *Propósito*: Identifique a todas las personas que deben conocer la arquitectura.
 
@@ -124,7 +124,7 @@ function getArchitectureConstraintsTemplate(): string {
 |===
 
 .Información Adicional
-Vea link:https://docs.arc42.org/section-2/[Restricciones de Arquitectura] en la documentación de arc42.
+Vea link:https://docs.arc42.org/section-2/[Restricciones de la Arquitectura] en la documentación de arc42.
 `;
 }
 
@@ -173,12 +173,12 @@ Rel(sistema, externo, "Llama")
 |===
 
 .Información Adicional
-Vea link:https://docs.arc42.org/section-3/[Alcance y Contexto] en la documentación de arc42.
+Vea link:https://docs.arc42.org/section-3/[Alcance y Contexto del Sistema] en la documentación de arc42.
 `;
 }
 
 function getSolutionStrategyTemplate(): string {
-  return `= 4. Estrategia de Solución
+  return `= 4. Estrategia de solución
 
 *Propósito*: Resumen de las decisiones fundamentales y estrategias de solución que dan forma a la arquitectura del sistema.
 
@@ -211,7 +211,7 @@ Describa la estructura de alto nivel:
 |===
 
 .Información Adicional
-Vea link:https://docs.arc42.org/section-4/[Estrategia de Solución] en la documentación de arc42.
+Vea link:https://docs.arc42.org/section-4/[Estrategia de solución] en la documentación de arc42.
 `;
 }
 
@@ -376,7 +376,7 @@ Vea link:https://docs.arc42.org/section-7/[Vista de Despliegue] en la documentac
 }
 
 function getConceptsTemplate(): string {
-  return `= 8. Conceptos Transversales
+  return `= 8. Conceptos Transversales (Cross-cutting)
 
 *Propósito*: Regulaciones generales e ideas de solución relevantes en múltiples bloques de construcción.
 
@@ -440,12 +440,12 @@ Usuario "1" -- "*" Pedido : realiza
 |===
 
 .Información Adicional
-Vea link:https://docs.arc42.org/section-8/[Conceptos Transversales] en la documentación de arc42.
+Vea link:https://docs.arc42.org/section-8/[Conceptos Transversales (Cross-cutting)] en la documentación de arc42.
 `;
 }
 
 function getArchitectureDecisionsTemplate(): string {
-  return `= 9. Decisiones de Arquitectura
+  return `= 9. Decisiones de Diseño
 
 *Propósito*: Documente las decisiones arquitectónicas importantes, costosas, a gran escala o riesgosas.
 
@@ -491,7 +491,7 @@ function getArchitectureDecisionsTemplate(): string {
 // Use la misma plantilla para decisiones adicionales
 
 .Información Adicional
-Vea link:https://docs.arc42.org/section-9/[Decisiones de Arquitectura] en la documentación de arc42.
+Vea link:https://docs.arc42.org/section-9/[Decisiones de Diseño] en la documentación de arc42.
 `;
 }
 
@@ -520,7 +520,7 @@ function getQualityRequirementsTemplate(): string {
 @endmindmap
 ----
 
-== Escenarios de Calidad
+== Escenarios de calidad
 
 === Escenarios de Rendimiento
 
@@ -555,7 +555,7 @@ Vea link:https://docs.arc42.org/section-10/[Requerimientos de Calidad] en la doc
 }
 
 function getTechnicalRisksTemplate(): string {
-  return `= 11. Riesgos Técnicos y Deuda Técnica
+  return `= 11. Riesgos y deuda técnica
 
 *Propósito*: Identifique y rastree los riesgos técnicos conocidos y la deuda técnica acumulada.
 
@@ -585,7 +585,7 @@ function getTechnicalRisksTemplate(): string {
 * [ej., Alertas de monitoreo automatizado]
 
 .Información Adicional
-Vea link:https://docs.arc42.org/section-11/[Riesgos y Deuda Técnica] en la documentación de arc42.
+Vea link:https://docs.arc42.org/section-11/[Riesgos y deuda técnica] en la documentación de arc42.
 `;
 }
 
@@ -691,16 +691,16 @@ generate-template(section: "01_introduction_and_goals", language: "ES")
 == Las 12 Secciones de arc42
 
 . *Introducción y Metas* - ¡Comience aquí! Defina qué está construyendo y por qué.
-. *Restricciones de Arquitectura* - ¿Qué NO tiene permitido hacer?
-. *Alcance y Contexto* - ¿Qué está dentro y qué está fuera?
-. *Estrategia de Solución* - Enfoque de alto nivel para resolver el problema.
+. *Restricciones de la Arquitectura* - ¿Qué NO tiene permitido hacer?
+. *Alcance y Contexto del Sistema* - ¿Qué está dentro y qué está fuera?
+. *Estrategia de solución* - Enfoque de alto nivel para resolver el problema.
 . *Vista de Bloques* - Estructura estática de su sistema.
 . *Vista de Ejecución* - Comportamiento dinámico y escenarios.
 . *Vista de Despliegue* - ¿Cómo se despliega y opera?
-. *Conceptos Transversales* - Patrones usados en todo el sistema.
-. *Decisiones de Arquitectura* - Decisiones importantes y su justificación.
+. *Conceptos Transversales (Cross-cutting)* - Patrones usados en todo el sistema.
+. *Decisiones de Diseño* - Decisiones importantes y su justificación.
 . *Requerimientos de Calidad* - Escenarios de calidad concretos.
-. *Riesgos y Deuda Técnica* - ¿Qué podría salir mal?
+. *Riesgos y deuda técnica* - ¿Qué podría salir mal?
 . *Glosario* - Defina sus términos.
 
 == Mejores Prácticas
@@ -750,16 +750,16 @@ Este directorio contiene la documentación de arquitectura para ${name}, siguien
 == Las 12 Secciones de arc42
 
 . *Introducción y Metas* - Requerimientos, metas de calidad, partes interesadas
-. *Restricciones de Arquitectura* - Restricciones técnicas y organizacionales
-. *Alcance y Contexto* - Contexto de negocio y técnico
-. *Estrategia de Solución* - Decisiones y estrategias fundamentales
+. *Restricciones de la Arquitectura* - Restricciones técnicas y organizacionales
+. *Alcance y Contexto del Sistema* - Contexto de negocio y técnico
+. *Estrategia de solución* - Decisiones y estrategias fundamentales
 . *Vista de Bloques* - Descomposición estática
 . *Vista de Ejecución* - Comportamiento dinámico
 . *Vista de Despliegue* - Infraestructura y despliegue
-. *Conceptos Transversales* - Regulaciones y enfoques generales
-. *Decisiones de Arquitectura* - Decisiones importantes (ADRs)
+. *Conceptos Transversales (Cross-cutting)* - Regulaciones y enfoques generales
+. *Decisiones de Diseño* - Decisiones importantes (ADRs)
 . *Requerimientos de Calidad* - Árbol de calidad y escenarios
-. *Riesgos y Deuda Técnica* - Problemas y riesgos conocidos
+. *Riesgos y deuda técnica* - Problemas y riesgos conocidos
 . *Glosario* - Términos importantes
 
 == Comenzando

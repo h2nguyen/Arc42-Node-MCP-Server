@@ -795,7 +795,7 @@ Quality
 }
 
 function getTechnicalRisksTemplate(): string {
-  return `# 11. Risks and Technical Debt
+  return `# 11. Risks and Technical Debts
 
 **Purpose**: Document known problems, risks, and technical debt.
 
@@ -997,7 +997,7 @@ generate-template(section: "01_introduction_and_goals", language: "EN")
 8. **Cross-cutting Concepts** - Patterns used across the system.
 9. **Architecture Decisions** - Important decisions and their rationale.
 10. **Quality Requirements** - Concrete quality scenarios.
-11. **Risks and Technical Debt** - What could go wrong?
+11. **Risks and Technical Debts** - What could go wrong?
 12. **Glossary** - Define your terms.
 
 ## Best Practices
@@ -1056,7 +1056,7 @@ This directory contains the architecture documentation for ${name}, following th
 8. **Cross-cutting Concepts** - Overall regulations and approaches
 9. **Architecture Decisions** - Important decisions (ADRs)
 10. **Quality Requirements** - Quality tree and scenarios
-11. **Risks and Technical Debt** - Known problems and risks
+11. **Risks and Technical Debts** - Known problems and risks
 12. **Glossary** - Important terms
 
 ## Getting Started

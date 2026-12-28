@@ -114,7 +114,7 @@ function getArchitectureConstraintsTemplate(): string {
 
 **Další informace**
 
-Viz [Omezení architektury](https://docs.arc42.org/section-2/) v dokumentaci arc42.
+Viz [Omezení na realizaci systému](https://docs.arc42.org/section-2/) v dokumentaci arc42.
 `;
 }
 
@@ -159,7 +159,7 @@ Rel(system, external, "Volá")
 
 **Další informace**
 
-Viz [Kontext a rozsah](https://docs.arc42.org/section-3/) v dokumentaci arc42.
+Viz [Vymezení a rozsah systému](https://docs.arc42.org/section-3/) v dokumentaci arc42.
 `;
 }
 
@@ -295,7 +295,7 @@ Web --> Uživatel: Dashboard
 
 **Další informace**
 
-Viz [Perspektiva runtime](https://docs.arc42.org/section-6/) v dokumentaci arc42.
+Viz [Perspektiva chování za běhu (runtime)](https://docs.arc42.org/section-6/) v dokumentaci arc42.
 `;
 }
 
@@ -348,7 +348,7 @@ Deployment_Node(cloud, "Cloudový poskytovatel", "AWS/Azure/GCP") {
 
 **Další informace**
 
-Viz [Perspektiva nasazení](https://docs.arc42.org/section-7/) v dokumentaci arc42.
+Viz [Perspektiva nasazení softwaru (deployment)](https://docs.arc42.org/section-7/) v dokumentaci arc42.
 `;
 }
 
@@ -413,7 +413,7 @@ Uživatel "1" -- "*" Objednávka : vytváří
 
 **Další informace**
 
-Viz [Průřezové koncepty](https://docs.arc42.org/section-8/) v dokumentaci arc42.
+Viz [Průřezové (cross-cutting) koncepty](https://docs.arc42.org/section-8/) v dokumentaci arc42.
 `;
 }
 
@@ -548,7 +548,7 @@ function getTechnicalRisksTemplate(): string {
 
 **Další informace**
 
-Viz [Rizika a technický dluh](https://docs.arc42.org/section-11/) v dokumentaci arc42.
+Viz [Rizika a technické dluhy](https://docs.arc42.org/section-11/) v dokumentaci arc42.
 `;
 }
 
@@ -644,16 +644,16 @@ generate-template(section: "01_introduction_and_goals", language: "CZ")
 ## 12 sekcí arc42
 
 1. **Úvod a cíle** - Začněte zde! Definujte, co stavíte a proč.
-2. **Omezení architektury** - Co NESMÍTE dělat?
-3. **Kontext a rozsah** - Co je uvnitř a co venku?
+2. **Omezení na realizaci systému** - Co NESMÍTE dělat?
+3. **Vymezení a rozsah systému** - Co je uvnitř a co venku?
 4. **Strategie řešení** - Přístup na vysoké úrovni k řešení problému.
 5. **Perspektiva stavebních bloků** - Statická struktura vašeho systému.
-6. **Perspektiva runtime** - Dynamické chování a scénáře.
-7. **Perspektiva nasazení** - Jak je systém nasazen a provozován?
-8. **Průřezové koncepty** - Vzory používané napříč systémem.
+6. **Perspektiva chování za běhu (runtime)** - Dynamické chování a scénáře.
+7. **Perspektiva nasazení softwaru (deployment)** - Jak je systém nasazen a provozován?
+8. **Průřezové (cross-cutting) koncepty** - Vzory používané napříč systémem.
 9. **Rozhodnutí o architektuře** - Důležitá rozhodnutí a jejich zdůvodnění.
 10. **Požadavky na kvalitu** - Konkrétní scénáře kvality.
-11. **Rizika a technický dluh** - Co se může pokazit?
+11. **Rizika a technické dluhy** - Co se může pokazit?
 12. **Slovník pojmů** - Definujte své termíny.
 
 ## Osvědčené postupy
@@ -703,16 +703,16 @@ Tento adresář obsahuje dokumentaci architektury pro ${name}, následující š
 ## 12 sekcí arc42
 
 1. **Úvod a cíle** - Požadavky, kvalitativní cíle, zainteresované strany
-2. **Omezení architektury** - Technická a organizační omezení
-3. **Kontext a rozsah** - Obchodní a technický kontext
+2. **Omezení na realizaci systému** - Technická a organizační omezení
+3. **Vymezení a rozsah systému** - Obchodní a technický kontext
 4. **Strategie řešení** - Základní rozhodnutí a strategie
 5. **Perspektiva stavebních bloků** - Statická dekompozice
-6. **Perspektiva runtime** - Dynamické chování
-7. **Perspektiva nasazení** - Infrastruktura a nasazení
-8. **Průřezové koncepty** - Celkové předpisy a přístupy
+6. **Perspektiva chování za běhu (runtime)** - Dynamické chování
+7. **Perspektiva nasazení softwaru (deployment)** - Infrastruktura a nasazení
+8. **Průřezové (cross-cutting) koncepty** - Celkové předpisy a přístupy
 9. **Rozhodnutí o architektuře** - Důležitá rozhodnutí (ADR)
 10. **Požadavky na kvalitu** - Strom kvality a scénáře
-11. **Rizika a technický dluh** - Známé problémy a rizika
+11. **Rizika a technické dluhy** - Známé problémy a rizika
 12. **Slovník pojmů** - Důležité termíny
 
 ## Začátek práce
