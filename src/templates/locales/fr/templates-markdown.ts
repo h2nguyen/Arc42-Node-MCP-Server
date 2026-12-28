@@ -1055,7 +1055,7 @@ Ce répertoire contient la documentation d'architecture pour ${name}, basée sur
 7. **Vue Déploiement** - Infrastructure et déploiement
 8. **Concepts transversaux** - Règles et approches transversales
 9. **Décisions d'architecture** - Décisions importantes (ADRs)
-10. **Critères de qualité** - Arbre de qualité et scénarios
+10. **Critères de qualité** - Vue d'ensemble et scénarios
 11. **Risques et Dettes techniques** - Problèmes connus et risques
 12. **Glossaire** - Termes importants
 
@@ -1069,9 +1069,12 @@ Ce répertoire contient la documentation d'architecture pour ${name}, basée sur
 ## Générer la Documentation
 
 Utilisez les outils MCP pour :
+
 - Vérifier le statut : \`arc42-status\`
 - Générer les templates : \`generate-template\`
-- Mettre à jour les sections : \`update-section\`
+- Rédiger et modifier les sections : \`update-section\`, \`edit-section\`
+- Consigner les décisions : \`add-decision\`
+- Trouver les lacunes : \`arc42-check\`
 
 ## Ressources
 

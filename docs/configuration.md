@@ -147,7 +147,7 @@ your-project/
         └── 12_glossary.adoc
 ```
 
-Commit the folder to Git. `.backup/` ignores itself.
+README, main document, and section titles are in the language of the workspace. Commit the folder to Git. `.backup/` ignores itself.
 
 ## config.yaml
 

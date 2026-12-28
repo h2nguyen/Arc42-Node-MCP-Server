@@ -1033,7 +1033,7 @@ generate-template(section: "01_introduction_and_goals", language: "NL")
  */
 export function getReadmeContent(projectName?: string): string {
   const name = projectName || 'Project';
-  return `# ${name} - Architectuur-Documentatie
+  return `# ${name} - Architectuurdocumentatie
 
 Deze directory bevat de architectuurdocumentatie voor ${name}, gebaseerd op het arc42-template.
 
@@ -1069,9 +1069,12 @@ Deze directory bevat de architectuurdocumentatie voor ${name}, gebaseerd op het 
 ## Documentatie Genereren
 
 Gebruik de MCP-tools voor:
+
 - Status controleren: \`arc42-status\`
 - Templates genereren: \`generate-template\`
-- Secties bijwerken: \`update-section\`
+- Secties schrijven en bewerken: \`update-section\`, \`edit-section\`
+- Beslissingen vastleggen: \`add-decision\`
+- Hiaten vinden: \`arc42-check\`
 
 ## Resources
 

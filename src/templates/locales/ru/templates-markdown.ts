@@ -695,9 +695,20 @@ export function getReadmeContent(projectName?: string): string {
 3. Используйте диаграммы для иллюстрации концепций
 4. Фокусируйтесь на решениях, а не на деталях реализации
 
+## Генерация документации
+
+Используйте инструменты MCP для:
+
+- Проверки статуса: \`arc42-status\`
+- Генерации шаблонов: \`generate-template\`
+- Написания и изменения разделов: \`update-section\`, \`edit-section\`
+- Записи решений: \`add-decision\`
+- Поиска пробелов: \`arc42-check\`
+
 ## Ресурсы
 
 - [Сайт arc42](https://arc42.org/)
 - [Документация arc42](https://docs.arc42.org/)
+- [Примеры arc42](https://arc42.org/examples)
 `;
 }

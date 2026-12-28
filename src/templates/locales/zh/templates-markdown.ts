@@ -711,7 +711,7 @@ export function getReadmeContent(projectName?: string): string {
 7. **部署视图** - 基础设施和部署
 8. **跨领域概念** - 整体规则和方法
 9. **架构决策** - 重要决策（ADR）
-10. **质量需求** - 质量树和场景
+10. **质量需求** - 概述和场景
 11. **风险和技术债务** - 已知问题和风险
 12. **术语表** - 重要术语
 
@@ -728,7 +728,9 @@ export function getReadmeContent(projectName?: string): string {
 
 - 检查状态：\`arc42-status\`
 - 生成模板：\`generate-template\`
-- 更新章节：\`update-section\`
+- 编写和编辑章节：\`update-section\`、\`edit-section\`
+- 记录决策：\`add-decision\`
+- 查找缺漏：\`arc42-check\`
 
 ## 资源
 

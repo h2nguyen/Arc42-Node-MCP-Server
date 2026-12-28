@@ -711,7 +711,7 @@ Tento adresář obsahuje dokumentaci architektury pro ${name}, následující š
 7. **Perspektiva nasazení softwaru (deployment)** - Infrastruktura a nasazení
 8. **Průřezové (cross-cutting) koncepty** - Celkové předpisy a přístupy
 9. **Rozhodnutí o architektuře** - Důležitá rozhodnutí (ADR)
-10. **Požadavky na kvalitu** - Strom kvality a scénáře
+10. **Požadavky na kvalitu** - Přehled a scénáře
 11. **Rizika a technické dluhy** - Známé problémy a rizika
 12. **Slovník pojmů** - Důležité termíny
 
@@ -728,7 +728,9 @@ Použijte MCP nástroje pro:
 
 - Kontrolu stavu: \`arc42-status\`
 - Generování šablon: \`generate-template\`
-- Aktualizaci sekcí: \`update-section\`
+- Psaní a úpravy sekcí: \`update-section\`, \`edit-section\`
+- Zaznamenání rozhodnutí: \`add-decision\`
+- Vyhledání mezer: \`arc42-check\`
 
 ## Zdroje
 

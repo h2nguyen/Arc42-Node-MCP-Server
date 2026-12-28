@@ -808,7 +808,7 @@ Dieses Verzeichnis enthält die Architekturdokumentation für ${name}, basierend
 . *Verteilungssicht* - Infrastruktur und Deployment
 . *Querschnittliche Konzepte* - Übergreifende Regelungen und Ansätze
 . *Architekturentscheidungen* - Wichtige Entscheidungen (ADRs)
-. *Qualitätsanforderungen* - Qualitätsbaum und Szenarien
+. *Qualitätsanforderungen* - Übersicht und Szenarien
 . *Risiken und technische Schulden* - Bekannte Probleme und Risiken
 . *Glossar* - Wichtige Begriffe
 
@@ -825,7 +825,9 @@ Verwenden Sie die MCP-Tools für:
 
 * Status prüfen: \`arc42-status\`
 * Templates generieren: \`generate-template\`
-* Abschnitte aktualisieren: \`update-section\`
+* Abschnitte schreiben und bearbeiten: \`update-section\`, \`edit-section\`
+* Entscheidungen festhalten: \`add-decision\`
+* Lücken finden: \`arc42-check\`
 
 == Ressourcen
 

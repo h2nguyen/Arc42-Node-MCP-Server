@@ -1055,7 +1055,7 @@ This directory contains the architecture documentation for ${name}, following th
 7. **Deployment View** - Infrastructure and deployment
 8. **Cross-cutting Concepts** - Overall regulations and approaches
 9. **Architecture Decisions** - Important decisions (ADRs)
-10. **Quality Requirements** - Quality tree and scenarios
+10. **Quality Requirements** - Overview and scenarios
 11. **Risks and Technical Debts** - Known problems and risks
 12. **Glossary** - Important terms
 
@@ -1069,9 +1069,12 @@ This directory contains the architecture documentation for ${name}, following th
 ## Generating Documentation
 
 Use the MCP tools to:
+
 - Check status: \`arc42-status\`
 - Generate templates: \`generate-template\`
-- Update sections: \`update-section\`
+- Write and edit sections: \`update-section\`, \`edit-section\`
+- Record decisions: \`add-decision\`
+- Find gaps: \`arc42-check\`
 
 ## Resources
 

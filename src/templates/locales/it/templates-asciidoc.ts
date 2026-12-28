@@ -775,7 +775,9 @@ Usa gli strumenti MCP per:
 
 * Controllare lo stato: \`arc42-status\`
 * Generare template: \`generate-template\`
-* Aggiornare sezioni: \`update-section\`
+* Scrivere e modificare le sezioni: \`update-section\`, \`edit-section\`
+* Registrare le decisioni: \`add-decision\`
+* Trovare lacune: \`arc42-check\`
 
 == Risorse
 

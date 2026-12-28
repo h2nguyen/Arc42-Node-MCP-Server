@@ -775,7 +775,9 @@ export function getReadmeContent(projectName?: string): string {
 
 * Перевірки статусу: \`arc42-status\`
 * Генерації шаблонів: \`generate-template\`
-* Оновлення розділів: \`update-section\`
+* Написання та зміни розділів: \`update-section\`, \`edit-section\`
+* Запису рішень: \`add-decision\`
+* Пошуку прогалин: \`arc42-check\`
 
 == Ресурси
 

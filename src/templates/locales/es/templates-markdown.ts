@@ -1069,9 +1069,12 @@ Este directorio contiene la documentación de arquitectura para ${name}, basada 
 ## Generar Documentación
 
 Use las herramientas MCP para:
+
 - Verificar estado: \`arc42-status\`
 - Generar plantillas: \`generate-template\`
-- Actualizar secciones: \`update-section\`
+- Escribir y editar secciones: \`update-section\`, \`edit-section\`
+- Registrar decisiones: \`add-decision\`
+- Encontrar lagunas: \`arc42-check\`
 
 ## Recursos
 

@@ -13,6 +13,8 @@ import {
   type LanguageCode,
   type OutputFormatStrategy
 } from '../templates/index.js';
+import { ADR_LABELS } from '../templates/adr-labels.js';
+import { MAIN_DOCUMENT_LABELS } from '../templates/main-document.js';
 import { ARC42_SECTIONS, getErrorMessage, type ToolContext, type ToolResponse } from '../types.js';
 import {
   assertAllSectionLocks,
@@ -140,7 +142,10 @@ export async function arc42InitHandler(
         await writeFileAtomic(join(root, name), content, () => beforeChange(name));
         written.add(name);
       };
-      await write(formatStrategy.getReadmeFilename(), getReadmeContent(projectName, formatStrategy));
+      await write(
+        formatStrategy.getReadmeFilename(),
+        templateProvider.getReadmeContentForFormat(language, projectName, format)
+      );
       await write(
         `arc42-documentation${formatStrategy.fileExtension}`,
         getMainTemplateContent(projectName, language, formatStrategy)
@@ -186,103 +191,15 @@ export async function arc42InitHandler(
   }
 }
 
-const MAIN_INTRO = ['This document describes the architecture of ', ' following the arc42 template.'] as const;
 /** The file list in the README. Server 2.0 translated the text, but not the names. */
 const README_FILES =
   /^[*-] `?sections\/`? .*\r?\n[*-] `?images\/`? .*\r?\n(?:[*-] `?arc42-\S+ .*\r?\n)?[*-] `?config\.yaml`? /m;
 
 /** Whether arc42-init of this or an earlier version wrote this README or main document. */
 export function isGeneratedDocument(content: string): boolean {
-  const [start, end] = MAIN_INTRO;
-  return README_FILES.test(content) ||
-    content.split(/\r?\n/).some(line => line.startsWith(start) && line.endsWith(end));
-}
-
-/**
- * Generate README content using the format strategy
- */
-function getReadmeContent(
-  projectName: string,
-  formatStrategy: OutputFormatStrategy
-): string {
-  const ext = formatStrategy.fileExtension;
-
-  const heading = formatStrategy.formatHeading(`${projectName} - Architecture Documentation`, 1);
-  const structureHeading = formatStrategy.formatHeading('Structure', 2);
-  const sectionsHeading = formatStrategy.formatHeading('The 12 arc42 Sections', 2);
-  const gettingStartedHeading = formatStrategy.formatHeading('Getting Started', 2);
-  const generatingHeading = formatStrategy.formatHeading('Generating Documentation', 2);
-  const resourcesHeading = formatStrategy.formatHeading('Resources', 2);
-
-  const structureList = formatStrategy.formatUnorderedList([
-    `sections/ - Individual section files (12 sections)`,
-    `images/ - Diagrams and images`,
-    `arc42-documentation${ext} - Main combined documentation`,
-    `config.yaml - Configuration`
-  ]);
-
-  const sectionsList = formatStrategy.formatOrderedList([
-    `${formatStrategy.formatBold('Introduction and Goals')} - Requirements, quality goals, stakeholders`,
-    `${formatStrategy.formatBold('Architecture Constraints')} - Technical and organizational constraints`,
-    `${formatStrategy.formatBold('Context and Scope')} - Business and technical context`,
-    `${formatStrategy.formatBold('Solution Strategy')} - Fundamental decisions and strategies`,
-    `${formatStrategy.formatBold('Building Block View')} - Static decomposition`,
-    `${formatStrategy.formatBold('Runtime View')} - Dynamic behavior`,
-    `${formatStrategy.formatBold('Deployment View')} - Infrastructure and deployment`,
-    `${formatStrategy.formatBold('Cross-cutting Concepts')} - Overall regulations and approaches`,
-    `${formatStrategy.formatBold('Architecture Decisions')} - Important decisions (ADRs)`,
-    `${formatStrategy.formatBold('Quality Requirements')} - Quality requirements and scenarios`,
-    `${formatStrategy.formatBold('Risks and Technical Debt')} - Known problems and risks`,
-    `${formatStrategy.formatBold('Glossary')} - Important terms`
-  ]);
-
-  const gettingStartedList = formatStrategy.formatOrderedList([
-    'Start with Section 1: Introduction and Goals',
-    'Work through sections iteratively',
-    'Use diagrams to illustrate concepts',
-    'Keep it focused on decisions, not implementation details'
-  ]);
-
-  const toolsList = formatStrategy.formatUnorderedList([
-    `Check status: ${formatStrategy.formatInlineCode('arc42-status')}`,
-    `Generate templates: ${formatStrategy.formatInlineCode('generate-template')}`,
-    `Write and edit sections: ${formatStrategy.formatInlineCode('update-section')}, ${formatStrategy.formatInlineCode('edit-section')}`,
-    `Record decisions: ${formatStrategy.formatInlineCode('add-decision')}`,
-    `Find gaps: ${formatStrategy.formatInlineCode('arc42-check')}`
-  ]);
-
-  const resourcesList = formatStrategy.formatUnorderedList([
-    formatStrategy.formatLink('arc42 Website', 'https://arc42.org/'),
-    formatStrategy.formatLink('arc42 Documentation', 'https://docs.arc42.org/'),
-    formatStrategy.formatLink('arc42 Examples', 'https://arc42.org/examples')
-  ]);
-
-  return `${heading}
-
-This directory contains the architecture documentation for ${projectName}, following the arc42 template.
-
-${structureHeading}
-
-${structureList}
-
-${sectionsHeading}
-
-${sectionsList}
-
-${gettingStartedHeading}
-
-${gettingStartedList}
-
-${generatingHeading}
-
-Use the MCP tools to:
-
-${toolsList}
-
-${resourcesHeading}
-
-${resourcesList}
-`;
+  const lines = content.split(/\r?\n/);
+  return README_FILES.test(content) || Object.values(MAIN_DOCUMENT_LABELS).some(({ intro: [start, end] }) =>
+    lines.some(line => line.startsWith(start) && line.endsWith(end)));
 }
 
 /**
@@ -295,15 +212,17 @@ function getMainTemplateContent(
   formatStrategy: OutputFormatStrategy
 ): string {
   const date = new Date().toISOString().split('T')[0];
-  const heading = formatStrategy.formatHeading(`${projectName} - Architecture Documentation`, 1);
-  const intro = MAIN_INTRO.join(projectName);
-  const about = `${formatStrategy.formatHeading('About arc42', 2)}
+  const labels = MAIN_DOCUMENT_LABELS[language];
+  const { status, date: dateLabel } = ADR_LABELS[language];
+  const heading = formatStrategy.formatHeading(`${projectName} - ${labels.title}`, 1);
+  const intro = labels.intro.join(projectName);
+  const about = `${formatStrategy.formatHeading(labels.aboutTitle, 2)}
 
-arc42, the template for documentation of software and system architectures, was created by Dr. Gernot Starke and Dr. Peter Hruschka.
+${labels.about}
 
-${formatStrategy.formatBold('Template Reference')}: ${getArc42ReferenceString(language)}
+${formatStrategy.formatBold(labels.templateReference)}: ${getArc42ReferenceString(language)}
 
-© We acknowledge that this document uses material from the arc42 architecture template, https://arc42.org. Created by Dr. Gernot Starke, Dr. Peter Hruschka and contributors.
+© ${labels.acknowledgement}
 `;
   const files = ARC42_SECTIONS.map(section => ({
     title: templateProvider.getSectionMetadata(section, language).title,
@@ -315,10 +234,10 @@ ${formatStrategy.formatBold('Template Reference')}: ${getArc42ReferenceString(la
     return `${heading}
 :version: 1.0.0
 :date: ${date}
-:status: Draft
+:status: ${labels.draft}
 :lang: ${language.toLowerCase()}
 :toc: left
-:toc-title: Table of Contents
+:toc-title: ${labels.contents}
 :toclevels: 2
 :imagesdir: images
 
@@ -331,16 +250,16 @@ ${about}`;
 
   return `${heading}
 
-${formatStrategy.formatBold('Version')}: 1.0.0
-${formatStrategy.formatBold('Date')}: ${date}
-${formatStrategy.formatBold('Status')}: Draft
-${formatStrategy.formatBold('Language')}: ${language}
+${formatStrategy.formatBold(labels.version)}: 1.0.0
+${formatStrategy.formatBold(dateLabel)}: ${date}
+${formatStrategy.formatBold(status)}: ${labels.draft}
+${formatStrategy.formatBold(labels.language)}: ${language}
 
 ${formatStrategy.formatHorizontalRule()}
 
 ${intro}
 
-${formatStrategy.formatHeading('Table of Contents', 2)}
+${formatStrategy.formatHeading(labels.contents, 2)}
 
 ${files.map(({ title, path }, index) => `${index + 1}. ${formatStrategy.formatLink(title, path)}`).join('\n')}
 
