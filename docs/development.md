@@ -24,7 +24,7 @@ If you cloned without `--recurse-submodules`, run `npm run submodule:init`.
 | `npm start -- <project>`      | Run the built server                                                        |
 | `npm test`                    | Run the tests. In a terminal, Vitest keeps running and watches for changes  |
 | `npm test -- --run`           | Run the tests once                                                          |
-| `npm run test:coverage`       | Run the tests with coverage                                                 |
+| `npm run test:coverage -- --run` | Run the tests once with coverage                                         |
 | `npm run show:arc42-version`  | Show the version of the arc42 template                                      |
 | `npm run check:arc42-help`    | Fail if the generated help texts do not match the template                  |
 
