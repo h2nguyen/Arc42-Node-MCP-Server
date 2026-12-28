@@ -5,7 +5,7 @@ All notable changes to the arc42 MCP Server will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [3.1.1] - 2026-12-28
 
 ### Fixed
 - Docker Compose: the service `arc42-node-mcp-server` can create documentation. A volume that belonged to root covered `arc42-docs`. The files are in `./test-project/arc42-docs` now, as with the other services
@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New: setup for Claude Code, the required Node.js version, and a list of error messages with their solutions
 - Corrected: language and format codes in tool calls are case-sensitive, `docker run` needs `-i`, there is no live reload and no ESLint, and the server has nine tools, not six
 - The guide for the MCP Inspector describes version 2
+- The Claude skill 3.1.1 describes the error text for wrong parameters and corrects the setup for Claude Code, Cline, and NVM. It still works with server version 3.0.0 or later
 - The architecture documentation matches the code again, among others the CI pipeline, the Docker image, error handling, the domain model, and the names of files and functions. Its main document includes all sections
 
 ## [3.1.0] - 2026-12-23

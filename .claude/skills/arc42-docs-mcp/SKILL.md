@@ -1,7 +1,7 @@
 ---
 name: arc42-docs
 description: Use this skill when the user asks to "create architecture documentation", "document the architecture", "arc42", "initialize arc42", "update architecture docs", discusses architecture documentation, or wants to document system design decisions, quality requirements, deployment views, building blocks, or any of the 12 arc42 sections. Also use when the user mentions ADRs (Architecture Decision Records) in the context of arc42.
-version: 3.1.0
+version: 3.1.1
 ---
 
 # Arc42 Architecture Documentation Skill
