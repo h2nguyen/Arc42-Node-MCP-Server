@@ -7,7 +7,10 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
-import { arc42InitHandler, arc42InitInputSchema, arc42InitDescription } from '../../tools/arc42-init.js';
+import { SUPPORTED_OUTPUT_FORMAT_CODES } from '../../templates/index.js';
+import { SUPPORTED_LANGUAGE_CODES } from '../../templates/locales/index.js';
+import { MAIN_DOCUMENT_LABELS } from '../../templates/main-document.js';
+import { arc42InitHandler, arc42InitInputSchema, arc42InitDescription, isGeneratedDocument } from '../../tools/arc42-init.js';
 import { createTestContext, isWorkspaceInitialized, VALID_PROJECT_NAMES } from '../fixtures/test-helpers.js';
 import type { ToolContext } from '../../types.js';
 
@@ -289,9 +292,32 @@ describe('arc42-init', () => {
 
         // Assert - README with project name (default format is AsciiDoc)
         const readmeContent = readFileSync(join(context.workspaceRoot, 'README.adoc'), 'utf-8');
-        expect(readmeContent).toContain('test-project');
-        // README should contain standard arc42 structure information
-        expect(readmeContent).toContain('Architecture Documentation');
+        expect(readmeContent).toContain('= test-project - Architektur-Dokumentation');
+        expect(readmeContent).not.toContain('Architecture Documentation');
+      });
+
+      it.each(SUPPORTED_LANGUAGE_CODES.flatMap(language =>
+        SUPPORTED_OUTPUT_FORMAT_CODES.map(format => [language, format] as const)
+      ))('writes README and main document in %s (%s) and recognizes them later', async (language, format) => {
+        await arc42InitHandler({ projectName: 'Shop', language, format }, context);
+        const read = (name: string) =>
+          readFileSync(join(context.workspaceRoot, `${name}${format === 'asciidoc' ? '.adoc' : '.md'}`), 'utf-8');
+        const [readme, main] = [read('README'), read('arc42-documentation')];
+
+        for (const tool of ['arc42-status', 'generate-template', 'update-section', 'edit-section', 'add-decision', 'arc42-check']) {
+          expect(readme).toContain(`\`${tool}\``);
+        }
+        const { title, intro, contents, aboutTitle } = MAIN_DOCUMENT_LABELS[language];
+        for (const text of [` - ${title}`, intro.join('Shop'), contents, aboutTitle]) expect(main).toContain(text);
+        expect(readme).toContain(title);
+        if (language !== 'EN') {
+          expect(readme + main).not.toMatch(/Architecture Documentation|Table of Contents|This (?:document|directory)|About arc42|Getting Started|Draft/);
+        }
+        expect(isGeneratedDocument(readme)).toBe(true);
+        expect(isGeneratedDocument(main)).toBe(true);
+
+        const again = await arc42InitHandler({ projectName: 'Shop', language, format, force: true }, context);
+        expect(again.data.warnings).toBeUndefined();
       });
 
       it.each(['EN', 'DE', 'ES', 'FR', 'IT', 'NL', 'PT', 'RU', 'CZ', 'UKR', 'ZH'])(

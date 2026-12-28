@@ -34,7 +34,7 @@ export function getTemplate(section: Arc42Section): string {
 function getIntroductionAndGoalsTemplate(): string {
   return `# 1. Introductie en Doelen
 
-## Probleemstelling
+## Requirements Overzicht
 
 **Doel**: Beschrijft de essentiële vereisten en drijvende krachten die moeten worden overwogen bij de implementatie van de softwarearchitectuur en ontwikkeling van het systeem.
 
@@ -54,7 +54,7 @@ function getIntroductionAndGoalsTemplate(): string {
 - Functionaliteit 1: [Beschrijving]
 - Functionaliteit 2: [Beschrijving]
 
-## Kwaliteitsdoelen
+## Kwaliteits Doelen
 
 **Doel**: De top 3 tot 5 kwaliteitseisen voor de architectuur, waarvan de vervulling bijzonder belangrijk is voor de belangrijkste stakeholders.
 
@@ -67,16 +67,18 @@ function getIntroductionAndGoalsTemplate(): string {
 | 2 | [bijv. Beveiliging] | [Waarom dit kritiek is] |
 | 3 | [bijv. Onderhoudbaarheid] | [Waarom dit kritiek is] |
 
-## Stakeholders
+## Belanghebbenden
 
 **Doel**: Expliciet overzicht van de stakeholders van het systeem.
 
+Vermeld wat ieder van hen van deze documentatie nodig heeft. Herhaal niet hun eisen aan het systeem.
+
 | Rol/Naam | Contact | Verwachtingen |
 |----------|---------|---------------|
-| Product Owner | [Naam/Email] | [Verwachtingen van de architectuur] |
-| Ontwikkelteam | [Teamnaam] | [Wat ze moeten weten] |
-| Operations | [Team/Persoon] | [Deployment- en operationele zorgen] |
-| Eindgebruikers | [Type] | [Verwachtingen gebruikerservaring] |
+| Product Owner | [Naam/Email] | [bijv. overzicht van vereisten en kwaliteitsdoelen (sectie 1)] |
+| Ontwikkelteam | [Teamnaam] | [bijv. bouwstenen en runtime-scenario's (secties 5 en 6)] |
+| Operations | [Team/Persoon] | [bijv. deployment-weergave en concepten voor monitoring en logging (secties 7 en 8)] |
+| Management | [Naam/Email] | [bijv. redenen voor beslissingen en risico's (secties 9 en 11)] |
 
 ## Succescriteria
 
@@ -89,7 +91,7 @@ function getIntroductionAndGoalsTemplate(): string {
 }
 
 function getArchitectureConstraintsTemplate(): string {
-  return `# 2. Beperkingen
+  return `# 2. Architectuur Beperkingen
 
 ## Technische Beperkingen
 
@@ -150,9 +152,9 @@ function getArchitectureConstraintsTemplate(): string {
 }
 
 function getContextAndScopeTemplate(): string {
-  return `# 3. Scope en Context
+  return `# 3. Context en Systeem Scope
 
-## Zakelijke Context
+## Business Context
 
 **Doel**: Toont de zakelijke omgeving van het systeem en de belangrijkste externe afhankelijkheden.
 
@@ -211,7 +213,7 @@ U kunt gebruiken:
 }
 
 function getSolutionStrategyTemplate(): string {
-  return `# 4. Oplossingsstrategie
+  return `# 4. Oplossing Strategie
 
 **Doel**: Vat de fundamentele beslissingen en oplossingsstrategieën samen die de systeemarchitectuur vormgeven.
 
@@ -272,7 +274,7 @@ Beschrijving:
 }
 
 function getBuildingBlockViewTemplate(): string {
-  return `# 5. Bouwstenenweergave
+  return `# 5. Bouwstenen View
 
 **Doel**: Statische decompositie van het systeem in bouwstenen en hun relaties.
 
@@ -337,7 +339,7 @@ function getBuildingBlockViewTemplate(): string {
 }
 
 function getRuntimeViewTemplate(): string {
-  return `# 6. Runtime-weergave
+  return `# 6. Runtime View
 
 **Doel**: Toont het gedrag en de interactie van bouwstenen tijdens runtime.
 
@@ -409,7 +411,7 @@ sequenceDiagram
 }
 
 function getDeploymentViewTemplate(): string {
-  return `# 7. Deployment-weergave
+  return `# 7. Deployment View
 
 **Doel**: Beschrijft de technische infrastructuur en hoe software wordt gedistribueerd.
 
@@ -618,7 +620,7 @@ function getConceptsTemplate(): string {
 }
 
 function getArchitectureDecisionsTemplate(): string {
-  return `# 9. Architectuurbeslissingen
+  return `# 9. Architectuur Beslissingen
 
 **Doel**: Documenteert belangrijke, kostbare, kritieke of risicovolle architectuurbeslissingen inclusief motivatie.
 
@@ -691,11 +693,11 @@ Risico's:
 }
 
 function getQualityRequirementsTemplate(): string {
-  return `# 10. Kwaliteitseisen
+  return `# 10. Kwaliteits Requirements
 
 **Doel**: Definieert kwaliteitseisen met concrete scenario's.
 
-## Kwaliteitsboom
+## Kwaliteits Boom
 
 ### Top-Level Kwaliteitsdoelen
 
@@ -715,7 +717,7 @@ Kwaliteit
     └── Wijzigbaarheid
 \`\`\`
 
-## Kwaliteitsscenario's
+## Kwaliteits Scenarios
 
 ### Prestatiescenario's
 
@@ -793,7 +795,7 @@ Kwaliteit
 }
 
 function getTechnicalRisksTemplate(): string {
-  return `# 11. Risico's en Technische Schuld
+  return `# 11. Risico's en Technical Debt
 
 **Doel**: Documenteert bekende problemen, risico's en technische schuld.
 
@@ -986,16 +988,16 @@ generate-template(section: "01_introduction_and_goals", language: "NL")
 ## De 12 arc42-Secties
 
 1. **Introductie en Doelen** - Begin hier! Definieer wat u bouwt en waarom.
-2. **Beperkingen** - Wat mag u NIET doen?
-3. **Scope en Context** - Wat is binnen en wat is buiten scope?
-4. **Oplossingsstrategie** - High-level benadering om het probleem op te lossen.
-5. **Bouwstenenweergave** - Statische structuur van uw systeem.
-6. **Runtime-weergave** - Dynamisch gedrag en scenario's.
-7. **Deployment-weergave** - Hoe wordt het gedeployed en beheerd?
+2. **Architectuur Beperkingen** - Wat mag u NIET doen?
+3. **Context en Systeem Scope** - Wat is binnen en wat is buiten scope?
+4. **Oplossing Strategie** - High-level benadering om het probleem op te lossen.
+5. **Bouwstenen View** - Statische structuur van uw systeem.
+6. **Runtime View** - Dynamisch gedrag en scenario's.
+7. **Deployment View** - Hoe wordt het gedeployed en beheerd?
 8. **Cross-cutting Concepten** - Patronen die door het hele systeem worden gebruikt.
-9. **Architectuurbeslissingen** - Belangrijke beslissingen en hun motivatie.
-10. **Kwaliteitseisen** - Concrete kwaliteitsscenario's.
-11. **Risico's en Technische Schuld** - Wat kan er misgaan?
+9. **Architectuur Beslissingen** - Belangrijke beslissingen en hun motivatie.
+10. **Kwaliteits Requirements** - Concrete kwaliteitsscenario's.
+11. **Risico's en Technical Debt** - Wat kan er misgaan?
 12. **Woordenlijst** - Definieer uw termen.
 
 ## Best Practices
@@ -1031,7 +1033,7 @@ generate-template(section: "01_introduction_and_goals", language: "NL")
  */
 export function getReadmeContent(projectName?: string): string {
   const name = projectName || 'Project';
-  return `# ${name} - Architectuur-Documentatie
+  return `# ${name} - Architectuurdocumentatie
 
 Deze directory bevat de architectuurdocumentatie voor ${name}, gebaseerd op het arc42-template.
 
@@ -1045,16 +1047,16 @@ Deze directory bevat de architectuurdocumentatie voor ${name}, gebaseerd op het 
 ## De 12 arc42-Secties
 
 1. **Introductie en Doelen** - Vereisten, kwaliteitsdoelen, stakeholders
-2. **Beperkingen** - Technische en organisatorische beperkingen
-3. **Scope en Context** - Zakelijke en technische context
-4. **Oplossingsstrategie** - Fundamentele beslissingen en strategieën
-5. **Bouwstenenweergave** - Statische decompositie
-6. **Runtime-weergave** - Dynamisch gedrag
-7. **Deployment-weergave** - Infrastructuur en deployment
+2. **Architectuur Beperkingen** - Technische en organisatorische beperkingen
+3. **Context en Systeem Scope** - Zakelijke en technische context
+4. **Oplossing Strategie** - Fundamentele beslissingen en strategieën
+5. **Bouwstenen View** - Statische decompositie
+6. **Runtime View** - Dynamisch gedrag
+7. **Deployment View** - Infrastructuur en deployment
 8. **Cross-cutting Concepten** - Overkoepelende regelingen en benaderingen
-9. **Architectuurbeslissingen** - Belangrijke beslissingen (ADR's)
-10. **Kwaliteitseisen** - Kwaliteitsboom en scenario's
-11. **Risico's en Technische Schuld** - Bekende problemen en risico's
+9. **Architectuur Beslissingen** - Belangrijke beslissingen (ADR's)
+10. **Kwaliteits Requirements** - Kwaliteitsboom en scenario's
+11. **Risico's en Technical Debt** - Bekende problemen en risico's
 12. **Woordenlijst** - Belangrijke termen
 
 ## Aan de Slag
@@ -1067,9 +1069,12 @@ Deze directory bevat de architectuurdocumentatie voor ${name}, gebaseerd op het 
 ## Documentatie Genereren
 
 Gebruik de MCP-tools voor:
+
 - Status controleren: \`arc42-status\`
 - Templates genereren: \`generate-template\`
-- Secties bijwerken: \`update-section\`
+- Secties schrijven en bewerken: \`update-section\`, \`edit-section\`
+- Beslissingen vastleggen: \`add-decision\`
+- Hiaten vinden: \`arc42-check\`
 
 ## Resources
 

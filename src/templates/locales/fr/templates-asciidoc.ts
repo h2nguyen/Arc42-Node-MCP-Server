@@ -75,17 +75,19 @@ function getIntroductionAndGoalsTemplate(): string {
 
 *Objectif* : Identifier toutes les personnes qui doivent connaître l'architecture.
 
+Indiquez ce dont chacune a besoin dans cette documentation. Ne répétez pas ses exigences envers le système.
+
 [options="header",cols="2,2,3"]
 |===
 |Rôle/Nom |Contact |Attentes
-|Product Owner |[Nom/Email] |[Ce qu'il attend de l'architecture]
-|Équipe de développement |[Nom de l'équipe] |[Ce qu'ils doivent savoir]
-|Opérations |[Équipe/Personne] |[Préoccupations de déploiement et d'exploitation]
-|Utilisateurs finaux |[Type] |[Attentes en matière d'expérience utilisateur]
+|Product Owner |[Nom/Email] |[p. ex. aperçu des exigences et objectifs de qualité (section 1)]
+|Équipe de développement |[Nom de l'équipe] |[p. ex. blocs de construction et scénarios d'exécution (sections 5 et 6)]
+|Opérations |[Équipe/Personne] |[p. ex. vue de déploiement et concepts de supervision et de journalisation (sections 7 et 8)]
+|Direction |[Nom/Email] |[p. ex. raisons des décisions et risques (sections 9 et 11)]
 |===
 
 .Informations supplémentaires
-Voir link:https://docs.arc42.org/section-1/[Introduction and Goals] dans la documentation arc42.
+Voir link:https://docs.arc42.org/section-1/[Introduction et Objectifs] dans la documentation arc42.
 `;
 }
 
@@ -122,7 +124,7 @@ function getArchitectureConstraintsTemplate(): string {
 |===
 
 .Informations supplémentaires
-Voir link:https://docs.arc42.org/section-2/[Architecture Constraints] dans la documentation arc42.
+Voir link:https://docs.arc42.org/section-2/[Contraintes d'Architecture] dans la documentation arc42.
 `;
 }
 
@@ -171,7 +173,7 @@ Rel(system, external, "Appelle")
 |===
 
 .Informations supplémentaires
-Voir link:https://docs.arc42.org/section-3/[Context and Scope] dans la documentation arc42.
+Voir link:https://docs.arc42.org/section-3/[Contexte et périmètre] dans la documentation arc42.
 `;
 }
 
@@ -209,7 +211,7 @@ Décrivez la structure de haut niveau :
 |===
 
 .Informations supplémentaires
-Voir link:https://docs.arc42.org/section-4/[Solution Strategy] dans la documentation arc42.
+Voir link:https://docs.arc42.org/section-4/[Stratégie de solution] dans la documentation arc42.
 `;
 }
 
@@ -265,7 +267,7 @@ Rel(api, db, "Lit/Écrit", "SQL")
 |===
 
 .Informations supplémentaires
-Voir link:https://docs.arc42.org/section-5/[Building Block View] dans la documentation arc42.
+Voir link:https://docs.arc42.org/section-5/[Vue en Briques] dans la documentation arc42.
 `;
 }
 
@@ -314,7 +316,7 @@ Web --> Utilisateur: Tableau de bord
 [Décrivez les étapes et les interactions]
 
 .Informations supplémentaires
-Voir link:https://docs.arc42.org/section-6/[Runtime View] dans la documentation arc42.
+Voir link:https://docs.arc42.org/section-6/[Vue Exécution] dans la documentation arc42.
 `;
 }
 
@@ -369,7 +371,7 @@ Deployment_Node(cloud, "Fournisseur Cloud", "AWS/Azure/GCP") {
 |===
 
 .Informations supplémentaires
-Voir link:https://docs.arc42.org/section-7/[Deployment View] dans la documentation arc42.
+Voir link:https://docs.arc42.org/section-7/[Vue Déploiement] dans la documentation arc42.
 `;
 }
 
@@ -438,7 +440,7 @@ Utilisateur "1" -- "*" Commande : passe
 |===
 
 .Informations supplémentaires
-Voir link:https://docs.arc42.org/section-8/[Cross-cutting Concepts] dans la documentation arc42.
+Voir link:https://docs.arc42.org/section-8/[Concepts transversaux] dans la documentation arc42.
 `;
 }
 
@@ -489,7 +491,7 @@ function getArchitectureDecisionsTemplate(): string {
 // Utilisez le même modèle pour les décisions supplémentaires
 
 .Informations supplémentaires
-Voir link:https://docs.arc42.org/section-9/[Architecture Decisions] dans la documentation arc42.
+Voir link:https://docs.arc42.org/section-9/[Décisions d'architecture] dans la documentation arc42.
 `;
 }
 
@@ -548,7 +550,7 @@ function getQualityRequirementsTemplate(): string {
 |===
 
 .Informations supplémentaires
-Voir link:https://docs.arc42.org/section-10/[Quality Requirements] dans la documentation arc42.
+Voir link:https://docs.arc42.org/section-10/[Critères de qualité] dans la documentation arc42.
 `;
 }
 
@@ -583,7 +585,7 @@ function getTechnicalRisksTemplate(): string {
 * [ex. Alertes de surveillance automatisées]
 
 .Informations supplémentaires
-Voir link:https://docs.arc42.org/section-11/[Risks and Technical Debt] dans la documentation arc42.
+Voir link:https://docs.arc42.org/section-11/[Risques et Dettes techniques] dans la documentation arc42.
 `;
 }
 
@@ -621,7 +623,7 @@ function getGlossaryTemplate(): string {
 |===
 
 .Informations supplémentaires
-Voir link:https://docs.arc42.org/section-12/[Glossary] dans la documentation arc42.
+Voir link:https://docs.arc42.org/section-12/[Glossaire] dans la documentation arc42.
 `;
 }
 
@@ -689,16 +691,16 @@ generate-template(section: "01_introduction_and_goals", language: "FR")
 == Les 12 sections arc42
 
 . *Introduction et Objectifs* - Commencez ici ! Définissez ce que vous construisez et pourquoi.
-. *Contraintes d'architecture* - Qu'est-ce que vous n'êtes PAS autorisé à faire ?
+. *Contraintes d'Architecture* - Qu'est-ce que vous n'êtes PAS autorisé à faire ?
 . *Contexte et périmètre* - Qu'est-ce qui est inclus et qu'est-ce qui est exclu ?
 . *Stratégie de solution* - Approche de haut niveau pour résoudre le problème.
-. *Vue en briques* - Structure statique de votre système.
-. *Vue exécution* - Comportement dynamique et scénarios.
-. *Vue déploiement* - Comment est-il déployé et exploité ?
+. *Vue en Briques* - Structure statique de votre système.
+. *Vue Exécution* - Comportement dynamique et scénarios.
+. *Vue Déploiement* - Comment est-il déployé et exploité ?
 . *Concepts transversaux* - Modèles utilisés dans tout le système.
 . *Décisions d'architecture* - Décisions importantes et leur justification.
 . *Critères de qualité* - Scénarios de qualité concrets.
-. *Risques et dettes techniques* - Qu'est-ce qui pourrait mal tourner ?
+. *Risques et Dettes techniques* - Qu'est-ce qui pourrait mal tourner ?
 . *Glossaire* - Définissez vos termes.
 
 == Bonnes pratiques
@@ -748,16 +750,16 @@ Ce répertoire contient la documentation d'architecture pour ${name}, suivant le
 == Les 12 sections arc42
 
 . *Introduction et Objectifs* - Spécifications, objectifs de qualité, parties prenantes
-. *Contraintes d'architecture* - Contraintes techniques et organisationnelles
+. *Contraintes d'Architecture* - Contraintes techniques et organisationnelles
 . *Contexte et périmètre* - Contexte métier et technique
 . *Stratégie de solution* - Décisions et stratégies fondamentales
-. *Vue en briques* - Décomposition statique
-. *Vue exécution* - Comportement dynamique
-. *Vue déploiement* - Infrastructure et déploiement
+. *Vue en Briques* - Décomposition statique
+. *Vue Exécution* - Comportement dynamique
+. *Vue Déploiement* - Infrastructure et déploiement
 . *Concepts transversaux* - Réglementations et approches globales
 . *Décisions d'architecture* - Décisions importantes (ADR)
-. *Critères de qualité* - Arbre de qualité et scénarios
-. *Risques et dettes techniques* - Problèmes et risques connus
+. *Critères de qualité* - Vue d'ensemble et scénarios
+. *Risques et Dettes techniques* - Problèmes et risques connus
 . *Glossaire* - Termes importants
 
 == Pour commencer
@@ -773,7 +775,9 @@ Utilisez les outils MCP pour :
 
 * Vérifier le statut : \`arc42-status\`
 * Générer des modèles : \`generate-template\`
-* Mettre à jour les sections : \`update-section\`
+* Rédiger et modifier les sections : \`update-section\`, \`edit-section\`
+* Consigner les décisions : \`add-decision\`
+* Trouver les lacunes : \`arc42-check\`
 
 == Ressources
 

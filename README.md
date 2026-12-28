@@ -38,7 +38,7 @@ The documentation consists of AsciiDoc or Markdown files in your project, so you
 8. **Cross-cutting Concepts** - Overall regulations and approaches
 9. **Architecture Decisions** - Important decisions (ADRs)
 10. **Quality Requirements** - Quality requirements and scenarios
-11. **Risks and Technical Debt** - Known problems and risks
+11. **Risks and Technical Debts** - Known problems and risks
 12. **Glossary** - Important terms
 
 ## 🚀 Quick Start

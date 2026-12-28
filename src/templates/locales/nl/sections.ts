@@ -15,16 +15,16 @@ import type { Arc42Section } from '../../../types.js';
  */
 export const SECTION_TITLES: Record<Arc42Section, string> = {
   '01_introduction_and_goals': 'Introductie en Doelen',
-  '02_architecture_constraints': 'Beperkingen',
-  '03_context_and_scope': 'Scope en Context',
-  '04_solution_strategy': 'Oplossingsstrategie',
-  '05_building_block_view': 'Bouwstenenweergave',
-  '06_runtime_view': 'Runtime-weergave',
-  '07_deployment_view': 'Deployment-weergave',
+  '02_architecture_constraints': 'Architectuur Beperkingen',
+  '03_context_and_scope': 'Context en Systeem Scope',
+  '04_solution_strategy': 'Oplossing Strategie',
+  '05_building_block_view': 'Bouwstenen View',
+  '06_runtime_view': 'Runtime View',
+  '07_deployment_view': 'Deployment View',
   '08_concepts': 'Cross-cutting Concepten',
-  '09_architecture_decisions': 'Architectuurbeslissingen',
-  '10_quality_requirements': 'Kwaliteitseisen',
-  '11_technical_risks': "Risico's en Technische Schuld",
+  '09_architecture_decisions': 'Architectuur Beslissingen',
+  '10_quality_requirements': 'Kwaliteits Requirements',
+  '11_technical_risks': "Risico's en Technical Debt",
   '12_glossary': 'Woordenlijst'
 };
 

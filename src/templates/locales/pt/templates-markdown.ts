@@ -67,16 +67,18 @@ function getIntroductionAndGoalsTemplate(): string {
 | 2 | [ex: Segurança] | [Por que isto é crítico] |
 | 3 | [ex: Manutenibilidade] | [Por que isto é crítico] |
 
-## Stakeholders
+## Partes Interessadas
 
 **Propósito**: Visão geral explícita dos stakeholders do sistema.
 
+Indique o que cada um precisa desta documentação. Não repita os requisitos deles para o sistema.
+
 | Papel/Nome | Contato | Expectativas |
 |------------|---------|--------------|
-| Product Owner | [Nome/Email] | [Expectativas sobre a arquitetura] |
-| Equipe de Desenvolvimento | [Nome da equipe] | [O que precisam saber] |
-| Operações | [Equipe/Pessoa] | [Preocupações de deployment e operação] |
-| Usuários Finais | [Tipo] | [Expectativas de experiência do usuário] |
+| Product Owner | [Nome/Email] | [p. ex., visão geral dos requisitos e objetivos de qualidade (seção 1)] |
+| Equipe de Desenvolvimento | [Nome da equipe] | [p. ex., building blocks e cenários de runtime (seções 5 e 6)] |
+| Operações | [Equipe/Pessoa] | [p. ex., visão de implantação e conceitos de monitoramento e logging (seções 7 e 8)] |
+| Gestão | [Nome/Email] | [p. ex., motivos das decisões e riscos (seções 9 e 11)] |
 
 ## Critérios de Sucesso
 
@@ -89,7 +91,7 @@ function getIntroductionAndGoalsTemplate(): string {
 }
 
 function getArchitectureConstraintsTemplate(): string {
-  return `# 2. Restrições da Arquitetura
+  return `# 2. Restrições Arquiteturais
 
 ## Restrições Técnicas
 
@@ -152,7 +154,7 @@ function getArchitectureConstraintsTemplate(): string {
 function getContextAndScopeTemplate(): string {
   return `# 3. Contexto e Escopo
 
-## Contexto de Negócio
+## Contexto Negocial
 
 **Propósito**: Mostra o ambiente de negócio do sistema e as principais dependências externas.
 
@@ -272,7 +274,7 @@ Descrição:
 }
 
 function getBuildingBlockViewTemplate(): string {
-  return `# 5. Visão de Building Blocks
+  return `# 5. Visão de Blocos de Construção
 
 **Propósito**: Decomposição estática do sistema em building blocks e suas relações.
 
@@ -337,7 +339,7 @@ function getBuildingBlockViewTemplate(): string {
 }
 
 function getRuntimeViewTemplate(): string {
-  return `# 6. Visão de Runtime
+  return `# 6. Visão de Tempo de Execução
 
 **Propósito**: Mostra o comportamento e interação dos building blocks em tempo de execução.
 
@@ -618,7 +620,7 @@ function getConceptsTemplate(): string {
 }
 
 function getArchitectureDecisionsTemplate(): string {
-  return `# 9. Decisões de Arquitetura
+  return `# 9. Decisões Arquiteturais
 
 **Propósito**: Documenta decisões arquiteturais importantes, custosas, críticas ou arriscadas, incluindo justificativas.
 
@@ -691,11 +693,11 @@ Riscos:
 }
 
 function getQualityRequirementsTemplate(): string {
-  return `# 10. Requisitos de Qualidade
+  return `# 10. Requisitos de qualidade
 
 **Propósito**: Define requisitos de qualidade com cenários concretos.
 
-## Árvore de Qualidade
+## Árvore de qualidade
 
 ### Objetivos de Qualidade de Alto Nível
 
@@ -793,7 +795,7 @@ Qualidade
 }
 
 function getTechnicalRisksTemplate(): string {
-  return `# 11. Riscos e Dívida Técnica
+  return `# 11. Riscos e Débitos Técnicos
 
 **Propósito**: Documenta problemas conhecidos, riscos e dívida técnica.
 
@@ -986,16 +988,16 @@ generate-template(section: "01_introduction_and_goals", language: "PT")
 ## As 12 Seções arc42
 
 1. **Introdução e Objetivos** - Comece aqui! Defina o que você está construindo e por quê.
-2. **Restrições da Arquitetura** - O que você NÃO pode fazer?
+2. **Restrições Arquiteturais** - O que você NÃO pode fazer?
 3. **Contexto e Escopo** - O que está dentro e o que está fora?
 4. **Estratégia de Solução** - Abordagem de alto nível para resolver o problema.
-5. **Visão de Building Blocks** - Estrutura estática do seu sistema.
-6. **Visão de Runtime** - Comportamento dinâmico e cenários.
+5. **Visão de Blocos de Construção** - Estrutura estática do seu sistema.
+6. **Visão de Tempo de Execução** - Comportamento dinâmico e cenários.
 7. **Visão de Implantação** - Como é implantado e operado?
 8. **Conceitos Transversais** - Padrões usados em todo o sistema.
-9. **Decisões de Arquitetura** - Decisões importantes e suas justificativas.
-10. **Requisitos de Qualidade** - Cenários concretos de qualidade.
-11. **Riscos e Dívida Técnica** - O que pode dar errado?
+9. **Decisões Arquiteturais** - Decisões importantes e suas justificativas.
+10. **Requisitos de qualidade** - Cenários concretos de qualidade.
+11. **Riscos e Débitos Técnicos** - O que pode dar errado?
 12. **Glossário** - Defina seus termos.
 
 ## Melhores Práticas
@@ -1045,16 +1047,16 @@ Este diretório contém a documentação de arquitetura para ${name}, baseada no
 ## As 12 Seções arc42
 
 1. **Introdução e Objetivos** - Requisitos, objetivos de qualidade, stakeholders
-2. **Restrições da Arquitetura** - Restrições técnicas e organizacionais
+2. **Restrições Arquiteturais** - Restrições técnicas e organizacionais
 3. **Contexto e Escopo** - Contexto de negócio e técnico
 4. **Estratégia de Solução** - Decisões e estratégias fundamentais
-5. **Visão de Building Blocks** - Decomposição estática
-6. **Visão de Runtime** - Comportamento dinâmico
+5. **Visão de Blocos de Construção** - Decomposição estática
+6. **Visão de Tempo de Execução** - Comportamento dinâmico
 7. **Visão de Implantação** - Infraestrutura e deployment
 8. **Conceitos Transversais** - Regras e abordagens transversais
-9. **Decisões de Arquitetura** - Decisões importantes (ADRs)
-10. **Requisitos de Qualidade** - Árvore de qualidade e cenários
-11. **Riscos e Dívida Técnica** - Problemas conhecidos e riscos
+9. **Decisões Arquiteturais** - Decisões importantes (ADRs)
+10. **Requisitos de qualidade** - Árvore de qualidade e cenários
+11. **Riscos e Débitos Técnicos** - Problemas conhecidos e riscos
 12. **Glossário** - Termos importantes
 
 ## Começando
@@ -1067,9 +1069,12 @@ Este diretório contém a documentação de arquitetura para ${name}, baseada no
 ## Gerando Documentação
 
 Use as ferramentas MCP para:
+
 - Verificar status: \`arc42-status\`
 - Gerar templates: \`generate-template\`
-- Atualizar seções: \`update-section\`
+- Escrever e editar seções: \`update-section\`, \`edit-section\`
+- Registrar decisões: \`add-decision\`
+- Encontrar lacunas: \`arc42-check\`
 
 ## Recursos
 

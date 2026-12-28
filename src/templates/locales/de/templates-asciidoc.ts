@@ -79,13 +79,15 @@ Gemeint sind hier wirklich Qualitätsziele, die nicht unbedingt mit den Zielen d
 
 *Inhalt*: Expliziter Überblick über die Stakeholder des Systems - über alle Personen, Rollen oder Organisationen -, die die Architektur kennen sollten oder von der Architektur überzeugt werden müssen, mit der Architektur oder dem Code arbeiten, die Dokumentation der Architektur für ihre eigene Arbeit benötigen, oder Entscheidungen über das System und dessen Entwicklung treffen.
 
+Nennen Sie, was sie jeweils von dieser Dokumentation brauchen. Wiederholen Sie nicht ihre Anforderungen an das System.
+
 [options="header",cols="1,1,2"]
 |===
 |Rolle |Kontakt |Erwartungshaltung
-|Product Owner |[Name/Email] |[Was sie von der Architektur erwarten]
-|Entwicklungsteam |[Teamname] |[Was sie wissen müssen]
-|Betrieb |[Team/Person] |[Deployment- und Betriebsbelange]
-|Endbenutzer |[Typ] |[User-Experience-Erwartungen]
+|Product Owner |[Name/Email] |[z. B. Aufgabenstellung und Qualitätsziele (Abschnitt 1)]
+|Entwicklungsteam |[Teamname] |[z. B. Bausteine und Laufzeitszenarien (Abschnitte 5 und 6)]
+|Betrieb |[Team/Person] |[z. B. Verteilungssicht sowie Konzepte für Monitoring und Logging (Abschnitte 7 und 8)]
+|Management |[Name/Email] |[z. B. Gründe für Entscheidungen sowie Risiken (Abschnitte 9 und 11)]
 |===
 
 .Weiterführende Informationen
@@ -806,7 +808,7 @@ Dieses Verzeichnis enthält die Architekturdokumentation für ${name}, basierend
 . *Verteilungssicht* - Infrastruktur und Deployment
 . *Querschnittliche Konzepte* - Übergreifende Regelungen und Ansätze
 . *Architekturentscheidungen* - Wichtige Entscheidungen (ADRs)
-. *Qualitätsanforderungen* - Qualitätsbaum und Szenarien
+. *Qualitätsanforderungen* - Übersicht und Szenarien
 . *Risiken und technische Schulden* - Bekannte Probleme und Risiken
 . *Glossar* - Wichtige Begriffe
 
@@ -823,7 +825,9 @@ Verwenden Sie die MCP-Tools für:
 
 * Status prüfen: \`arc42-status\`
 * Templates generieren: \`generate-template\`
-* Abschnitte aktualisieren: \`update-section\`
+* Abschnitte schreiben und bearbeiten: \`update-section\`, \`edit-section\`
+* Entscheidungen festhalten: \`add-decision\`
+* Lücken finden: \`arc42-check\`
 
 == Ressourcen
 

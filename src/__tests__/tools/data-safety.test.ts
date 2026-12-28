@@ -266,6 +266,16 @@ describe('data safety', () => {
       const result = await updateSectionHandler({ section: GOALS, content: '# Goals\n\nShort.' }, context);
       expect(result.data.backupPath).toBeUndefined();
     });
+
+    it('knows the stubs that earlier versions created with other titles', async () => {
+      const current = readFileSync(sectionPath('11_technical_risks'), 'utf-8');
+      const previous = current.replace('# Risks and Technical Debts\n', '# Risks and Technical Debt\n');
+      expect(previous).not.toBe(current);
+      writeFileSync(sectionPath('11_technical_risks'), previous);
+
+      const result = await updateSectionHandler({ section: '11_technical_risks', content: '# Risks\n\nNone.' }, context);
+      expect(result.data.backupPath).toBeUndefined();
+    });
   });
 
   describe('re-initialization with force', () => {

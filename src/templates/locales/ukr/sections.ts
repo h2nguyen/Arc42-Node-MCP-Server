@@ -6,17 +6,17 @@
 import type { Arc42Section } from '../../../types.js';
 
 export const SECTION_TITLES: Record<Arc42Section, string> = {
-  '01_introduction_and_goals': 'Вступ та цілі',
-  '02_architecture_constraints': 'Обмеження архітектури',
-  '03_context_and_scope': 'Контекст та обсяг',
+  '01_introduction_and_goals': 'Вступ і цілі',
+  '02_architecture_constraints': 'Архітектурні обмеження',
+  '03_context_and_scope': 'Область дії системи та її контекст',
   '04_solution_strategy': 'Стратегія рішення',
-  '05_building_block_view': 'Вигляд будівельних блоків',
-  '06_runtime_view': 'Вигляд часу виконання',
-  '07_deployment_view': 'Вигляд розгортання',
+  '05_building_block_view': 'Представлення будівельного блоку',
+  '06_runtime_view': 'Рантайм представлення',
+  '07_deployment_view': 'Представлення розгортання',
   '08_concepts': 'Наскрізні концепції',
   '09_architecture_decisions': 'Архітектурні рішення',
   '10_quality_requirements': 'Вимоги до якості',
-  '11_technical_risks': 'Ризики та технічний борг',
+  '11_technical_risks': 'Ризики та технічні борги',
   '12_glossary': 'Глосарій'
 };
 

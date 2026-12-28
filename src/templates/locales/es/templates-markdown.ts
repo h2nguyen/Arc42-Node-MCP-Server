@@ -67,16 +67,18 @@ function getIntroductionAndGoalsTemplate(): string {
 | 2 | [ej. Seguridad] | [Por qué es crítico] |
 | 3 | [ej. Mantenibilidad] | [Por qué es crítico] |
 
-## Partes Interesadas (Stakeholders)
+## Partes interesadas (Stakeholders)
 
 **Propósito**: Vista detallada de las partes interesadas del sistema.
 
+Indique qué necesita cada una de ellas de esta documentación. No repita sus requisitos para el sistema.
+
 | Rol/Nombre | Contacto | Expectativas |
 |------------|----------|--------------|
-| Product Owner | [Nombre/Email] | [Expectativas respecto a la arquitectura] |
-| Equipo de Desarrollo | [Nombre del equipo] | [Qué necesitan saber] |
-| Operaciones | [Equipo/Persona] | [Aspectos de despliegue y operación] |
-| Usuarios Finales | [Tipo] | [Expectativas de experiencia de usuario] |
+| Product Owner | [Nombre/Email] | [p. ej., resumen de requisitos y metas de calidad (sección 1)] |
+| Equipo de Desarrollo | [Nombre del equipo] | [p. ej., bloques y escenarios de ejecución (secciones 5 y 6)] |
+| Operaciones | [Equipo/Persona] | [p. ej., vista de despliegue y conceptos de monitorización y logging (secciones 7 y 8)] |
+| Dirección | [Nombre/Email] | [p. ej., motivos de las decisiones y riesgos (secciones 9 y 11)] |
 
 ## Criterios de Éxito
 
@@ -211,7 +213,7 @@ Puede usar:
 }
 
 function getSolutionStrategyTemplate(): string {
-  return `# 4. Estrategia de Solución
+  return `# 4. Estrategia de solución
 
 **Propósito**: Resume las decisiones fundamentales y estrategias de solución que dan forma a la arquitectura del sistema.
 
@@ -491,7 +493,7 @@ function getDeploymentViewTemplate(): string {
 }
 
 function getConceptsTemplate(): string {
-  return `# 8. Conceptos Transversales
+  return `# 8. Conceptos Transversales (Cross-cutting)
 
 **Propósito**: Regulaciones y soluciones generales que son relevantes en múltiples partes del sistema.
 
@@ -715,7 +717,7 @@ Calidad
     └── Modificabilidad
 \`\`\`
 
-## Escenarios de Calidad
+## Escenarios de calidad
 
 ### Escenarios de Rendimiento
 
@@ -793,7 +795,7 @@ Calidad
 }
 
 function getTechnicalRisksTemplate(): string {
-  return `# 11. Riesgos y Deuda Técnica
+  return `# 11. Riesgos y deuda técnica
 
 **Propósito**: Documenta problemas conocidos, riesgos y deuda técnica.
 
@@ -988,14 +990,14 @@ generate-template(section: "01_introduction_and_goals", language: "ES")
 1. **Introducción y Metas** - ¡Comience aquí! Defina qué está construyendo y por qué.
 2. **Restricciones de la Arquitectura** - ¿Qué NO puede hacer?
 3. **Alcance y Contexto del Sistema** - ¿Qué está dentro y qué está fuera?
-4. **Estrategia de Solución** - Enfoque de alto nivel para resolver el problema.
+4. **Estrategia de solución** - Enfoque de alto nivel para resolver el problema.
 5. **Vista de Bloques** - Estructura estática de su sistema.
 6. **Vista de Ejecución** - Comportamiento dinámico y escenarios.
 7. **Vista de Despliegue** - ¿Cómo se despliega y opera?
-8. **Conceptos Transversales** - Patrones utilizados en todo el sistema.
+8. **Conceptos Transversales (Cross-cutting)** - Patrones utilizados en todo el sistema.
 9. **Decisiones de Diseño** - Decisiones importantes y su justificación.
 10. **Requerimientos de Calidad** - Escenarios concretos de calidad.
-11. **Riesgos y Deuda Técnica** - ¿Qué podría salir mal?
+11. **Riesgos y deuda técnica** - ¿Qué podría salir mal?
 12. **Glosario** - Defina sus términos.
 
 ## Mejores Prácticas
@@ -1047,14 +1049,14 @@ Este directorio contiene la documentación de arquitectura para ${name}, basada 
 1. **Introducción y Metas** - Requerimientos, metas de calidad, partes interesadas
 2. **Restricciones de la Arquitectura** - Restricciones técnicas y organizacionales
 3. **Alcance y Contexto del Sistema** - Contexto de negocio y técnico
-4. **Estrategia de Solución** - Decisiones y estrategias fundamentales
+4. **Estrategia de solución** - Decisiones y estrategias fundamentales
 5. **Vista de Bloques** - Descomposición estática
 6. **Vista de Ejecución** - Comportamiento dinámico
 7. **Vista de Despliegue** - Infraestructura y despliegue
-8. **Conceptos Transversales** - Regulaciones y enfoques generales
+8. **Conceptos Transversales (Cross-cutting)** - Regulaciones y enfoques generales
 9. **Decisiones de Diseño** - Decisiones importantes (ADRs)
 10. **Requerimientos de Calidad** - Árbol de calidad y escenarios
-11. **Riesgos y Deuda Técnica** - Problemas conocidos y riesgos
+11. **Riesgos y deuda técnica** - Problemas conocidos y riesgos
 12. **Glosario** - Términos importantes
 
 ## Primeros Pasos
@@ -1067,9 +1069,12 @@ Este directorio contiene la documentación de arquitectura para ${name}, basada 
 ## Generar Documentación
 
 Use las herramientas MCP para:
+
 - Verificar estado: \`arc42-status\`
 - Generar plantillas: \`generate-template\`
-- Actualizar secciones: \`update-section\`
+- Escribir y editar secciones: \`update-section\`, \`edit-section\`
+- Registrar decisiones: \`add-decision\`
+- Encontrar lagunas: \`arc42-check\`
 
 ## Recursos
 

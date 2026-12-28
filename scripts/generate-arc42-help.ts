@@ -6,7 +6,7 @@
  * template versions are generated into src/templates/arc42-help/.
  *
  * Usage:
- *   npm run generate:arc42-help # write the files
+ *   npm run generate:arc42-help # write the files and name the languages that changed
  *   npm run check:arc42-help    # fail if they are outdated
  */
 
@@ -118,11 +118,11 @@ if (!existsSync(join(TEMPLATE, 'EN/version.properties'))) {
 }
 
 const files = generate();
+const outdated = [...files].filter(([name, content]) => {
+  const path = join(OUTPUT, name);
+  return !existsSync(path) || readFileSync(path, 'utf-8') !== content;
+});
 if (process.argv.includes('--check')) {
-  const outdated = [...files].filter(([name, content]) => {
-    const path = join(OUTPUT, name);
-    return !existsSync(path) || readFileSync(path, 'utf-8') !== content;
-  });
   if (outdated.length > 0) {
     console.error(`Outdated: ${outdated.map(([name]) => name).join(', ')}. Run: npm run generate:arc42-help`);
     process.exit(1);
@@ -132,4 +132,8 @@ if (process.argv.includes('--check')) {
   mkdirSync(OUTPUT, { recursive: true });
   for (const [name, content] of files) writeFileSync(join(OUTPUT, name), content);
   console.log(`Wrote ${files.size} files to src/templates/arc42-help`);
+  const languages = outdated.map(([name]) => name).filter(name => name !== 'version.ts');
+  console.log(languages.length === 0
+    ? 'No language changed'
+    : `Changed: ${languages.map(name => name.replace('.ts', '').toUpperCase()).join(', ')}. Run the tests: they show every title that differs from ours`);
 }

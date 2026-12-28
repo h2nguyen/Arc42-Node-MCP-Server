@@ -21,10 +21,10 @@ export const SECTION_TITLES: Record<Arc42Section, string> = {
   '05_building_block_view': 'Vista de Bloques',
   '06_runtime_view': 'Vista de Ejecución',
   '07_deployment_view': 'Vista de Despliegue',
-  '08_concepts': 'Conceptos Transversales',
+  '08_concepts': 'Conceptos Transversales (Cross-cutting)',
   '09_architecture_decisions': 'Decisiones de Diseño',
   '10_quality_requirements': 'Requerimientos de Calidad',
-  '11_technical_risks': 'Riesgos y Deuda Técnica',
+  '11_technical_risks': 'Riesgos y deuda técnica',
   '12_glossary': 'Glosario'
 };
 

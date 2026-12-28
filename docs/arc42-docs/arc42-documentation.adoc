@@ -1,5 +1,5 @@
 = Arc42 MCP Server - Architecture Documentation
-:version: 3.1.1
+:version: 3.1.2
 :date: 2026-12-28
 :status: Draft
 :lang: en

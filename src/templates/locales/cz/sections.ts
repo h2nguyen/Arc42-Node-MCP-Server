@@ -7,17 +7,17 @@ import type { Arc42Section } from '../../../types.js';
 
 export const SECTION_TITLES: Record<Arc42Section, string> = {
   '01_introduction_and_goals': 'Úvod a cíle',
-  '02_architecture_constraints': 'Omezení architektury',
-  '03_context_and_scope': 'Kontext a rozsah',
+  '02_architecture_constraints': 'Omezení na realizaci systému',
+  '03_context_and_scope': 'Vymezení a rozsah systému',
   '04_solution_strategy': 'Strategie řešení',
-  '05_building_block_view': 'Pohled stavebních bloků',
-  '06_runtime_view': 'Pohled běhu',
-  '07_deployment_view': 'Pohled nasazení',
-  '08_concepts': 'Průřezové koncepty',
-  '09_architecture_decisions': 'Architektonická rozhodnutí',
+  '05_building_block_view': 'Perspektiva stavebních bloků',
+  '06_runtime_view': 'Perspektiva chování za běhu (runtime)',
+  '07_deployment_view': 'Perspektiva nasazení softwaru (deployment)',
+  '08_concepts': 'Průřezové (cross-cutting) koncepty',
+  '09_architecture_decisions': 'Rozhodnutí o architektuře',
   '10_quality_requirements': 'Požadavky na kvalitu',
-  '11_technical_risks': 'Rizika a technický dluh',
-  '12_glossary': 'Slovník'
+  '11_technical_risks': 'Rizika a technické dluhy',
+  '12_glossary': 'Slovník pojmů'
 };
 
 export const SECTION_DESCRIPTIONS: Record<Arc42Section, string> = {

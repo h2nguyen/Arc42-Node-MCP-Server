@@ -15,16 +15,16 @@ import type { Arc42Section } from '../../../types.js';
  */
 export const SECTION_TITLES: Record<Arc42Section, string> = {
   '01_introduction_and_goals': 'Introdução e Objetivos',
-  '02_architecture_constraints': 'Restrições da Arquitetura',
+  '02_architecture_constraints': 'Restrições Arquiteturais',
   '03_context_and_scope': 'Contexto e Escopo',
   '04_solution_strategy': 'Estratégia de Solução',
-  '05_building_block_view': 'Visão de Building Blocks',
-  '06_runtime_view': 'Visão de Runtime',
+  '05_building_block_view': 'Visão de Blocos de Construção',
+  '06_runtime_view': 'Visão de Tempo de Execução',
   '07_deployment_view': 'Visão de Implantação',
   '08_concepts': 'Conceitos Transversais',
-  '09_architecture_decisions': 'Decisões de Arquitetura',
-  '10_quality_requirements': 'Requisitos de Qualidade',
-  '11_technical_risks': 'Riscos e Dívida Técnica',
+  '09_architecture_decisions': 'Decisões Arquiteturais',
+  '10_quality_requirements': 'Requisitos de qualidade',
+  '11_technical_risks': 'Riscos e Débitos Técnicos',
   '12_glossary': 'Glossário'
 };
 

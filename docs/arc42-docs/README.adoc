@@ -14,7 +14,7 @@ This directory contains the architecture documentation for Arc42 MCP Server, fol
 . link:sections/08_concepts.adoc[*Cross-cutting Concepts*] - Overall regulations and approaches
 . link:sections/09_architecture_decisions.adoc[*Architecture Decisions*] - Important decisions (ADRs)
 . link:sections/10_quality_requirements.adoc[*Quality Requirements*] - Quality requirements and scenarios
-. link:sections/11_technical_risks.adoc[*Risks and Technical Debt*] - Known problems and risks
+. link:sections/11_technical_risks.adoc[*Risks and Technical Debts*] - Known problems and risks
 . link:sections/12_glossary.adoc[*Glossary*] - Important terms
 
 == Structure

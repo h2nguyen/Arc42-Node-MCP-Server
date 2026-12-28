@@ -71,12 +71,14 @@ function getIntroductionAndGoalsTemplate(): string {
 
 **Purpose**: Identify everyone who should know about the architecture.
 
+State what each of them needs from this documentation. Do not repeat their requirements for the system.
+
 | Role/Name | Contact | Expectations |
 |-----------|---------|--------------|
-| Product Owner | [Name/Email] | [What they expect from the architecture] |
-| Development Team | [Team name] | [What they need to know] |
-| Operations | [Team/Person] | [Deployment and operations concerns] |
-| End Users | [Type] | [User experience expectations] |
+| Product Owner | [Name/Email] | [e.g. requirements overview and quality goals (section 1)] |
+| Development Team | [Team name] | [e.g. building blocks and runtime scenarios (sections 5 and 6)] |
+| Operations | [Team/Person] | [e.g. deployment view, and concepts for monitoring and logging (sections 7 and 8)] |
+| Management | [Name/Email] | [e.g. reasons for decisions, and risks (sections 9 and 11)] |
 
 ## Success Criteria
 
@@ -793,7 +795,7 @@ Quality
 }
 
 function getTechnicalRisksTemplate(): string {
-  return `# 11. Risks and Technical Debt
+  return `# 11. Risks and Technical Debts
 
 **Purpose**: Document known problems, risks, and technical debt.
 
@@ -995,7 +997,7 @@ generate-template(section: "01_introduction_and_goals", language: "EN")
 8. **Cross-cutting Concepts** - Patterns used across the system.
 9. **Architecture Decisions** - Important decisions and their rationale.
 10. **Quality Requirements** - Concrete quality scenarios.
-11. **Risks and Technical Debt** - What could go wrong?
+11. **Risks and Technical Debts** - What could go wrong?
 12. **Glossary** - Define your terms.
 
 ## Best Practices
@@ -1053,8 +1055,8 @@ This directory contains the architecture documentation for ${name}, following th
 7. **Deployment View** - Infrastructure and deployment
 8. **Cross-cutting Concepts** - Overall regulations and approaches
 9. **Architecture Decisions** - Important decisions (ADRs)
-10. **Quality Requirements** - Quality tree and scenarios
-11. **Risks and Technical Debt** - Known problems and risks
+10. **Quality Requirements** - Overview and scenarios
+11. **Risks and Technical Debts** - Known problems and risks
 12. **Glossary** - Important terms
 
 ## Getting Started
@@ -1067,9 +1069,12 @@ This directory contains the architecture documentation for ${name}, following th
 ## Generating Documentation
 
 Use the MCP tools to:
+
 - Check status: \`arc42-status\`
 - Generate templates: \`generate-template\`
-- Update sections: \`update-section\`
+- Write and edit sections: \`update-section\`, \`edit-section\`
+- Record decisions: \`add-decision\`
+- Find gaps: \`arc42-check\`
 
 ## Resources
 

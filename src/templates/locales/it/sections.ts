@@ -14,17 +14,17 @@ import type { Arc42Section } from '../../../types.js';
  * Based on vendor/arc42-template/IT/
  */
 export const SECTION_TITLES: Record<Arc42Section, string> = {
-  '01_introduction_and_goals': 'Introduzione e Obiettivi',
-  '02_architecture_constraints': 'Vincoli dell\'Architettura',
-  '03_context_and_scope': 'Contesto e Ambito',
-  '04_solution_strategy': 'Strategia di Soluzione',
-  '05_building_block_view': 'Vista dei Building Block',
-  '06_runtime_view': 'Vista Runtime',
-  '07_deployment_view': 'Vista di Deployment',
-  '08_concepts': 'Concetti Trasversali',
-  '09_architecture_decisions': 'Decisioni Architetturali',
-  '10_quality_requirements': 'Requisiti di Qualita',
-  '11_technical_risks': 'Rischi e Debito Tecnico',
+  '01_introduction_and_goals': 'Introduzione e obiettivi',
+  '02_architecture_constraints': 'Vincoli di architettura',
+  '03_context_and_scope': 'Ambito e contesto del sistema',
+  '04_solution_strategy': 'Strategia della soluzione',
+  '05_building_block_view': 'Building Block View',
+  '06_runtime_view': 'Runtime View',
+  '07_deployment_view': 'Deployment View',
+  '08_concepts': 'Concetti trasversali',
+  '09_architecture_decisions': 'Decisioni di progettazione',
+  '10_quality_requirements': 'Requisiti di Qualità',
+  '11_technical_risks': 'Rischi e debiti tecnici',
   '12_glossary': 'Glossario'
 };
 

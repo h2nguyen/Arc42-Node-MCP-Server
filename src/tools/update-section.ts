@@ -5,11 +5,11 @@ import { analyzeSection } from '../section-reference.js';
 import { countWords, getErrorMessage, type Arc42Section, type ToolContext, type ToolResponse } from '../types.js';
 import {
   backupSection,
+  isSectionStub,
   openWorkspace,
   readSectionForWriting,
   revisionOf,
   sectionFileForWriting,
-  sectionStub,
   sectionWarnings,
   withSectionLock,
   writeSection,
@@ -134,7 +134,7 @@ export async function updateSectionHandler(
         next = existing.includes('\r\n') ? joined.replace(/\r?\n/g, '\r\n') : joined;
       } else if (
         existing !== undefined && existing !== content && expectedRevision === undefined &&
-        existing !== sectionStub(section, workspace.config.language, file.format)
+        !isSectionStub(existing, section, file.format)
       ) {
         backupPath = await backupSection(workspace, section, file);
       }

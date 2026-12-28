@@ -75,13 +75,15 @@ function getIntroductionAndGoalsTemplate(): string {
 
 *Doel*: Identificeer alle personen die van de architectuur op de hoogte moeten zijn.
 
+Vermeld wat ieder van hen van deze documentatie nodig heeft. Herhaal niet hun eisen aan het systeem.
+
 [options="header",cols="2,2,3"]
 |===
 |Rol/Naam |Contact persoon |Verwachtingen
-|Product Owner |[Naam/Email] |[Wat verwachten zij van de architectuur]
-|Development Team |[Team naam] |[Wat moeten zij weten]
-|Operations |[Team/Persoon] |[Deployment en operations zorgen]
-|Eindgebruikers |[Type] |[Verwachtingen gebruikerservaring]
+|Product Owner |[Naam/Email] |[bijv. overzicht van vereisten en kwaliteitsdoelen (sectie 1)]
+|Development Team |[Team naam] |[bijv. bouwstenen en runtime-scenario's (secties 5 en 6)]
+|Operations |[Team/Persoon] |[bijv. deployment-weergave en concepten voor monitoring en logging (secties 7 en 8)]
+|Management |[Naam/Email] |[bijv. redenen voor beslissingen en risico's (secties 9 en 11)]
 |===
 
 .Verdere Informatie
@@ -171,7 +173,7 @@ Rel(system, external, "Roept aan")
 |===
 
 .Verdere Informatie
-Zie link:https://docs.arc42.org/section-3/[Context en Scope] in de arc42 documentatie.
+Zie link:https://docs.arc42.org/section-3/[Context en Systeem Scope] in de arc42 documentatie.
 `;
 }
 
@@ -690,7 +692,7 @@ generate-template(section: "01_introduction_and_goals", language: "NL")
 
 . *Introductie en Doelen* - Begin hier! Definieer wat u bouwt en waarom.
 . *Architectuur Beperkingen* - Wat mag u NIET doen?
-. *Context en Scope* - Wat valt binnen en buiten scope?
+. *Context en Systeem Scope* - Wat valt binnen en buiten scope?
 . *Oplossing Strategie* - Aanpak op hoog niveau om het probleem op te lossen.
 . *Bouwstenen View* - Statische structuur van uw systeem.
 . *Runtime View* - Dynamisch gedrag en scenarios.
@@ -734,9 +736,9 @@ generate-template(section: "01_introduction_and_goals", language: "NL")
  */
 export function getReadmeContent(projectName?: string): string {
   const name = projectName || 'Project';
-  return `= ${name} - Architectuur Documentatie
+  return `= ${name} - Architectuurdocumentatie
 
-Deze directory bevat de architectuur documentatie voor ${name}, volgens het arc42 template.
+Deze directory bevat de architectuurdocumentatie voor ${name}, volgens het arc42 template.
 
 == Structuur
 
@@ -749,7 +751,7 @@ Deze directory bevat de architectuur documentatie voor ${name}, volgens het arc4
 
 . *Introductie en Doelen* - Requirements, kwaliteits doelen, belanghebbenden
 . *Architectuur Beperkingen* - Technische en organisatorische beperkingen
-. *Context en Scope* - Business en technische context
+. *Context en Systeem Scope* - Business en technische context
 . *Oplossing Strategie* - Fundamentele beslissingen en strategieen
 . *Bouwstenen View* - Statische decompositie
 . *Runtime View* - Dynamisch gedrag
@@ -773,7 +775,9 @@ Gebruik de MCP tools om:
 
 * Status controleren: \`arc42-status\`
 * Templates genereren: \`generate-template\`
-* Secties updaten: \`update-section\`
+* Secties schrijven en bewerken: \`update-section\`, \`edit-section\`
+* Beslissingen vastleggen: \`add-decision\`
+* Hiaten vinden: \`arc42-check\`
 
 == Bronnen
 

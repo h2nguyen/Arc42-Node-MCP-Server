@@ -19,6 +19,7 @@ import {
 import {
   isLanguageCode, SUPPORTED_LANGUAGE_CODES, templateProvider, type LanguageCode
 } from './templates/locales/index.js';
+import { PREVIOUS_SECTION_TITLES } from './templates/previous-templates.js';
 import { ARC42_SECTIONS, type Arc42Section, type ToolContext, type ToolResponse } from './types.js';
 
 /** Where arc42-init creates the documentation unless told otherwise */
@@ -375,10 +376,8 @@ export function findSectionFile(workspace: Workspace, section: Arc42Section): Se
   return hidesContent ? other : configured;
 }
 
-/** Whether a file is exactly what arc42-init created, in whatever language. */
 function isStubFile(section: Arc42Section, file: SectionFile): boolean {
-  const content = readFileSync(file.path, 'utf-8');
-  return SUPPORTED_LANGUAGE_CODES.some(language => content === sectionStub(section, language, file.format));
+  return isSectionStub(readFileSync(file.path, 'utf-8'), section, file.format);
 }
 
 /** What an agent should know about a section besides its content. */
@@ -400,10 +399,22 @@ export function sectionFileForWriting(workspace: Workspace, section: Arc42Sectio
 }
 
 /** The content of a new section file: title and description, nothing to keep. */
-export function sectionStub(section: Arc42Section, language: LanguageCode, format: OutputFormatCode): string {
-  const { title, description } = templateProvider.getSectionMetadata(section, language);
+export function sectionStub(
+  section: Arc42Section,
+  language: LanguageCode,
+  format: OutputFormatCode,
+  title = templateProvider.getSectionMetadata(section, language).title
+): string {
+  const { description } = templateProvider.getSectionMetadata(section, language);
   const heading = outputFormatFactory.create(format).formatHeading(title, 1);
   return format === 'asciidoc' ? `${heading}\n\n// ${description}\n` : `${heading}\n\n<!-- ${description} -->\n`;
+}
+
+/** Whether this is exactly what arc42-init of this or an earlier version created, in whatever language. */
+export function isSectionStub(content: string, section: Arc42Section, format: OutputFormatCode): boolean {
+  return SUPPORTED_LANGUAGE_CODES.some(language =>
+    [undefined, PREVIOUS_SECTION_TITLES[section]?.[language]].some(title =>
+      content === sectionStub(section, language, format, title)));
 }
 
 /** Short content hash; an agent passes it back to prove which version it read. */

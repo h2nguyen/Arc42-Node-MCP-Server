@@ -71,21 +71,23 @@ function getIntroductionAndGoalsTemplate(): string {
 |3 |[es. Manutenibilità] |[Perché è critico]
 |===
 
-== Stakeholder
+== Stakeholders
 
 *Scopo*: Identificare tutti coloro che dovrebbero conoscere l'architettura.
+
+Indicare di che cosa ciascuno ha bisogno in questa documentazione. Non ripetere i suoi requisiti per il sistema.
 
 [options="header",cols="2,2,3"]
 |===
 |Ruolo/Nome |Contatto |Aspettative
-|Product Owner |[Nome/Email] |[Cosa si aspettano dall'architettura]
-|Team di Sviluppo |[Nome del team] |[Cosa devono sapere]
-|Operations |[Team/Persona] |[Preoccupazioni su deployment e operazioni]
-|Utenti Finali |[Tipo] |[Aspettative sull'esperienza utente]
+|Product Owner |[Nome/Email] |[ad es. panoramica dei requisiti e obiettivi di qualità (sezione 1)]
+|Team di Sviluppo |[Nome del team] |[ad es. building block e scenari di runtime (sezioni 5 e 6)]
+|Operations |[Team/Persona] |[ad es. vista di deployment e concetti di monitoraggio e logging (sezioni 7 e 8)]
+|Management |[Nome/Email] |[ad es. motivi delle decisioni e rischi (sezioni 9 e 11)]
 |===
 
 .Ulteriori Informazioni
-Vedi link:https://docs.arc42.org/section-1/[Introduzione e Obiettivi] nella documentazione arc42.
+Vedi link:https://docs.arc42.org/section-1/[Introduzione e obiettivi] nella documentazione arc42.
 `;
 }
 
@@ -122,7 +124,7 @@ function getArchitectureConstraintsTemplate(): string {
 |===
 
 .Ulteriori Informazioni
-Vedi link:https://docs.arc42.org/section-2/[Vincoli di Architettura] nella documentazione arc42.
+Vedi link:https://docs.arc42.org/section-2/[Vincoli di architettura] nella documentazione arc42.
 `;
 }
 
@@ -171,7 +173,7 @@ Rel(system, external, "Chiama")
 |===
 
 .Ulteriori Informazioni
-Vedi link:https://docs.arc42.org/section-3/[Ambito e Contesto] nella documentazione arc42.
+Vedi link:https://docs.arc42.org/section-3/[Ambito e contesto del sistema] nella documentazione arc42.
 `;
 }
 
@@ -209,7 +211,7 @@ Descrivi la struttura di alto livello:
 |===
 
 .Ulteriori Informazioni
-Vedi link:https://docs.arc42.org/section-4/[Strategia della Soluzione] nella documentazione arc42.
+Vedi link:https://docs.arc42.org/section-4/[Strategia della soluzione] nella documentazione arc42.
 `;
 }
 
@@ -438,7 +440,7 @@ Utente "1" -- "*" Ordine : effettua
 |===
 
 .Ulteriori Informazioni
-Vedi link:https://docs.arc42.org/section-8/[Concetti Trasversali] nella documentazione arc42.
+Vedi link:https://docs.arc42.org/section-8/[Concetti trasversali] nella documentazione arc42.
 `;
 }
 
@@ -489,7 +491,7 @@ function getArchitectureDecisionsTemplate(): string {
 // Usa lo stesso template per decisioni aggiuntive
 
 .Ulteriori Informazioni
-Vedi link:https://docs.arc42.org/section-9/[Decisioni di Architettura] nella documentazione arc42.
+Vedi link:https://docs.arc42.org/section-9/[Decisioni di progettazione] nella documentazione arc42.
 `;
 }
 
@@ -498,7 +500,7 @@ function getQualityRequirementsTemplate(): string {
 
 *Scopo*: Requisiti di qualità concreti con scenari per la valutazione.
 
-== Albero di Qualità
+== Albero di qualità
 
 // Rappresentazione visiva degli obiettivi di qualità e dei loro raffinamenti
 
@@ -518,7 +520,7 @@ function getQualityRequirementsTemplate(): string {
 @endmindmap
 ----
 
-== Scenari di Qualità
+== Scenari di qualità
 
 === Scenari di Prestazioni
 
@@ -583,7 +585,7 @@ function getTechnicalRisksTemplate(): string {
 * [es. Allarmi di monitoraggio automatici]
 
 .Ulteriori Informazioni
-Vedi link:https://docs.arc42.org/section-11/[Rischi e Debito Tecnico] nella documentazione arc42.
+Vedi link:https://docs.arc42.org/section-11/[Rischi e debiti tecnici] nella documentazione arc42.
 `;
 }
 
@@ -688,17 +690,17 @@ generate-template(section: "01_introduction_and_goals", language: "IT")
 
 == Le 12 Sezioni arc42
 
-. *Introduzione e Obiettivi* - Inizia qui! Definisci cosa stai costruendo e perché.
-. *Vincoli di Architettura* - Cosa NON sei autorizzato a fare?
-. *Ambito e Contesto* - Cosa è dentro e cosa è fuori?
-. *Strategia della Soluzione* - Approccio di alto livello per risolvere il problema.
+. *Introduzione e obiettivi* - Inizia qui! Definisci cosa stai costruendo e perché.
+. *Vincoli di architettura* - Cosa NON sei autorizzato a fare?
+. *Ambito e contesto del sistema* - Cosa è dentro e cosa è fuori?
+. *Strategia della soluzione* - Approccio di alto livello per risolvere il problema.
 . *Building Block View* - Struttura statica del tuo sistema.
 . *Runtime View* - Comportamento dinamico e scenari.
 . *Deployment View* - Come viene distribuito e operato?
-. *Concetti Trasversali* - Pattern utilizzati in tutto il sistema.
-. *Decisioni di Architettura* - Decisioni importanti e loro motivazioni.
+. *Concetti trasversali* - Pattern utilizzati in tutto il sistema.
+. *Decisioni di progettazione* - Decisioni importanti e loro motivazioni.
 . *Requisiti di Qualità* - Scenari di qualità concreti.
-. *Rischi e Debito Tecnico* - Cosa potrebbe andare storto?
+. *Rischi e debiti tecnici* - Cosa potrebbe andare storto?
 . *Glossario* - Definisci i tuoi termini.
 
 == Migliori Pratiche
@@ -747,22 +749,22 @@ Questa directory contiene la documentazione dell'architettura per ${name}, segue
 
 == Le 12 Sezioni arc42
 
-. *Introduzione e Obiettivi* - Requisiti, obiettivi di qualità, stakeholder
-. *Vincoli di Architettura* - Vincoli tecnici e organizzativi
-. *Ambito e Contesto* - Contesto di business e tecnico
-. *Strategia della Soluzione* - Decisioni e strategie fondamentali
+. *Introduzione e obiettivi* - Requisiti, obiettivi di qualità, stakeholder
+. *Vincoli di architettura* - Vincoli tecnici e organizzativi
+. *Ambito e contesto del sistema* - Contesto di business e tecnico
+. *Strategia della soluzione* - Decisioni e strategie fondamentali
 . *Building Block View* - Scomposizione statica
 . *Runtime View* - Comportamento dinamico
 . *Deployment View* - Infrastruttura e deployment
-. *Concetti Trasversali* - Normative e approcci generali
-. *Decisioni di Architettura* - Decisioni importanti (ADR)
+. *Concetti trasversali* - Normative e approcci generali
+. *Decisioni di progettazione* - Decisioni importanti (ADR)
 . *Requisiti di Qualità* - Albero di qualità e scenari
-. *Rischi e Debito Tecnico* - Problemi e rischi noti
+. *Rischi e debiti tecnici* - Problemi e rischi noti
 . *Glossario* - Termini importanti
 
 == Per Iniziare
 
-. Inizia con la Sezione 1: Introduzione e Obiettivi
+. Inizia con la Sezione 1: Introduzione e obiettivi
 . Procedi attraverso le sezioni in modo iterativo
 . Usa i diagrammi per illustrare i concetti
 . Concentrati sulle decisioni, non sui dettagli implementativi
@@ -773,7 +775,9 @@ Usa gli strumenti MCP per:
 
 * Controllare lo stato: \`arc42-status\`
 * Generare template: \`generate-template\`
-* Aggiornare sezioni: \`update-section\`
+* Scrivere e modificare le sezioni: \`update-section\`, \`edit-section\`
+* Registrare le decisioni: \`add-decision\`
+* Trovare lacune: \`arc42-check\`
 
 == Risorse
 

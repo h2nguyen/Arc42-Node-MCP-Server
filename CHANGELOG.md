@@ -5,6 +5,19 @@ All notable changes to the arc42 MCP Server will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.2] - 2026-12-28
+
+### Fixed
+- The stakeholder table in the template of section 1 asks what each stakeholder needs from the documentation, as the current English arc42 template does. It used to ask for expectations of the architecture, and for the user experience that end users expect. This applies to all 11 languages and both formats. Sections with the previous table are still recognized as unfinished
+- Section titles are the ones of the arc42 template in all languages and both formats. 56 of 132 differed, and in some languages AsciiDoc and Markdown had different titles for the same section. Only German matched completely. In English, section 11 is now "Risks and Technical Debts". The titles of the parts of sections 1, 3, and 10 match as well
+- `arc42-init` writes the README and the main document in the language of the workspace. Both were in English for every language
+- The links to docs.arc42.org in the French and Portuguese AsciiDoc templates have French and Portuguese titles
+- The Russian Markdown workflow guide lists all 11 languages. It named only three
+- Architecture documentation: section 8 names the method that delivers the templates correctly
+
+### Changed
+- `npm run update:arc42` names the languages that changed, and a test compares all titles with the arc42 template
+
 ## [3.1.1] - 2026-12-28
 
 ### Fixed

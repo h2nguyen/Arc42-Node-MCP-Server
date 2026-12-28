@@ -75,17 +75,19 @@ function getIntroductionAndGoalsTemplate(): string {
 
 *Propósito*: Identifique todos que devem conhecer a arquitetura.
 
+Indique o que cada um precisa desta documentação. Não repita os requisitos deles para o sistema.
+
 [options="header",cols="2,2,3"]
 |===
 |Função/Nome |Contato |Expectativas
-|Product Owner |[Nome/Email] |[O que esperam da arquitetura]
-|Equipe de Desenvolvimento |[Nome da equipe] |[O que precisam saber]
-|Operações |[Equipe/Pessoa] |[Preocupações de implantação e operações]
-|Usuários Finais |[Tipo] |[Expectativas de experiência do usuário]
+|Product Owner |[Nome/Email] |[p. ex., visão geral dos requisitos e objetivos de qualidade (seção 1)]
+|Equipe de Desenvolvimento |[Nome da equipe] |[p. ex., building blocks e cenários de runtime (seções 5 e 6)]
+|Operações |[Equipe/Pessoa] |[p. ex., visão de implantação e conceitos de monitoramento e logging (seções 7 e 8)]
+|Gestão |[Nome/Email] |[p. ex., motivos das decisões e riscos (seções 9 e 11)]
 |===
 
 .Mais Informações
-Consulte link:https://docs.arc42.org/section-1/[Introduction and Goals] na documentação do arc42.
+Consulte link:https://docs.arc42.org/section-1/[Introdução e Objetivos] na documentação do arc42.
 `;
 }
 
@@ -122,7 +124,7 @@ function getArchitectureConstraintsTemplate(): string {
 |===
 
 .Mais Informações
-Consulte link:https://docs.arc42.org/section-2/[Architecture Constraints] na documentação do arc42.
+Consulte link:https://docs.arc42.org/section-2/[Restrições Arquiteturais] na documentação do arc42.
 `;
 }
 
@@ -171,7 +173,7 @@ Rel(system, external, "Chama")
 |===
 
 .Mais Informações
-Consulte link:https://docs.arc42.org/section-3/[Context and Scope] na documentação do arc42.
+Consulte link:https://docs.arc42.org/section-3/[Contexto e Escopo] na documentação do arc42.
 `;
 }
 
@@ -209,7 +211,7 @@ Descreva a estrutura de alto nível:
 |===
 
 .Mais Informações
-Consulte link:https://docs.arc42.org/section-4/[Solution Strategy] na documentação do arc42.
+Consulte link:https://docs.arc42.org/section-4/[Estratégia de Solução] na documentação do arc42.
 `;
 }
 
@@ -265,7 +267,7 @@ Rel(api, db, "Lê/Escreve", "SQL")
 |===
 
 .Mais Informações
-Consulte link:https://docs.arc42.org/section-5/[Building Block View] na documentação do arc42.
+Consulte link:https://docs.arc42.org/section-5/[Visão de Blocos de Construção] na documentação do arc42.
 `;
 }
 
@@ -314,7 +316,7 @@ Web --> Usuário: Dashboard
 [Descreva os passos e interações]
 
 .Mais Informações
-Consulte link:https://docs.arc42.org/section-6/[Runtime View] na documentação do arc42.
+Consulte link:https://docs.arc42.org/section-6/[Visão de Tempo de Execução] na documentação do arc42.
 `;
 }
 
@@ -369,7 +371,7 @@ Deployment_Node(cloud, "Provedor de Nuvem", "AWS/Azure/GCP") {
 |===
 
 .Mais Informações
-Consulte link:https://docs.arc42.org/section-7/[Deployment View] na documentação do arc42.
+Consulte link:https://docs.arc42.org/section-7/[Visão de Implantação] na documentação do arc42.
 `;
 }
 
@@ -438,7 +440,7 @@ Usuario "1" -- "*" Pedido : realiza
 |===
 
 .Mais Informações
-Consulte link:https://docs.arc42.org/section-8/[Cross-cutting Concepts] na documentação do arc42.
+Consulte link:https://docs.arc42.org/section-8/[Conceitos Transversais] na documentação do arc42.
 `;
 }
 
@@ -489,16 +491,16 @@ function getArchitectureDecisionsTemplate(): string {
 // Use o mesmo modelo para decisões adicionais
 
 .Mais Informações
-Consulte link:https://docs.arc42.org/section-9/[Architecture Decisions] na documentação do arc42.
+Consulte link:https://docs.arc42.org/section-9/[Decisões Arquiteturais] na documentação do arc42.
 `;
 }
 
 function getQualityRequirementsTemplate(): string {
-  return `= 10. Requisitos de Qualidade
+  return `= 10. Requisitos de qualidade
 
 *Propósito*: Requisitos de qualidade concretos com cenários para avaliação.
 
-== Árvore de Qualidade
+== Árvore de qualidade
 
 // Representação visual dos objetivos de qualidade e seus refinamentos
 
@@ -548,7 +550,7 @@ function getQualityRequirementsTemplate(): string {
 |===
 
 .Mais Informações
-Consulte link:https://docs.arc42.org/section-10/[Quality Requirements] na documentação do arc42.
+Consulte link:https://docs.arc42.org/section-10/[Requisitos de qualidade] na documentação do arc42.
 `;
 }
 
@@ -583,7 +585,7 @@ function getTechnicalRisksTemplate(): string {
 * [ex., Alertas de monitoramento automatizado]
 
 .Mais Informações
-Consulte link:https://docs.arc42.org/section-11/[Risks and Technical Debt] na documentação do arc42.
+Consulte link:https://docs.arc42.org/section-11/[Riscos e Débitos Técnicos] na documentação do arc42.
 `;
 }
 
@@ -621,7 +623,7 @@ function getGlossaryTemplate(): string {
 |===
 
 .Mais Informações
-Consulte link:https://docs.arc42.org/section-12/[Glossary] na documentação do arc42.
+Consulte link:https://docs.arc42.org/section-12/[Glossário] na documentação do arc42.
 `;
 }
 
@@ -697,7 +699,7 @@ generate-template(section: "01_introduction_and_goals", language: "PT")
 . *Visão de Implantação* - Como é implantado e operado?
 . *Conceitos Transversais* - Padrões usados em todo o sistema.
 . *Decisões Arquiteturais* - Decisões importantes e sua justificativa.
-. *Requisitos de Qualidade* - Cenários concretos de qualidade.
+. *Requisitos de qualidade* - Cenários concretos de qualidade.
 . *Riscos e Débitos Técnicos* - O que pode dar errado?
 . *Glossário* - Defina seus termos.
 
@@ -756,7 +758,7 @@ Este diretório contém a documentação de arquitetura para ${name}, seguindo o
 . *Visão de Implantação* - Infraestrutura e implantação
 . *Conceitos Transversais* - Regulamentações e abordagens gerais
 . *Decisões Arquiteturais* - Decisões importantes (ADRs)
-. *Requisitos de Qualidade* - Árvore de qualidade e cenários
+. *Requisitos de qualidade* - Árvore de qualidade e cenários
 . *Riscos e Débitos Técnicos* - Problemas e riscos conhecidos
 . *Glossário* - Termos importantes
 
@@ -773,7 +775,9 @@ Use as ferramentas MCP para:
 
 * Verificar status: \`arc42-status\`
 * Gerar templates: \`generate-template\`
-* Atualizar seções: \`update-section\`
+* Escrever e editar seções: \`update-section\`, \`edit-section\`
+* Registrar decisões: \`add-decision\`
+* Encontrar lacunas: \`arc42-check\`
 
 == Recursos
 
