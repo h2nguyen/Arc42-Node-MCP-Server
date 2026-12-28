@@ -41,7 +41,7 @@ This project follows a code of conduct that all contributors are expected to adh
 4. **Test your changes**:
    ```bash
    npm run build
-   npm run test:coverage
+   npm run test:coverage -- --run
    ```
 
    [Development](docs/development.md) explains the commands, the tests, and what CI checks. To call the tools by hand, use the [MCP Inspector](docs/mcp-inspector-testing.md).

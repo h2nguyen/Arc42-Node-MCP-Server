@@ -17,7 +17,7 @@ npm run build
 mkdir -p test-project
 ```
 
-The commands below use `./test-project` as the project to document. Do not commit this folder.
+The commands below use `./test-project` as the project to document. Git ignores this folder.
 
 ## Web interface
 

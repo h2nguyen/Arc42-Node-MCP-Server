@@ -12,6 +12,7 @@ git checkout -b release/2.1.1
 
 On this branch:
 - Bump the version in `package.json` and `package-lock.json`
+- Update the version in `docs/arc42-docs/config.yaml`, and version and date in `docs/arc42-docs/arc42-documentation.adoc`
 - Date the entry in `CHANGELOG.md`
 - Add the release notes, `release_notes/RELEASE_v2.1.1.md`
 - If the Claude skill changed, update the version in `.claude/skills/arc42-docs-mcp/SKILL.md`

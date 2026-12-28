@@ -33,6 +33,9 @@ logs/
 # Local files of the spec-workflow MCP server
 .spec-workflow/
 
+# Project for tests with Docker Compose and the MCP Inspector
+test-project/
+
 # Temporary files
 tmp/
 temp/
