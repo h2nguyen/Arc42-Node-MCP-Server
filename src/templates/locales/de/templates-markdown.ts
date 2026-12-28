@@ -71,12 +71,14 @@ function getIntroductionAndGoalsTemplate(): string {
 
 **Zweck**: Expliziter Überblick über die Stakeholder des Systems.
 
+Nennen Sie, was sie jeweils von dieser Dokumentation brauchen. Wiederholen Sie nicht ihre Anforderungen an das System.
+
 | Rolle/Name | Kontakt | Erwartungshaltung |
 |------------|---------|-------------------|
-| Product Owner | [Name/Email] | [Erwartungen an die Architektur] |
-| Entwicklungsteam | [Teamname] | [Was sie wissen müssen] |
-| Betrieb | [Team/Person] | [Deployment- und Betriebsbelange] |
-| Endbenutzer | [Typ] | [Erwartungen an die Benutzererfahrung] |
+| Product Owner | [Name/Email] | [z. B. Aufgabenstellung und Qualitätsziele (Abschnitt 1)] |
+| Entwicklungsteam | [Teamname] | [z. B. Bausteine und Laufzeitszenarien (Abschnitte 5 und 6)] |
+| Betrieb | [Team/Person] | [z. B. Verteilungssicht sowie Konzepte für Monitoring und Logging (Abschnitte 7 und 8)] |
+| Management | [Name/Email] | [z. B. Gründe für Entscheidungen sowie Risiken (Abschnitte 9 und 11)] |
 
 ## Erfolgskriterien
 

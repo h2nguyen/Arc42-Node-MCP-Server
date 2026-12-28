@@ -71,12 +71,14 @@ function getIntroductionAndGoalsTemplate(): string {
 
 **Propósito**: Visão geral explícita dos stakeholders do sistema.
 
+Indique o que cada um precisa desta documentação. Não repita os requisitos deles para o sistema.
+
 | Papel/Nome | Contato | Expectativas |
 |------------|---------|--------------|
-| Product Owner | [Nome/Email] | [Expectativas sobre a arquitetura] |
-| Equipe de Desenvolvimento | [Nome da equipe] | [O que precisam saber] |
-| Operações | [Equipe/Pessoa] | [Preocupações de deployment e operação] |
-| Usuários Finais | [Tipo] | [Expectativas de experiência do usuário] |
+| Product Owner | [Nome/Email] | [p. ex., visão geral dos requisitos e objetivos de qualidade (seção 1)] |
+| Equipe de Desenvolvimento | [Nome da equipe] | [p. ex., building blocks e cenários de runtime (seções 5 e 6)] |
+| Operações | [Equipe/Pessoa] | [p. ex., visão de implantação e conceitos de monitoramento e logging (seções 7 e 8)] |
+| Gestão | [Nome/Email] | [p. ex., motivos das decisões e riscos (seções 9 e 11)] |
 
 ## Critérios de Sucesso
 

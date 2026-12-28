@@ -75,13 +75,15 @@ function getIntroductionAndGoalsTemplate(): string {
 
 *Purpose*: Identify everyone who should know about the architecture.
 
+State what each of them needs from this documentation. Do not repeat their requirements for the system.
+
 [options="header",cols="2,2,3"]
 |===
 |Role/Name |Contact |Expectations
-|Product Owner |[Name/Email] |[What they expect from the architecture]
-|Development Team |[Team name] |[What they need to know]
-|Operations |[Team/Person] |[Deployment and operations concerns]
-|End Users |[Type] |[User experience expectations]
+|Product Owner |[Name/Email] |[e.g. requirements overview and quality goals (section 1)]
+|Development Team |[Team name] |[e.g. building blocks and runtime scenarios (sections 5 and 6)]
+|Operations |[Team/Person] |[e.g. deployment view, and concepts for monitoring and logging (sections 7 and 8)]
+|Management |[Name/Email] |[e.g. reasons for decisions, and risks (sections 9 and 11)]
 |===
 
 .Further Information

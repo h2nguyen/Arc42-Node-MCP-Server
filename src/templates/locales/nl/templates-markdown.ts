@@ -71,12 +71,14 @@ function getIntroductionAndGoalsTemplate(): string {
 
 **Doel**: Expliciet overzicht van de stakeholders van het systeem.
 
+Vermeld wat ieder van hen van deze documentatie nodig heeft. Herhaal niet hun eisen aan het systeem.
+
 | Rol/Naam | Contact | Verwachtingen |
 |----------|---------|---------------|
-| Product Owner | [Naam/Email] | [Verwachtingen van de architectuur] |
-| Ontwikkelteam | [Teamnaam] | [Wat ze moeten weten] |
-| Operations | [Team/Persoon] | [Deployment- en operationele zorgen] |
-| Eindgebruikers | [Type] | [Verwachtingen gebruikerservaring] |
+| Product Owner | [Naam/Email] | [bijv. overzicht van vereisten en kwaliteitsdoelen (sectie 1)] |
+| Ontwikkelteam | [Teamnaam] | [bijv. bouwstenen en runtime-scenario's (secties 5 en 6)] |
+| Operations | [Team/Persoon] | [bijv. deployment-weergave en concepten voor monitoring en logging (secties 7 en 8)] |
+| Management | [Naam/Email] | [bijv. redenen voor beslissingen en risico's (secties 9 en 11)] |
 
 ## Succescriteria
 

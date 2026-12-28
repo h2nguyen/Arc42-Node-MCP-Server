@@ -75,13 +75,15 @@ function getIntroductionAndGoalsTemplate(): string {
 
 *Propósito*: Identifique a todas las personas que deben conocer la arquitectura.
 
+Indique qué necesita cada una de ellas de esta documentación. No repita sus requisitos para el sistema.
+
 [options="header",cols="2,2,3"]
 |===
 |Rol/Nombre |Contacto |Expectativas
-|Propietario del Producto |[Nombre/Email] |[Lo que esperan de la arquitectura]
-|Equipo de Desarrollo |[Nombre del equipo] |[Lo que necesitan saber]
-|Operaciones |[Equipo/Persona] |[Preocupaciones de despliegue y operaciones]
-|Usuarios Finales |[Tipo] |[Expectativas de experiencia de usuario]
+|Propietario del Producto |[Nombre/Email] |[p. ej., resumen de requisitos y metas de calidad (sección 1)]
+|Equipo de Desarrollo |[Nombre del equipo] |[p. ej., bloques y escenarios de ejecución (secciones 5 y 6)]
+|Operaciones |[Equipo/Persona] |[p. ej., vista de despliegue y conceptos de monitorización y logging (secciones 7 y 8)]
+|Dirección |[Nombre/Email] |[p. ej., motivos de las decisiones y riesgos (secciones 9 y 11)]
 |===
 
 .Información Adicional

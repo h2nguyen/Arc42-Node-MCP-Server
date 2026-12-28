@@ -75,13 +75,15 @@ function getIntroductionAndGoalsTemplate(): string {
 
 *Scopo*: Identificare tutti coloro che dovrebbero conoscere l'architettura.
 
+Indicare di che cosa ciascuno ha bisogno in questa documentazione. Non ripetere i suoi requisiti per il sistema.
+
 [options="header",cols="2,2,3"]
 |===
 |Ruolo/Nome |Contatto |Aspettative
-|Product Owner |[Nome/Email] |[Cosa si aspettano dall'architettura]
-|Team di Sviluppo |[Nome del team] |[Cosa devono sapere]
-|Operations |[Team/Persona] |[Preoccupazioni su deployment e operazioni]
-|Utenti Finali |[Tipo] |[Aspettative sull'esperienza utente]
+|Product Owner |[Nome/Email] |[ad es. panoramica dei requisiti e obiettivi di qualità (sezione 1)]
+|Team di Sviluppo |[Nome del team] |[ad es. building block e scenari di runtime (sezioni 5 e 6)]
+|Operations |[Team/Persona] |[ad es. vista di deployment e concetti di monitoraggio e logging (sezioni 7 e 8)]
+|Management |[Nome/Email] |[ad es. motivi delle decisioni e rischi (sezioni 9 e 11)]
 |===
 
 .Ulteriori Informazioni

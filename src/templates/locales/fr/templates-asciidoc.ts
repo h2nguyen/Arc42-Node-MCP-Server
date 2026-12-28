@@ -75,13 +75,15 @@ function getIntroductionAndGoalsTemplate(): string {
 
 *Objectif* : Identifier toutes les personnes qui doivent connaître l'architecture.
 
+Indiquez ce dont chacune a besoin dans cette documentation. Ne répétez pas ses exigences envers le système.
+
 [options="header",cols="2,2,3"]
 |===
 |Rôle/Nom |Contact |Attentes
-|Product Owner |[Nom/Email] |[Ce qu'il attend de l'architecture]
-|Équipe de développement |[Nom de l'équipe] |[Ce qu'ils doivent savoir]
-|Opérations |[Équipe/Personne] |[Préoccupations de déploiement et d'exploitation]
-|Utilisateurs finaux |[Type] |[Attentes en matière d'expérience utilisateur]
+|Product Owner |[Nom/Email] |[p. ex. aperçu des exigences et objectifs de qualité (section 1)]
+|Équipe de développement |[Nom de l'équipe] |[p. ex. blocs de construction et scénarios d'exécution (sections 5 et 6)]
+|Opérations |[Équipe/Personne] |[p. ex. vue de déploiement et concepts de supervision et de journalisation (sections 7 et 8)]
+|Direction |[Nom/Email] |[p. ex. raisons des décisions et risques (sections 9 et 11)]
 |===
 
 .Informations supplémentaires

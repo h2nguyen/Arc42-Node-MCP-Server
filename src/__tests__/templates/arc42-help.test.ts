@@ -7,7 +7,8 @@ import { analyze } from '../../content-analysis.js';
 import { analyzeSection, getSectionReference } from '../../section-reference.js';
 import { getGuidanceSource, getSectionGuidance, getSectionHelp } from '../../templates/arc42-help/index.js';
 import { SUPPORTED_OUTPUT_FORMAT_CODES, templateProvider } from '../../templates/index.js';
-import { SUPPORTED_LANGUAGE_CODES } from '../../templates/locales/index.js';
+import { languageRegistry, SUPPORTED_LANGUAGE_CODES } from '../../templates/locales/index.js';
+import { PREVIOUS_TEMPLATE_LINES } from '../../templates/previous-lines.js';
 import { ARC42_SECTIONS } from '../../types.js';
 
 describe.each(SUPPORTED_LANGUAGE_CODES)('arc42 9.x content in %s', language => {
@@ -38,6 +39,34 @@ describe.each(SUPPORTED_LANGUAGE_CODES)('arc42 9.x content in %s', language => {
       expect(state, section).toBe('template');
       expect(missingParts, section).toEqual([]);
     }
+  });
+
+  it.each(SUPPORTED_OUTPUT_FORMAT_CODES)('still knows the stakeholder table of %s templates until 3.1.1', async format => {
+    const section = '01_introduction_and_goals';
+    const previous = PREVIOUS_TEMPLATE_LINES[section]![language]![format];
+    const lines = templateProvider.getTemplateForFormat(section, language, format).split('\n');
+    // Only these rows end with the number of a section.
+    const isStakeholder = (line: string) => /^\|.*\d\D{0,4}\]\s*\|?$/.test(line);
+    const start = lines.findIndex(isStakeholder);
+    expect(lines.filter(isStakeholder)).toHaveLength(4);
+    lines.splice(start, 4, ...previous.split('\n'));
+
+    const { state, placeholders, untouched } = await analyzeSection(lines.join('\n'), section, format, language);
+    expect(state).toBe('template');
+    expect(untouched).toBe(true);
+    const cells = previous.split('\n').map(row => /(\[[^\]]+\])\s*\|?$/.exec(row)![1]);
+    expect(placeholders.map(({ text }) => text)).toEqual(expect.arrayContaining(cells));
+  });
+
+  it.each(SUPPORTED_OUTPUT_FORMAT_CODES)('lists all languages in the %s guide', format => {
+    const guide = templateProvider.getWorkflowGuideForFormat(language, format);
+    const rows = guide.split('\n')
+      .map(line => line.replace(/^\||\|$/g, '').split('|').map(cell => cell.trim()))
+      .filter(([code]) => /^[A-Z]{2,3}$/.test(code));
+    expect(Object.fromEntries(rows.map(([code, , nativeName]) => [code, nativeName]))).toEqual(
+      Object.fromEntries(languageRegistry.getAll().map(({ code, nativeName }) => [code, nativeName]))
+    );
+    expect(rows).toHaveLength(SUPPORTED_LANGUAGE_CODES.length);
   });
 
   it('has templates of similar size in both formats', () => {

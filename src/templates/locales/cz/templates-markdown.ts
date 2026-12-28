@@ -71,12 +71,14 @@ function getIntroductionAndGoalsTemplate(): string {
 
 **Účel**: Identifikujte všechny, kteří by měli architekturu znát.
 
+Uveďte, co každý z nich od této dokumentace potřebuje. Neopakujte jejich požadavky na systém.
+
 | Role/Jméno | Kontakt | Očekávání |
 |------------|---------|-----------|
-| Product Owner | [Jméno/Email] | [Co očekávají od architektury] |
-| Vývojový tým | [Název týmu] | [Co potřebují vědět] |
-| Provoz | [Tým/Osoba] | [Požadavky na nasazení a provoz] |
-| Koncoví uživatelé | [Typ] | [Očekávání uživatelského rozhraní] |
+| Product Owner | [Jméno/Email] | [např. přehled požadavků a cíle kvality (sekce 1)] |
+| Vývojový tým | [Název týmu] | [např. stavební bloky a scénáře běhu (sekce 5 a 6)] |
+| Provoz | [Tým/Osoba] | [např. pohled nasazení a koncepty monitoringu a logování (sekce 7 a 8)] |
+| Vedení | [Jméno/Email] | [např. důvody rozhodnutí a rizika (sekce 9 a 11)] |
 
 **Další informace**
 

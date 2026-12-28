@@ -75,13 +75,15 @@ function getIntroductionAndGoalsTemplate(): string {
 
 *Doel*: Identificeer alle personen die van de architectuur op de hoogte moeten zijn.
 
+Vermeld wat ieder van hen van deze documentatie nodig heeft. Herhaal niet hun eisen aan het systeem.
+
 [options="header",cols="2,2,3"]
 |===
 |Rol/Naam |Contact persoon |Verwachtingen
-|Product Owner |[Naam/Email] |[Wat verwachten zij van de architectuur]
-|Development Team |[Team naam] |[Wat moeten zij weten]
-|Operations |[Team/Persoon] |[Deployment en operations zorgen]
-|Eindgebruikers |[Type] |[Verwachtingen gebruikerservaring]
+|Product Owner |[Naam/Email] |[bijv. overzicht van vereisten en kwaliteitsdoelen (sectie 1)]
+|Development Team |[Team naam] |[bijv. bouwstenen en runtime-scenario's (secties 5 en 6)]
+|Operations |[Team/Persoon] |[bijv. deployment-weergave en concepten voor monitoring en logging (secties 7 en 8)]
+|Management |[Naam/Email] |[bijv. redenen voor beslissingen en risico's (secties 9 en 11)]
 |===
 
 .Verdere Informatie

@@ -71,12 +71,14 @@ function getIntroductionAndGoalsTemplate(): string {
 
 **Propósito**: Vista detallada de las partes interesadas del sistema.
 
+Indique qué necesita cada una de ellas de esta documentación. No repita sus requisitos para el sistema.
+
 | Rol/Nombre | Contacto | Expectativas |
 |------------|----------|--------------|
-| Product Owner | [Nombre/Email] | [Expectativas respecto a la arquitectura] |
-| Equipo de Desarrollo | [Nombre del equipo] | [Qué necesitan saber] |
-| Operaciones | [Equipo/Persona] | [Aspectos de despliegue y operación] |
-| Usuarios Finales | [Tipo] | [Expectativas de experiencia de usuario] |
+| Product Owner | [Nombre/Email] | [p. ej., resumen de requisitos y metas de calidad (sección 1)] |
+| Equipo de Desarrollo | [Nombre del equipo] | [p. ej., bloques y escenarios de ejecución (secciones 5 y 6)] |
+| Operaciones | [Equipo/Persona] | [p. ej., vista de despliegue y conceptos de monitorización y logging (secciones 7 y 8)] |
+| Dirección | [Nombre/Email] | [p. ej., motivos de las decisiones y riesgos (secciones 9 y 11)] |
 
 ## Criterios de Éxito
 
