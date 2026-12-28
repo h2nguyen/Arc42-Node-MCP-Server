@@ -196,7 +196,7 @@ participant "Locales Module" as Locales
 User -> Handler : language: "DE"\nformat: "asciidoc"
 activate Handler
 
-Handler -> Locales : getTemplate("DE", "asciidoc")
+Handler -> Locales : getTemplateForFormat(\n  section, "DE", "asciidoc")
 activate Locales
 
 Locales -> Locales : LanguageFactory\ncreates\nGermanStrategy
@@ -375,7 +375,7 @@ arc42-docs/
 skinparam backgroundColor transparent
 
 rectangle "generate-template(lang, format)" as GT
-rectangle "templateProvider.getTemplate()" as TP
+rectangle "templateProvider.getTemplateForFormat()" as TP
 rectangle "LanguageStrategy (EN/DE/ES/...)" as LS
 rectangle "FormatTemplatePlugin" as FTP
 rectangle "AsciiDoc/Markdown Output" as Output
