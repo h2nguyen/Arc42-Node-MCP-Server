@@ -33,7 +33,7 @@ Practical examples showing how to use the arc42 MCP tools in real scenarios.
    ```
    arc42-check { sections: ["01_introduction_and_goals"] }
    ```
-8. Continue with the recommended order: Section 3 (Context), Section 4 (Strategy), etc.
+8. Continue with the section that `nextSteps` names: Section 3 (Context), then Section 4 (Strategy), etc. Before that, read the sections it asks you to compare with, and correct what does not match
 
 ---
 

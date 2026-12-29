@@ -61,7 +61,7 @@ These calls cover all nine tools. Run them in this order in an empty test folder
 
 ### 1. arc42-workflow-guide
 
-No parameters. Expect a guide to the 12 sections, and `initialized: false`.
+No parameters. Expect a guide to the 12 sections, their `writingOrder`, and `initialized: false`.
 
 ### 2. arc42-init
 
@@ -73,7 +73,7 @@ Expect the folder `test-project/arc42-docs/` with 12 files in `sections/`. A sec
 
 ### 3. arc42-status
 
-No parameters. Expect all 12 sections with the state `empty`.
+No parameters. Expect all 12 sections with the state `empty`, and section 1 with a reason in `nextSteps`.
 
 ### 4. generate-template
 
@@ -92,7 +92,7 @@ Expect a template in AsciiDoc, the arc42 guidance, and `practicalGuidance` with 
 }
 ```
 
-Expect the state `in-progress`, and two entries in `missingParts`: arc42 also expects quality goals and stakeholders in this section.
+Expect the state `in-progress`, and two entries in `missingParts`: arc42 also expects quality goals and stakeholders in this section. `nextSteps` asks for them, and names section 3 as the next one.
 
 ### 6. get-section
 

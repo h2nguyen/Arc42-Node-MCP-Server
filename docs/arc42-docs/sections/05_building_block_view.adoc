@@ -117,7 +117,8 @@ end note
 
 note bottom of STATUS
   Reports the state
-  of each section
+  of each section and
+  the next one to write
 end note
 
 note bottom of GT
@@ -253,6 +254,7 @@ package "Templates Layer" {
     component "templates/arc42-help/" as AH
     component "templates/adr-labels.ts" as AL
     component "templates/practical-guidance.ts" as PG
+    component "templates/writing-order.ts" as WO
 
     TI --> Locales
     TI --> Formats
@@ -283,6 +285,11 @@ note bottom of PG
   Where to look, self-check,
   related sections, and tips
   per section, in English
+end note
+
+note bottom of WO
+  Recommended order of
+  the sections, with reasons
 end note
 @enduml
 ----
@@ -412,6 +419,7 @@ src/
 │   ├── index.ts             # Tool registry
 │   ├── schemas.ts           # Shared schemas
 │   ├── language.ts          # Language parameter
+│   ├── next-steps.ts        # What to compare after a write, and the next section
 │   ├── arc42-workflow-guide.ts  # + format param
 │   ├── arc42-init.ts            # + format param
 │   ├── arc42-status.ts          # state of each section
@@ -430,6 +438,7 @@ src/
 │   ├── previous-templates/  # Titles and texts of earlier versions, to recognize them
 │   ├── arc42-help/          # Official help texts, generated from the submodule
 │   ├── practical-guidance.ts # Where to look, self-check, related sections, and tips
+│   ├── writing-order.ts     # Recommended order of the sections, with reasons
 │   │
 │   ├── formats/             # Output format support
 │   │   ├── index.ts                    # Barrel export + utilities
