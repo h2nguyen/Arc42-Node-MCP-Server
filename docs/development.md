@@ -102,6 +102,12 @@ Do not edit the files in `vendor/arc42-template/` and `src/templates/arc42-help/
 
 The writing tools use the relations as well: after a write they name the related sections with own content, with the reason as what to compare. `src/templates/writing-order.ts` holds the recommended order of the sections. The skill and [usage.md](usage.md) repeat it, and a test compares them.
 
+## Comparison of sections
+
+`arc42-check` compares names between sections (`src/section-comparison.ts`, `src/name-matching.ts`). When you change it, prefer a missed gap to a false warning, because agents ignore a check that is often wrong. Try the change on real documentation, at least on our own.
+
+`src/templates/person-words.ts` holds words for people in each language, because people are no external systems. A new language needs an entry there and in the test `src/__tests__/section-comparison.test.ts`.
+
 ## Documentation
 
 | What you change                         | Where to describe it                                               |

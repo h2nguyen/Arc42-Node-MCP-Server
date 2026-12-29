@@ -179,9 +179,9 @@ Practical examples showing how to use the arc42 MCP tools in real scenarios.
    ```
    arc42-check {}
    ```
-   It reports, for example, open placeholders, quality goals without a requirement in Section 10, incomplete ADRs, and broken links.
+   It reports, for example, open placeholders, quality goals that Section 4 or 10 does not mention, external partners that Section 5 does not mention, incomplete ADRs, and broken links.
 
-3. Read the affected sections and compare their statements with the code. The check cannot tell whether they are true
+3. Read the sections, and answer the `questions` of the check with the code, for example whether every top-level folder belongs to a building block. The check cannot tell whether statements are true
 4. Fix single passages:
    ```
    edit-section {

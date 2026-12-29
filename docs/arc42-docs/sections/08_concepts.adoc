@@ -505,6 +505,16 @@ All tools return the same structure, as `structuredContent` that matches the out
 * They are suggestions: the server does not compare statements, and the user may want a single section only
 * The section is already saved at this point. If another section cannot be read, the tool still reports success and refers to `arc42-status`
 
+=== Comparison of Sections
+
+`arc42-check` compares sections with each other (`src/section-comparison.ts`). It only looks for names: quality goals from section 1 in sections 4 and 10, and external partners from the context table of section 3 in section 5.
+
+* *Prefer missed gaps to false warnings*: an agent that gets false warnings learns to ignore the true ones. One matching word of a name is enough, and words such as "system" or "service" only count if a name has no others. `SapAdapter` counts as a mention of SAP
+* *All languages*: words are compared by their stems, Chinese and Vietnamese by pairs of characters or syllables (`src/name-matching.ts`). The columns with the names are found by the titles in the templates, otherwise the first column counts that does not number or order the rows
+* *People are no partners*: they use the system, but no building block has to stand for them. The check knows them by the actors in the diagrams of section 3, by the stakeholders of section 1, and by common words for people (`src/templates/person-words.ts`)
+* *Only what the server can read*: a section that includes other files is not compared, and section 5 also not if a diagram is in a file of its own
+* *Questions for the rest*: whether an approach works or a building block still exists needs the code. The server does not read the code, so it returns questions that the agent answers
+
 == 8.9 Safe File Access
 
 Agents call tools in parallel, several server processes can use one workspace, and people edit the same files. All tools therefore use `src/workspace.ts`:

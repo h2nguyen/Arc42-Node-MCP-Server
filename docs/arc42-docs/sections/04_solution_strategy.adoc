@@ -162,6 +162,38 @@ Templates --> Types
 | targetFolder for flexible workspace targeting
 |===
 
+=== Portability
+
+[cols="2,4", options="header"]
+|===
+| Approach | Implementation
+
+| *One runtime*
+| Node.js as the only requirement, no native modules. The same npm package is used on macOS, Windows, and Linux
+
+| *Files instead of a database*
+| The documentation is plain files in the project, so there is nothing else to install (ADR-003)
+
+| *Container*
+| Docker image for environments without Node.js; the project is mounted
+|===
+
+=== Internationalization
+
+[cols="2,4", options="header"]
+|===
+| Approach | Implementation
+
+| *One strategy per language*
+| Templates and titles in 12 languages, each in its own folder (ADR-009)
+
+| *Official help texts*
+| Generated from the arc42 template, not translated by us (ADR-017)
+
+| *Language of the workspace*
+| Stored once in `config.yaml`, and used by all tools (ADR-010)
+|===
+
 == 4.4 Format Support Strategy
 
 The system supports multiple output formats through a layered architecture:

@@ -169,5 +169,5 @@ The server exposes 9 tools via the MCP protocol. Every tool accepts an optional 
 
 | `arc42-check`
 | `sections?`
-| Findings with section and line (JSON)
+| Findings with section and line, and questions to answer with the code (JSON)
 |===

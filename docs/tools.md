@@ -154,13 +154,25 @@ It reports:
 
 - Missing and empty sections, and parts that arc42 expects
 - Open placeholders, and example values left from a template
-- Quality goals from section 1 that section 10 does not mention
+- Quality goals from section 1 that section 4 or section 10 does not mention
+- External partners from the context table in section 3 that section 5 does not mention
 - Incomplete or duplicate ADRs
 - Broken links and images
 - Markup of the wrong format, and files that are not encoded in UTF-8
 - Sections that exist in both formats
 
-It cannot tell whether the statements are true. Compare them with the code yourself.
+The comparisons look for names, in the language of the workspace. One matching word is enough, so a finding usually shows a real gap, but not every gap is found. `comparedWith` names the section that a name comes from. People, such as users or stakeholders, do not count as external partners. A section that includes other files is not compared, and section 5 also not if a diagram is in a file of its own. If a section is still empty, its finding names what it should cover.
+
+The check cannot tell whether the statements are true. Therefore it returns `questions` as well, for example:
+
+```json
+{
+  "sections": ["03_context_and_scope", "05_building_block_view"],
+  "question": "Does the building block that section 5 connects to each external partner (Stripe, SAP) contain the code for it?"
+}
+```
+
+They only ask about sections with own content, and "yes" is the good answer. The assistant answers them with the code, and asks you where the code is not enough.
 
 ## Responses
 

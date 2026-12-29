@@ -128,7 +128,7 @@ Expect `ADR-001`. A second call returns `ADR-002`.
 
 ### 9. arc42-check
 
-No parameters. Expect warnings for the sections that are still empty, and for the missing parts of section 1.
+No parameters. Expect warnings for the sections that are still empty, and for the missing parts of section 1. If section 1 has a table with quality goals, the warnings for sections 4 and 10 name them. `questions` only appear once the sections they compare have content.
 
 ## If something does not work
 
