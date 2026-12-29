@@ -8,7 +8,7 @@ You describe in your own words what you want to document. The assistant calls th
 2. **Create the workspace**: `arc42-init` creates it, once per project. Agree on [language](configuration.md#languages) and [format](configuration.md#formats) first, because all tools follow this choice
 3. **Get structure and guidance**: `generate-template` returns the structure of a section, the official arc42 guidance, and [practical guidance](tools.md#generate-template): where to look for the facts, and questions for a self-check
 4. **Write**: `update-section` saves a section, `edit-section` changes parts of it, and `add-decision` records an ADR
-5. **Review**: `arc42-check` finds gaps and contradictions
+5. **Review**: `arc42-check` finds gaps and contradictions, and returns questions that the assistant answers with the code
 
 You do not have to write the 12 sections in order. These come first, because the others build on them:
 
@@ -69,7 +69,7 @@ You: "Is our architecture documentation still up to date?"
 
 AI runs: arc42-status
 AI runs: arc42-check
-AI reads the sections with get-section and compares them with the code
+AI reads the sections with get-section, and answers the questions of the check with the code
 AI runs: edit-section { section: "04_solution_strategy", edits: [...] }
 ```
 

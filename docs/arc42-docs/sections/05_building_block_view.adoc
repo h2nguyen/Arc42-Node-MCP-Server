@@ -72,8 +72,8 @@ rectangle "Arc42 MCP Server" {
 | `src/workspace.ts`
 
 | *Content Analysis*
-| Tells template text from own content; reads headings and ADRs
-| `src/content-analysis.ts`, `src/section-reference.ts`, `src/decisions.ts`
+| Tells template text from own content; reads headings, tables, and ADRs; compares names between sections
+| `src/content-analysis.ts`, `src/section-reference.ts`, `src/section-comparison.ts`, `src/name-matching.ts`, `src/tables.ts`, `src/decisions.ts`
 
 | *Types & Utilities*
 | Shared types, constants, helpers
@@ -413,6 +413,9 @@ src/
 ├── workspace.ts             # Folder, config, locks, revisions, atomic writes, backups
 ├── content-analysis.ts      # Tells template text from own content
 ├── section-reference.ts     # Expected headings of a section, per language
+├── section-comparison.ts    # Compares names between sections, questions for the review
+├── name-matching.ts         # Whether a section mentions a name, in 12 languages
+├── tables.ts                # Reads tables of both formats
 ├── decisions.ts             # Reads ADRs from section 9
 │
 ├── tools/
@@ -428,7 +431,7 @@ src/
 │   ├── get-section.ts           # format-aware file reading
 │   ├── edit-section.ts          # exact text replacement
 │   ├── add-decision.ts          # numbered ADRs
-│   └── arc42-check.ts           # gaps and contradictions
+│   └── arc42-check.ts           # gaps, contradictions, and questions
 │
 ├── templates/
 │   ├── index.ts             # Template functions (facade)
@@ -439,6 +442,7 @@ src/
 │   ├── arc42-help/          # Official help texts, generated from the submodule
 │   ├── practical-guidance.ts # Where to look, self-check, related sections, and tips
 │   ├── writing-order.ts     # Recommended order of the sections, with reasons
+│   ├── person-words.ts      # Words for people in 12 languages
 │   │
 │   ├── formats/             # Output format support
 │   │   ├── index.ts                    # Barrel export + utilities

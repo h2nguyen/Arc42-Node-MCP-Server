@@ -1,16 +1,10 @@
 import { existsSync } from 'fs';
 import { dirname, isAbsolute, join } from 'path';
 import { z } from 'zod';
-import {
-  foreignMarkup,
-  headingsOf,
-  normalizeTitle,
-  proseLines,
-  type ContentAnalysis,
-  type SectionState
-} from '../content-analysis.js';
+import { foreignMarkup, normalizeTitle, proseLines, type SectionState } from '../content-analysis.js';
 import { parseDecisions } from '../decisions.js';
-import { analyzeSection, getPartTitles } from '../section-reference.js';
+import { compareSections, type LoadedSection } from '../section-comparison.js';
+import { analyzeSection } from '../section-reference.js';
 import { ADR_LABELS } from '../templates/adr-labels.js';
 import type { OutputFormatCode } from '../templates/index.js';
 import { ARC42_SECTIONS, getErrorMessage, isArc42Section, type Arc42Section, type ToolContext, type ToolResponse } from '../types.js';
@@ -24,14 +18,15 @@ export const arc42CheckInputSchema = {
   targetFolder: targetFolderSchema
 };
 
-export const arc42CheckDescription = `Check the arc42 documentation for gaps and contradictions that can be found without knowing the system: open placeholders, example values left from a template, missing parts, quality goals without a requirement or scenario, incomplete or duplicate ADRs, broken links and images, and markup of the wrong format.
+export const arc42CheckDescription = `Check the arc42 documentation for gaps and contradictions that can be found without knowing the system: open placeholders, example values left from a template, missing parts, quality goals without an approach or a scenario, external partners that the building block view does not mention, incomplete or duplicate ADRs, broken links and images, and markup of the wrong format.
 
-Use it before you call the documentation complete, and when you review existing documentation. It cannot tell whether statements are true: compare them with the code yourself. This tool does not change files.`;
+Use it before you call the documentation complete, and when you review existing documentation. It cannot tell whether statements are true. For that it returns questions: answer them with the code. This tool does not change files.`;
 
 const findingSchema = z.object({
   severity: z.enum(['error', 'warning']),
   rule: z.string(),
   section: sectionSchema.optional(),
+  comparedWith: sectionSchema.optional(),
   line: z.number().optional(),
   message: z.string()
 });
@@ -43,16 +38,9 @@ export const arc42CheckOutputSchema = responseSchema({
   errors: z.number(),
   warnings: z.number(),
   findings: z.array(findingSchema),
-  omitted: z.number().optional()
+  omitted: z.number().optional(),
+  questions: z.array(z.object({ sections: z.array(sectionSchema), question: z.string() })).optional()
 });
-
-interface LoadedSection {
-  section: Arc42Section;
-  path: string;
-  format: OutputFormatCode;
-  content: string;
-  analysis: ContentAnalysis;
-}
 
 function checkStructure({ section, content, format, analysis }: LoadedSection): CheckFinding[] {
   const { state, placeholders, missingParts, examples } = analysis;
@@ -168,87 +156,6 @@ function checkDecisions(workspace: Workspace, loaded: LoadedSection): CheckFindi
   return findings;
 }
 
-function plain(cell: string): string {
-  return cell.replace(/[*_`]/g, '').trim();
-}
-
-/** The names in the quality goals table (or list) of section 1. */
-export function extractQualityGoals(content: string, format: OutputFormatCode, titles: string[]): string[] {
-  const headings = headingsOf(content, format);
-  const accepted = titles.map(normalizeTitle);
-  const start = headings.findIndex(({ text }) => accepted.some(title => normalizeTitle(text).includes(title)));
-  if (start < 0) return [];
-  const end = headings.slice(start + 1).find(heading => heading.level <= headings[start].level)?.line ?? Infinity;
-  const lines = proseLines(content, format).filter(({ line }) => line > headings[start].line && line < end);
-
-  const rows = lines
-    .filter(({ text }) => text.startsWith('|') && !/^\|(?:={3,}|[\s:|-]+)$/.test(text))
-    .map(({ text }) => text.replace(/^\||\|$/g, '').split('|').map(plain));
-  if (rows.length > 1) {
-    const isRank = (cell: string) => /^(?:\d+\.?|[a-z]{1,4}-?\d+|high|medium|low|hoch|mittel|niedrig|cao|trung bình|thấp)?$/i.test(cell);
-    // One cell per line is common in AsciiDoc; the header row tells the width.
-    const width = Math.max(...rows.map(row => row.length));
-    const cells = rows.every(row => row.length === width)
-      ? rows
-      : chunk(rows.slice(1).flat(), rows[0].length);
-    const [, ...body] = rows.every(row => row.length === width) ? cells : [rows[0], ...cells];
-    return body.map(row => row.find(cell => !isRank(cell)) ?? '').filter(goal => goal && !goal.startsWith('['));
-  }
-  return lines
-    .map(({ text }) => /^(?:[-*.]|\d+\.)\s+(?:\*{1,2}([^*]+)\*{1,2}|(.+?)(?:[:–—]|\s-\s|$))/.exec(text))
-    .map(match => plain(match?.[1] ?? match?.[2] ?? '').replace(/:$/, ''))
-    .filter(goal => goal && !goal.startsWith('['));
-}
-
-function chunk<T>(items: T[], size: number): T[][] {
-  return Array.from({ length: Math.ceil(items.length / size) }, (_, index) => items.slice(index * size, (index + 1) * size));
-}
-
-/** Word stems, so that "Secure" matches "Security" and "Sicherheit" "Sicherheitsszenarien". */
-function stems(text: string): string[] {
-  return normalizeTitle(text).split(' ')
-    .filter(word => word.length >= 4 || /[^\p{Script=Latin}\p{Script=Cyrillic}]/u.test(word))
-    .map(word => word.slice(0, 5));
-}
-
-/** A Vietnamese syllable without tone marks. Anything else, such as "latency", is a foreign word. */
-const VIETNAMESE_SYLLABLE = /^(?:ngh?|gh|gi|kh|nh|ph|qu|th|tr|ch|[bcdđghklmnprstvx])?[aeiouy]{1,3}(?:ch|ng|nh|[cmnpt])?$/;
-
-/**
- * Vietnamese puts a space between syllables, not words, and "tính", "độ", or "khả năng" starts most quality goals.
- * So two neighboring syllables of the rest have to match, or a foreign word. The spaces mark the word boundaries.
- */
-function vietnameseStems(text: string): string[] {
-  const syllables = normalizeTitle(text).replace(/^(?:tinh|đo|kha nang) (?=\S+ )/, '').split(' ');
-  const pairs = syllables.slice(1).map((syllable, index) => `${syllables[index]} ${syllable}`);
-  const foreign = syllables.filter(word => /^[a-z]{2,}$/.test(word) && !VIETNAMESE_SYLLABLE.test(word));
-  return [
-    // "sử dụng" is also the everyday verb "to use", so usability needs "dễ sử".
-    ...(pairs.length > 0 ? pairs.filter(pair => pair !== 'su dung') : syllables.filter(Boolean)).map(term => ` ${term} `),
-    ...foreign.map(word => word.length < 5 ? ` ${word} ` : ` ${word.slice(0, 5)}`)
-  ];
-}
-
-async function checkQualityGoals(workspace: Workspace, loaded: Map<Arc42Section, LoadedSection>): Promise<CheckFinding[]> {
-  const goalsSection = loaded.get('01_introduction_and_goals');
-  const requirements = loaded.get('10_quality_requirements');
-  const isWritten = (item?: LoadedSection): item is LoadedSection =>
-    item !== undefined && item.analysis.state !== 'empty' && item.analysis.state !== 'template';
-  if (!isWritten(goalsSection) || !isWritten(requirements)) return [];
-
-  const titles = (await getPartTitles('01_introduction_and_goals', workspace.config.language))[1];
-  const text = ` ${normalizeTitle(requirements.content)} `;
-  const stemsOf = workspace.config.language === 'VI' ? vietnameseStems : stems;
-  return extractQualityGoals(goalsSection.content, goalsSection.format, titles)
-    .filter(goal => stemsOf(goal).length > 0 && !stemsOf(goal).some(stem => text.includes(stem)))
-    .map(goal => ({
-      severity: 'warning',
-      rule: 'goal-without-requirement',
-      section: '10_quality_requirements',
-      message: `Quality goal "${goal}" from section 1 is not mentioned here. Add a requirement or a measurable scenario for it`
-    }));
-}
-
 export async function arc42CheckHandler(
   args: Record<string, unknown>,
   context: ToolContext
@@ -259,6 +166,7 @@ export async function arc42CheckHandler(
   const requested = Array.isArray(args.sections) && args.sections.length > 0
     ? args.sections.filter(isArc42Section)
     : ARC42_SECTIONS;
+  const isRequested = (section?: Arc42Section) => section !== undefined && requested.includes(section);
 
   try {
     const findings: CheckFinding[] = [];
@@ -295,14 +203,20 @@ export async function arc42CheckHandler(
     }
     const decisions = loaded.get('09_architecture_decisions');
     if (decisions) findings.push(...checkDecisions(workspace, decisions));
-    findings.push(...await checkQualityGoals(workspace, loaded));
+    const { contradictions, expected, questions } = await compareSections(loaded, workspace.config.language);
+    findings.push(...contradictions.map(contradiction => ({ severity: 'warning' as const, ...contradiction })));
+    for (const finding of findings) {
+      const hint = finding.section && expected[finding.section];
+      if (hint && (finding.rule === 'no-content' || finding.rule === 'missing-section')) finding.message += `. ${hint}`;
+    }
 
     const relevant = findings
-      .filter(finding => finding.section === undefined || requested.includes(finding.section))
+      .filter(({ section, comparedWith }) => section === undefined || [section, comparedWith].some(isRequested))
       .sort((a, b) =>
         a.severity.localeCompare(b.severity) ||
         (a.section ?? '').localeCompare(b.section ?? '') ||
         (a.line ?? 0) - (b.line ?? 0));
+    const toAnswer = questions.filter(({ sections }) => sections.some(isRequested));
     const errors = relevant.filter(finding => finding.severity === 'error').length;
     const written = [...loaded.values()].filter(({ analysis }) => analysis.state === ('written' satisfies SectionState)).length;
     return {
@@ -315,11 +229,15 @@ export async function arc42CheckHandler(
         errors,
         warnings: relevant.length - errors,
         findings: relevant.slice(0, MAX_FINDINGS),
-        ...(relevant.length > MAX_FINDINGS && { omitted: relevant.length - MAX_FINDINGS })
+        ...(relevant.length > MAX_FINDINGS && { omitted: relevant.length - MAX_FINDINGS }),
+        ...(toAnswer.length > 0 && { questions: toAnswer })
       },
-      nextSteps: relevant.length === 0
-        ? ['Compare the statements with the code base']
-        : ['Fix the errors first. Ask the user for missing facts instead of inventing them']
+      nextSteps: [
+        ...(relevant.length > 0 ? ['Fix the errors first. Ask the user for missing facts instead of inventing them'] : []),
+        toAnswer.length > 0
+          ? 'Answer the questions with the code base, and correct the documentation where the answer is no'
+          : 'Compare the statements with the code base'
+      ]
     };
   } catch (error: unknown) {
     return { success: false, message: `Failed to check the documentation: ${getErrorMessage(error)}` };
