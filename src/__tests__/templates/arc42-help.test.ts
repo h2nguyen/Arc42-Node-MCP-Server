@@ -131,3 +131,13 @@ describe.each(SUPPORTED_LANGUAGE_CODES)('arc42 9.x content in %s', language => {
     expect(analyze(content, 'asciidoc', reference).state).toBe('in-progress');
   });
 });
+
+it.each([
+  ['asciidoc', '|===\n|PERF-1 |Người dùng mở trang tổng quan khi tải ở mức bình thường |< 200 ms |Cao\n' +
+    '|MAINT-2 |Cập nhật phiên bản của một thư viện |< 4 giờ, gồm cả kiểm thử |Trung bình\n|===\n'],
+  ['markdown', '| PERF-1 | Người dùng mở trang tổng quan khi tải ở mức bình thường | < 200 ms | Cao |\n' +
+    '| MAINT-2 | Cập nhật phiên bản của một thư viện | < 4 giờ, gồm cả kiểm thử | Trung bình |\n']
+] as const)('reports the Vietnamese example rows until 3.6.0 (%s)', async (format, rows) => {
+  const { examples } = await analyzeSection(`Kịch bản:\n\n${rows}`, '10_quality_requirements', format, 'VI');
+  expect(examples).toHaveLength(2);
+});
