@@ -39,7 +39,7 @@ export const SECTION_DESCRIPTIONS: Record<Arc42Section, string> = {
   '06_runtime_view': 'Hành vi động và các kịch bản chính',
   '07_deployment_view': 'Hạ tầng và cách triển khai',
   '08_concepts': 'Các quy định chung, mang tính nguyên tắc và các ý tưởng giải pháp',
-  '09_architecture_decisions': 'Các quyết định quan trọng, tốn kém, trọng yếu hoặc nhiều rủi ro',
+  '09_architecture_decisions': 'Các quyết định quan trọng, tốn kém, có quy mô lớn hoặc nhiều rủi ro',
   '10_quality_requirements': 'Tổng quan về yêu cầu chất lượng và các kịch bản chất lượng',
   '11_technical_risks': 'Các vấn đề, rủi ro và nợ kỹ thuật đã biết',
   '12_glossary': 'Các thuật ngữ nghiệp vụ và kỹ thuật quan trọng'

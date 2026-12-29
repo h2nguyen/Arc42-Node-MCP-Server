@@ -532,7 +532,7 @@ function getQualityRequirementsTemplate(): string {
 [options="header",cols="1,2,1,1"]
 |===
 |Mã |Kịch bản |Phản hồi mong đợi |Mức ưu tiên
-|PERF-1 |Người dùng mở trang tổng quan khi tải ở mức bình thường |< 200 ms |Cao
+|PERF-1 |Người dùng mở trang tổng quan trong điều kiện tải bình thường |< 200 ms |Cao
 |PERF-2 |Hệ thống phục vụ đồng thời 1000 người dùng |Hiệu năng không suy giảm |Trung bình
 |===
 
@@ -551,7 +551,7 @@ function getQualityRequirementsTemplate(): string {
 |===
 |Mã |Kịch bản |Công sức dự kiến |Mức ưu tiên
 |MAINT-1 |Thêm một loại thực thể mới |< 2 ngày phát triển |Trung bình
-|MAINT-2 |Cập nhật phiên bản của một thư viện |< 4 giờ, gồm cả kiểm thử |Trung bình
+|MAINT-2 |Cập nhật phiên bản của một thư viện phụ thuộc (dependency) |< 4 giờ, gồm cả kiểm thử |Trung bình
 |===
 
 .Tham khảo thêm
@@ -687,7 +687,7 @@ arc42-status()
 
 === Bước 3: Tạo mẫu cho từng phần
 
-Dùng \`generate-template\` để lấy mẫu chi tiết cho từng phần:
+Dùng \`generate-template\` để tạo mẫu chi tiết cho từng phần:
 
 [source]
 ----
@@ -704,7 +704,7 @@ generate-template(section: "01_introduction_and_goals", language: "VI")
 . *Khung nhìn runtime* - Hành vi động và các kịch bản.
 . *Khung nhìn triển khai* - Hệ thống được triển khai và vận hành như thế nào?
 . *Khái niệm xuyên suốt* - Các pattern được dùng trong toàn hệ thống.
-. *Quyết định kiến trúc* - Các quyết định quan trọng và lý do của chúng.
+. *Quyết định kiến trúc* - Các quyết định quan trọng, kèm theo lý do.
 . *Yêu cầu chất lượng* - Các kịch bản chất lượng cụ thể.
 . *Rủi ro và nợ kỹ thuật* - Những vấn đề nào có thể xảy ra?
 . *Bảng thuật ngữ* - Định nghĩa các thuật ngữ của bạn.
