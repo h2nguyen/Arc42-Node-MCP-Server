@@ -93,7 +93,7 @@ Templates --> Types
 | Rich descriptions in tool registrations
 
 | *Structured templates*
-| Pre-built templates with guidance for each section
+| Pre-built templates for each section, with the official arc42 guidance and practical guidance on how to collect the facts and check the result (ADR-020)
 
 | *Workflow guidance*
 | `arc42-workflow-guide` tool for process overview

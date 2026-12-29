@@ -6,7 +6,7 @@ You describe in your own words what you want to document. The assistant calls th
 
 1. **Look at the state**: `arc42-status` shows whether documentation exists, and which sections are written
 2. **Create the workspace**: `arc42-init` creates it, once per project. Agree on [language](configuration.md#languages) and [format](configuration.md#formats) first, because all tools follow this choice
-3. **Get structure and guidance**: `generate-template` returns the structure of a section and the official arc42 guidance
+3. **Get structure and guidance**: `generate-template` returns the structure of a section, the official arc42 guidance, and [practical guidance](tools.md#generate-template): where to look for the facts, and questions for a self-check
 4. **Write**: `update-section` saves a section, `edit-section` changes parts of it, and `add-decision` records an ADR
 5. **Review**: `arc42-check` finds gaps and contradictions
 
@@ -86,7 +86,8 @@ The [Claude skill](claude-skill.md) contains [more examples](../.claude/skills/a
 ### For AI assistants
 
 - **Start with the state**: `arc42-status` shows whether a workspace exists and what is missing
-- **Read the guidance**: run `generate-template` before you write a section for the first time
+- **Read the guidance**: run `generate-template` before you write a section for the first time. It names places in the code to look at, and what to ask the user
+- **Check yourself**: answer the questions in `selfCheck` before you save a section
 - **Ask instead of assuming**: leave no invented values and no `[placeholders]`
 - **Pass the revision**: give `update-section` the `expectedRevision` from `get-section`, so that changes by others are not lost
 - **Use diagrams**: write Mermaid or PlantUML diagrams into the content

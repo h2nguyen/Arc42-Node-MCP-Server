@@ -149,7 +149,7 @@ The server exposes 9 tools via the MCP protocol. Every tool accepts an optional 
 
 | `generate-template`
 | `section`, `include?`, `language?`, `format?`
-| Section template and official guidance (JSON)
+| Section template, official guidance, and practical guidance (JSON)
 
 | `update-section`
 | `section`, `content`, `mode?`, `expectedRevision?`

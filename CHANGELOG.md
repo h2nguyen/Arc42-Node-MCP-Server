@@ -5,6 +5,20 @@ All notable changes to the arc42 MCP Server will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.3.0] - 2026-12-29
+
+### Added
+- `generate-template` returns practical guidance for all 12 sections in the new field `practicalGuidance`
+  - `whereToLook`: places in a code base that usually hold the facts, and what to ask the user
+  - `selfCheck`: questions to answer before the section is saved
+  - `relatedSections`: sections that have to match this one, with the reason
+  - `tips`: 47 selected tips from docs.arc42.org with title and link (CC BY-SA 4.0)
+- The practical guidance is in English for all languages, because it is written for the agent. `include: "template"` leaves it out
+- The Claude skill 3.3.0 explains how to use the practical guidance. It still works with server version 3.0.0 or later
+
+### Changed
+- The next steps of `generate-template` and the instructions of the server ask for the self-check before a section is saved
+
 ## [3.2.0] - 2026-12-29
 
 ### Changed

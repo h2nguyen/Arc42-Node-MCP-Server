@@ -7,7 +7,7 @@ You do not call these tools yourself. You ask your AI assistant, and it chooses 
 | [`arc42-workflow-guide`](#arc42-workflow-guide) | Explain the 12 sections, their order, and best practices | No            |
 | [`arc42-init`](#arc42-init)                     | Create the documentation workspace                       | Yes           |
 | [`arc42-status`](#arc42-status)                 | Show language, format, and the state of each section     | No            |
-| [`generate-template`](#generate-template)       | Get the structure and the arc42 guidance of a section    | No            |
+| [`generate-template`](#generate-template)       | Get the structure of a section, and how to write it      | No            |
 | [`get-section`](#get-section)                   | Read a section                                           | No            |
 | [`update-section`](#update-section)             | Write a whole section, or add to its end                 | Yes           |
 | [`edit-section`](#edit-section)                 | Replace exact text in a section                          | Yes           |
@@ -70,7 +70,22 @@ generate-template {
 }
 ```
 
-`template` is the structure to fill in. `guidance` is the official arc42 help text in the chosen language: what belongs into the section, why, and in which form.
+The response has three parts:
+
+| Field               | Content                                                                                     | Language           |
+|---------------------|---------------------------------------------------------------------------------------------|--------------------|
+| `template`          | The structure to fill in                                                                    | The chosen one     |
+| `guidance`          | The official arc42 help text: what belongs into the section, why, and in which form         | The chosen one     |
+| `practicalGuidance` | How to get there, see below                                                                 | Always English     |
+
+`include: "template"` returns only the template, `include: "guidance"` only the other two. Use `"template"` if you know the section already, because the guidance is longer than the template.
+
+`practicalGuidance` is written for the assistant:
+
+- `whereToLook`: places in a code base that usually hold the facts, and at last what to ask the user, because the code does not show it
+- `selfCheck`: questions to answer before you save the section. "Yes" is the good answer
+- `relatedSections`: sections that have to match this one, with the reason
+- `tips`: selected tips from [docs.arc42.org](https://docs.arc42.org) with title and link. They are licensed under CC BY-SA 4.0
 
 ## get-section
 

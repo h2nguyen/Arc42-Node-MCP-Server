@@ -1,7 +1,7 @@
 ---
 name: arc42-docs
 description: Use this skill when the user asks to "create architecture documentation", "document the architecture", "arc42", "initialize arc42", "update architecture docs", discusses architecture documentation, or wants to document system design decisions, quality requirements, deployment views, building blocks, or any of the 12 arc42 sections. Also use when the user mentions ADRs (Architecture Decision Records) in the context of arc42.
-version: 3.1.1
+version: 3.3.0
 ---
 
 # Arc42 Architecture Documentation Skill
@@ -12,7 +12,7 @@ Guide for using the `arc42-mcp-server` MCP server to create and maintain archite
 
 The `arc42-mcp-server` MCP server must be configured and running. See [setup instructions](references/setup.md) for installation and configuration.
 
-**Compatibility:** This skill requires server version 3.0.0 or later, which has 9 tools. If `edit-section`, `add-decision`, and `arc42-check` are missing, the server is older: use `update-section` with `mode: "append"` for ADRs, and pass `language` and `format` to `generate-template` explicitly. If `arc42-init` has no `docsFolder` parameter, the server is older than 3.1.0: it only knows `arc42-docs`, and `targetFolder` must be the folder that contains `arc42-docs`. If the documentation is elsewhere, ask the user to update the server instead of calling `arc42-init`.
+**Compatibility:** This skill requires server version 3.0.0 or later, which has 9 tools. If `edit-section`, `add-decision`, and `arc42-check` are missing, the server is older: use `update-section` with `mode: "append"` for ADRs, and pass `language` and `format` to `generate-template` explicitly. If `arc42-init` has no `docsFolder` parameter, the server is older than 3.1.0: it only knows `arc42-docs`, and `targetFolder` must be the folder that contains `arc42-docs`. If the documentation is elsewhere, ask the user to update the server instead of calling `arc42-init`. If `generate-template` returns no `practicalGuidance`, the server is older than 3.3.0: use the content quality rules below instead.
 
 ---
 
@@ -21,9 +21,10 @@ The `arc42-mcp-server` MCP server must be configured and running. See [setup ins
 1. **Look at the state** → `arc42-status`. It shows whether a workspace exists, its language and format, and which sections are written
 2. **No workspace yet** → agree on language and format with the user, then `arc42-init`
 3. **Get structure and guidance** → `generate-template` for the section you want to write
-4. **Collect facts** from the code base, and ask the user for what the code does not show, above all the reasons
-5. **Write** → `update-section` for a whole section, `edit-section` for changes, `add-decision` for ADRs
-6. **Review** → `arc42-check`, then compare the statements with the code yourself
+4. **Collect facts** from the places in `practicalGuidance.whereToLook`, and ask the user for what the code does not show, above all the reasons
+5. **Check yourself** → answer the questions in `practicalGuidance.selfCheck`. A "no" is a gap: close it, or tell the user about it
+6. **Write** → `update-section` for a whole section, `edit-section` for changes, `add-decision` for ADRs
+7. **Review** → `arc42-check`, then compare the statements with the code yourself
 
 `arc42-workflow-guide` explains the 12 sections and the order in more detail. Call it once if you are not familiar with arc42.
 
@@ -38,7 +39,7 @@ All tools accept `targetFolder`: the absolute path of the project, or of its doc
 | `arc42-status` | `detail?`: `concise` (default), `full` | See language, format, and the state of each section. `full` adds titles, revisions, and open points |
 | `arc42-init` | `projectName`, `language?`, `format?`, `docsFolder?`, `force?` | Create the workspace, once per project |
 | `arc42-workflow-guide` | `language?`, `format?` | Read the overview of sections, order, and best practices |
-| `generate-template` | `section`, `include?`: `all` (default), `template`, `guidance`; `language?`, `format?` | Get the structure of a section and the official arc42 guidance |
+| `generate-template` | `section`, `include?`: `all` (default), `template`, `guidance`; `language?`, `format?` | Get the structure of a section, the official arc42 guidance, and practical guidance |
 | `get-section` | `section` | Read a section and its `revision` |
 | `update-section` | `section`, `content`, `mode?`: `replace` (default), `append`; `expectedRevision?` | Write a whole section, or add to its end |
 | `edit-section` | `section`, `edits`: `[{ oldText, newText }]` | Replace exact text. Each `oldText` must occur exactly once, so no revision is needed |
@@ -46,6 +47,17 @@ All tools accept `targetFolder`: the absolute path of the project, or of its doc
 | `arc42-check` | `sections?` | Find gaps and contradictions |
 
 Language and format come from the workspace. Pass `language` or `format` to `generate-template` only to look at another variant.
+
+**Practical guidance:** `generate-template` returns `practicalGuidance` with `include: "all"` or `"guidance"`. It is always in English, also if the documentation is not.
+
+| Field | How to use it |
+|-------|---------------|
+| `whereToLook` | Search these places in the code base. They are typical, not complete, and some do not exist in every project. The last entry names what to ask the user |
+| `selfCheck` | Answer each question with the code and your text before you save. "Yes" is the good answer. Do not copy the questions into the documentation |
+| `relatedSections` | If one of them is written already, read it with `get-section` and compare names and statements |
+| `tips` | Titles of arc42 tips. Open the link only if you need the details |
+
+Use `include: "template"` when you only need the structure again.
 
 **States of a section:** `missing`, `empty` (only a heading), `template` (template text without own content), `in-progress` (open placeholders or missing parts), `written`. The state describes the structure, not whether the content is correct.
 
@@ -95,7 +107,7 @@ Start with the most impactful sections. You do NOT need to document all 12 secti
 
 ### Before Writing Any Section
 
-1. **Read the guidance** with `generate-template`
+1. **Read the guidance** with `generate-template`, and look at the places it names
 2. **Ask clarifying questions**: never assume project details. Ask about context, technologies, and reasons
 3. **Read existing content** with `get-section` and keep the `revision`
 4. **Write in the language and format of the workspace**

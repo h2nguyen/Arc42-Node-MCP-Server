@@ -81,7 +81,7 @@ No parameters. Expect all 12 sections with the state `empty`.
 { "section": "01_introduction_and_goals" }
 ```
 
-Expect a template in AsciiDoc and the arc42 guidance. The tool accepts all [12 section names](configuration.md#files-in-the-workspace).
+Expect a template in AsciiDoc, the arc42 guidance, and `practicalGuidance` with four lists. The tool accepts all [12 section names](configuration.md#files-in-the-workspace).
 
 ### 5. update-section
 

@@ -91,6 +91,15 @@ git add vendor/arc42-template src/templates/arc42-help
 
 Do not edit the files in `vendor/arc42-template/` and `src/templates/arc42-help/` by hand.
 
+## Practical guidance
+
+`src/templates/practical-guidance.ts` holds the practical guidance that `generate-template` returns for each section. It is written by hand and in English only ([ADR-020](arc42-docs/sections/09_architecture_decisions.adoc)). When you change it:
+
+- Keep it short. A test limits the length per section, because an agent reads it with every template
+- Write each question of the self-check so that "yes" is the good answer
+- Relations go both ways: if section 3 names section 5, section 5 names section 3
+- Quote the titles of the tips word for word from [docs.arc42.org](https://docs.arc42.org), and do not copy their text. No test compares them with the website, so open the page of each tip that you add
+
 ## Documentation
 
 | What you change                         | Where to describe it                                               |

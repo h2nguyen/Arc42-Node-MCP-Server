@@ -22,17 +22,18 @@ Practical examples showing how to use the arc42 MCP tools in real scenarios.
    ```
    generate-template { section: "01_introduction_and_goals" }
    ```
-4. **Ask the user** about quality goals, stakeholders, and key requirements. Do not assume
-5. Write the content:
+4. Look at the places in `practicalGuidance.whereToLook`: README, routes, issues, and changelog show the purpose and the use cases
+5. **Ask the user** about quality goals and stakeholders, because the code does not show them. Do not assume
+6. Answer the questions in `practicalGuidance.selfCheck`, then write the content:
    ```
    update-section { section: "01_introduction_and_goals", content: "..." }
    ```
    The response shows the new state of the section and what is still open
-6. Check the section:
+7. Check the section:
    ```
    arc42-check { sections: ["01_introduction_and_goals"] }
    ```
-7. Continue with the recommended order: Section 3 (Context), Section 4 (Strategy), etc.
+8. Continue with the recommended order: Section 3 (Context), Section 4 (Strategy), etc.
 
 ---
 
@@ -157,7 +158,7 @@ Practical examples showing how to use the arc42 MCP tools in real scenarios.
    ```
    arc42-init { projectName: "Mein Projekt", language: "DE", format: "asciidoc" }
    ```
-2. Templates and guidance follow the workspace, so `generate-template` returns German text without a `language` parameter
+2. Templates and guidance follow the workspace, so `generate-template` returns German text without a `language` parameter. Only `practicalGuidance` is in English
 3. Write the content in German
 
 ---
