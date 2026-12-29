@@ -616,6 +616,7 @@ This arc42 MCP Server supports multiple languages for documentation:
 | RU | Russian | Русский |
 | UKR | Ukrainian | Українська |
 | ZH | Chinese | 中文 |
+| VI | Vietnamese | Tiếng Việt |
 
 ## Getting Started
 

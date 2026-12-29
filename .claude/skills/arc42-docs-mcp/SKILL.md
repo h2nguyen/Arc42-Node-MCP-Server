@@ -1,12 +1,12 @@
 ---
 name: arc42-docs
 description: Use this skill when the user asks to "create architecture documentation", "document the architecture", "arc42", "initialize arc42", "update architecture docs", discusses architecture documentation, or wants to document system design decisions, quality requirements, deployment views, building blocks, or any of the 12 arc42 sections. Also use when the user mentions ADRs (Architecture Decision Records) in the context of arc42.
-version: 3.3.0
+version: 3.4.0
 ---
 
 # Arc42 Architecture Documentation Skill
 
-Guide for using the `arc42-mcp-server` MCP server to create and maintain architecture documentation following the proven [arc42 template](https://arc42.org/). The server provides 9 tools, supports 11 languages and 2 output formats (AsciiDoc, Markdown).
+Guide for using the `arc42-mcp-server` MCP server to create and maintain architecture documentation following the proven [arc42 template](https://arc42.org/). The server provides 9 tools, supports 12 languages and 2 output formats (AsciiDoc, Markdown).
 
 ## Prerequisites
 
@@ -153,7 +153,7 @@ If a parameter is missing, unknown, or has a value that is not allowed, the resp
 
 ## Multi-Language Support
 
-11 languages are supported. Set the language during `arc42-init`; it is stored in `config.yaml`, and all tools follow it.
+12 languages are supported (Vietnamese needs server version 3.4.0 or later). Set the language during `arc42-init`; it is stored in `config.yaml`, and all tools follow it.
 
 | Code | Language | Code  | Language   |
 |------|----------|-------|------------|
@@ -162,7 +162,7 @@ If a parameter is missing, unknown, or has a value that is not allowed, the resp
 | `ES` | Spanish  | `CZ`  | Czech      |
 | `FR` | French   | `UKR` | Ukrainian  |
 | `IT` | Italian  | `ZH`  | Chinese    |
-| `NL` | Dutch    |       |            |
+| `NL` | Dutch    | `VI`  | Vietnamese |
 
 ## Multi-Format Support
 

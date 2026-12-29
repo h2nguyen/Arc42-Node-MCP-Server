@@ -88,6 +88,7 @@ A project has one workspace. If the tools find one, `arc42-init` does not create
 | `CZ`  | Czech      | Čeština     |
 | `UKR` | Ukrainian  | Українська  |
 | `ZH`  | Chinese    | 中文        |
+| `VI`  | Vietnamese | Tiếng Việt  |
 
 Choose the language when you create the workspace:
 

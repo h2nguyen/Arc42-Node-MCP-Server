@@ -18,12 +18,12 @@ import { ALL_SECTIONS } from '../../fixtures/test-helpers.js';
 
 describe('LanguageStrategy Interface', () => {
   describe('Type Contract', () => {
-    it('should define LanguageCode type with all 11 supported languages', () => {
+    it('should define LanguageCode type with all 12 supported languages', () => {
       // Type assertion test - if this compiles, the types are correct
       const validCodes: LanguageCode[] = [
-        'EN', 'DE', 'CZ', 'ES', 'FR', 'IT', 'NL', 'PT', 'RU', 'UKR', 'ZH'
+        'EN', 'DE', 'CZ', 'ES', 'FR', 'IT', 'NL', 'PT', 'RU', 'UKR', 'ZH', 'VI'
       ];
-      expect(validCodes).toHaveLength(11);
+      expect(validCodes).toHaveLength(12);
     });
 
     it('should compile with a valid LanguageStrategy implementation', () => {

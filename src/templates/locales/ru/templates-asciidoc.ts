@@ -659,6 +659,7 @@ export function getWorkflowGuide(): string {
 |RU |Русский |Русский
 |UKR |Украинский |Українська
 |ZH |Китайский |中文
+|VI |Вьетнамский |Tiếng Việt
 |===
 
 == Начало работы

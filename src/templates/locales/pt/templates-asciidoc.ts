@@ -659,6 +659,7 @@ Este Servidor MCP arc42 suporta múltiplos idiomas para documentação:
 |RU |Russo |Русский
 |UKR |Ucraniano |Українська
 |ZH |Chinês |中文
+|VI |Vietnamita |Tiếng Việt
 |===
 
 == Começando

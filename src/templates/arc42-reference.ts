@@ -21,13 +21,13 @@ const SUBMODULE_PATH = join(__dirname, '../../vendor/arc42-template');
 const SOURCE_REPO = 'https://github.com/arc42/arc42-template';
 
 /** Supported languages in the arc42 template */
-export type Arc42Language = 'EN' | 'DE' | 'ES' | 'FR' | 'IT' | 'NL' | 'PT' | 'RU' | 'CZ' | 'UKR' | 'ZH';
+export type Arc42Language = 'EN' | 'DE' | 'ES' | 'FR' | 'IT' | 'NL' | 'PT' | 'RU' | 'CZ' | 'UKR' | 'ZH' | 'VI';
 
 /** Default language for arc42 templates */
 export const DEFAULT_LANGUAGE: Arc42Language = 'EN';
 
 /** List of all supported languages */
-export const SUPPORTED_LANGUAGES: Arc42Language[] = ['EN', 'DE', 'ES', 'FR', 'IT', 'NL', 'PT', 'RU', 'CZ', 'UKR', 'ZH'];
+export const SUPPORTED_LANGUAGES: Arc42Language[] = ['EN', 'DE', 'ES', 'FR', 'IT', 'NL', 'PT', 'RU', 'CZ', 'UKR', 'ZH', 'VI'];
 
 /**
  * Get the version file path for a specific language

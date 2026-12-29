@@ -357,6 +357,8 @@ Use Strategy Pattern with a dedicated language strategy for each of the 11 suppo
 | vendor/arc42-template/ZH/
 |===
 
+Section 8.4 lists the current languages, including those added later.
+
 '''
 
 == ADR-010: Language Configuration in config.yaml

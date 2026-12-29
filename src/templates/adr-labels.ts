@@ -74,5 +74,9 @@ export const ADR_LABELS: Record<LanguageCode, AdrLabels> = {
   ZH: labels(
     ['状态', '日期', '上下文', '决策', '后果', '正面', '负面', '考虑的替代方案'],
     ['提议', '已接受', '已弃用', '已取代']
+  ),
+  VI: labels(
+    ['Trạng thái', 'Ngày', 'Bối cảnh', 'Quyết định', 'Hệ quả', 'Tích cực', 'Tiêu cực', 'Các phương án đã cân nhắc'],
+    ['Đề xuất', 'Đã chấp nhận', 'Đã lỗi thời', 'Đã được thay thế']
   )
 };

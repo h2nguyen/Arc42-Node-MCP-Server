@@ -152,5 +152,17 @@ export const MAIN_DOCUMENT_LABELS: Record<LanguageCode, MainDocumentLabels> = {
     about: 'arc42 是软件和系统架构文档模板，由 Dr. Gernot Starke 和 Dr. Peter Hruschka 创建。',
     templateReference: '所用模板',
     acknowledgement: '本文档使用了 arc42 架构模板（https://arc42.org ）的内容。该模板由 Dr. Gernot Starke、Dr. Peter Hruschka 及贡献者创建。'
+  },
+  VI: {
+    title: 'Tài liệu kiến trúc',
+    intro: ['Tài liệu này mô tả kiến trúc của ', ' theo mẫu arc42.'],
+    contents: 'Mục lục',
+    version: 'Phiên bản',
+    draft: 'Bản nháp',
+    language: 'Ngôn ngữ',
+    aboutTitle: 'Về arc42',
+    about: 'arc42, mẫu tài liệu cho kiến trúc phần mềm và hệ thống, do Dr. Gernot Starke và Dr. Peter Hruschka xây dựng.',
+    templateReference: 'Mẫu được sử dụng',
+    acknowledgement: 'Tài liệu này sử dụng nội dung của mẫu kiến trúc arc42, https://arc42.org. Tác giả: Dr. Gernot Starke, Dr. Peter Hruschka và những người đóng góp.'
   }
 };

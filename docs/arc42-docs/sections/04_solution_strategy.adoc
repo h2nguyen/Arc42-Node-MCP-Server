@@ -219,7 +219,7 @@ ADOC -[hidden]-> ADP
 | `createLanguageStrategy()` creates strategies with format plugins
 
 | *Fallback Support*
-| `createFormatPluginsWithFallback()` for a language without templates in one format. All 11 languages have both
+| `createFormatPluginsWithFallback()` for a language without templates in one format. All 12 languages have both
 
 | *Format Detection*
 | `config.yaml` names the format. Without it, the existing section files decide

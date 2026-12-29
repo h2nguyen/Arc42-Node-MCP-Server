@@ -6,7 +6,7 @@
  * License: CC BY-SA 4.0, see LICENSE-ARC42.
  */
 
-export const TEMPLATE_COMMIT = 'b0620339647143e1f15a689a97e36ab7fd886b74';
+export const TEMPLATE_COMMIT = 'd443f8d1e1f4c4e97839fde3ceb0df5826deac47';
 
 export const TEMPLATE_VERSIONS = {
   "EN": {
@@ -52,5 +52,9 @@ export const TEMPLATE_VERSIONS = {
   "ZH": {
     "version": "9.1.3-ZH",
     "date": "11月 2026"
+  },
+  "VI": {
+    "version": "9.1.3-VI",
+    "date": "tháng 12 năm 2026"
   }
 } as const;
