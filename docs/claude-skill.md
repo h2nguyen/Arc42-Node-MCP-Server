@@ -2,7 +2,7 @@
 
 The repository contains a [skill](https://code.claude.com/docs/en/skills) for Claude Code. It teaches Claude how to document an architecture with the arc42 MCP server, so you do not have to explain it in every session:
 
-- The workflow: look at the state, create the workspace, read the guidance, write, check
+- The workflow: look at the state, create the workspace, read the guidance, collect the facts, write, check
 - The nine tools with their parameters and responses
 - Which sections to write first
 - To ask you for reasons and facts instead of assuming them

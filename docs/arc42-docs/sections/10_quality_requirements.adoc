@@ -253,7 +253,7 @@ And: Changes isolated to the new file and src/tools/index.ts
 | L-1
 | A team creates its workspace in one of the 11 languages
 | Language of templates, arc42 guidance, section titles, and ADR headings
-| All in the chosen language, in both formats
+| All in the chosen language, in both formats. Only the practical guidance for the agent is in English (ADR-020)
 
 | L-2
 | A tool call names an unsupported language

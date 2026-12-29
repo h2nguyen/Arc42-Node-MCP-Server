@@ -724,3 +724,43 @@ Texts of earlier versions stay in `src/templates/previous-templates/`, one file 
 
 * *The long Markdown structure for all*: further away from arc42, and 15 of 22 template sets would need new texts
 * *Generate Markdown from AsciiDoc at runtime*: no second file per language, but ADR-011 chose native templates, and the server would need a converter
+
+== ADR-020: Practical Guidance in English Only
+
+=== Status
+
+Accepted (Date: 2026-12-29)
+
+=== Context
+
+The official help texts (ADR-017) explain what belongs into a section, but not where the facts are and how to recognize a good result. With these texts alone, an agent can fill in the template like a form, without useful content. The compact templates of ADR-019 made this more important, because they contain fewer hints.
+
+docs.arc42.org has 145 tips for this. They are only available in English and licensed under CC BY-SA 4.0.
+
+=== Decision
+
+`generate-template` returns practical guidance for each section next to the official help texts: typical places for the facts in a code base, questions for a self-check, related sections with the reason, and three to five selected arc42 tips. It is written by hand in `src/templates/practical-guidance.ts`.
+
+* It is in English for all workspaces, because the agent reads it and it does not become part of the documentation. Descriptions, messages, and next steps of the tools are in English as well
+* Tips are quoted by title and link only
+* The length per section is limited by a test, and `include: "template"` leaves the guidance out
+
+=== Consequences
+
+*Positive:*
+
+* Agents know where to look, what to ask the user, and when a section is good enough
+* New languages need no translation of these texts, and nobody has to review them in 12 or more languages
+* Other tools can use the relations between the sections, for example to suggest the next step
+
+*Negative:*
+
+* A response in another language contains English text. An agent could copy it into the documentation
+* Each call with guidance costs an agent up to 2000 more characters
+* No test notices when a tip on docs.arc42.org changes its title or its address
+
+=== Alternatives Considered
+
+* *Translate the guidance into all languages*: about 140 texts per language without a native reviewer, and the tips stay in English anyway
+* *Copy the text of the tips*: longer responses, and our own texts would be mixed with texts under CC BY-SA 4.0
+* *A separate tool*: one more call for each section, and agents could miss it

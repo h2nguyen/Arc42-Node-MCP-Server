@@ -121,8 +121,9 @@ note bottom of STATUS
 end note
 
 note bottom of GT
-  Returns template
-  and arc42 guidance
+  Returns template,
+  arc42 guidance, and
+  practical guidance
   + language param
   + format param
 end note
@@ -250,6 +251,7 @@ package "Templates Layer" {
     component "templates/arc42-reference.ts" as AR
     component "templates/arc42-help/" as AH
     component "templates/adr-labels.ts" as AL
+    component "templates/practical-guidance.ts" as PG
 
     TI --> Locales
     TI --> Formats
@@ -274,6 +276,12 @@ end note
 note bottom of AH
   Official help texts in 11 languages
   and template versions, generated
+end note
+
+note bottom of PG
+  Where to look, self-check,
+  related sections, and tips
+  per section, in English
 end note
 @enduml
 ----
@@ -420,6 +428,7 @@ src/
 │   ├── main-document.ts     # Texts of the main document in 11 languages
 │   ├── previous-templates/  # Titles and texts of earlier versions, to recognize them
 │   ├── arc42-help/          # Official help texts, generated from the submodule
+│   ├── practical-guidance.ts # Where to look, self-check, related sections, and tips
 │   │
 │   ├── formats/             # Output format support
 │   │   ├── index.ts                    # Barrel export + utilities

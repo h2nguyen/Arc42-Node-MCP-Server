@@ -95,7 +95,7 @@ You already have arc42 documentation in this layout, for example in `docs/archit
 | [`arc42-workflow-guide`](docs/tools.md#arc42-workflow-guide)  | Explain the 12 sections, their order, and best practices |
 | [`arc42-init`](docs/tools.md#arc42-init)                      | Create the documentation workspace                       |
 | [`arc42-status`](docs/tools.md#arc42-status)                  | Show language, format, and the state of each section     |
-| [`generate-template`](docs/tools.md#generate-template)        | Get the structure and the arc42 guidance of a section    |
+| [`generate-template`](docs/tools.md#generate-template)        | Get the structure of a section, and how to write it      |
 | [`get-section`](docs/tools.md#get-section)                    | Read a section                                           |
 | [`update-section`](docs/tools.md#update-section)              | Write a whole section, or add to its end                 |
 | [`edit-section`](docs/tools.md#edit-section)                  | Replace exact text in a section                          |
