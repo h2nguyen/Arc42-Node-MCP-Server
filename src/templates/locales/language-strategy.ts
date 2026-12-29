@@ -32,13 +32,14 @@ export type LanguageCode =
   | 'PT'   // Portuguese (Português)
   | 'RU'   // Russian (Русский)
   | 'UKR'  // Ukrainian (Українська)
-  | 'ZH';  // Chinese (中文)
+  | 'ZH'   // Chinese (中文)
+  | 'VI';  // Vietnamese (Tiếng Việt)
 
 /**
  * Array of all supported language codes
  */
 export const SUPPORTED_LANGUAGE_CODES: readonly LanguageCode[] = [
-  'EN', 'DE', 'CZ', 'ES', 'FR', 'IT', 'NL', 'PT', 'RU', 'UKR', 'ZH'
+  'EN', 'DE', 'CZ', 'ES', 'FR', 'IT', 'NL', 'PT', 'RU', 'UKR', 'ZH', 'VI'
 ] as const;
 
 /**

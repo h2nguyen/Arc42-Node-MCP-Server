@@ -691,6 +691,7 @@ Dieser arc42 MCP Server unterstützt mehrere Sprachen für die Dokumentation:
 |RU |Russisch |Русский
 |UKR |Ukrainisch |Українська
 |ZH |Chinesisch |中文
+|VI |Vietnamesisch |Tiếng Việt
 |===
 
 == Erste Schritte

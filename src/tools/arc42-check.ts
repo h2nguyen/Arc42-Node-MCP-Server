@@ -151,9 +151,12 @@ function checkDecisions(workspace: Workspace, loaded: LoadedSection): CheckFindi
         message: `${id} is already used in line ${first}`
       });
     }
-    const body = normalizeTitle(record.body);
+    const body = ` ${normalizeTitle(record.body)} `;
+    // As part of a word, "hệ quả" is also in "hệ quản trị" and "có thể quản lý".
+    const states = (label: string) =>
+      body.includes(workspace.config.language === 'VI' ? ` ${normalizeTitle(label)} ` : normalizeTitle(label));
     const missing = (['status', 'context', 'decision', 'consequences'] as const).filter(field =>
-      ![ADR_LABELS[workspace.config.language], ADR_LABELS.EN].some(labels => body.includes(normalizeTitle(labels[field])))
+      ![ADR_LABELS[workspace.config.language], ADR_LABELS.EN].some(labels => states(labels[field]))
     );
     if (missing.length > 0) {
       findings.push({
@@ -182,7 +185,7 @@ export function extractQualityGoals(content: string, format: OutputFormatCode, t
     .filter(({ text }) => text.startsWith('|') && !/^\|(?:={3,}|[\s:|-]+)$/.test(text))
     .map(({ text }) => text.replace(/^\||\|$/g, '').split('|').map(plain));
   if (rows.length > 1) {
-    const isRank = (cell: string) => /^(?:\d+\.?|[a-z]{1,4}-?\d+|high|medium|low|hoch|mittel|niedrig)?$/i.test(cell);
+    const isRank = (cell: string) => /^(?:\d+\.?|[a-z]{1,4}-?\d+|high|medium|low|hoch|mittel|niedrig|cao|trung bình|thấp)?$/i.test(cell);
     // One cell per line is common in AsciiDoc; the header row tells the width.
     const width = Math.max(...rows.map(row => row.length));
     const cells = rows.every(row => row.length === width)
@@ -208,6 +211,24 @@ function stems(text: string): string[] {
     .map(word => word.slice(0, 5));
 }
 
+/** A Vietnamese syllable without tone marks. Anything else, such as "latency", is a foreign word. */
+const VIETNAMESE_SYLLABLE = /^(?:ngh?|gh|gi|kh|nh|ph|qu|th|tr|ch|[bcdđghklmnprstvx])?[aeiouy]{1,3}(?:ch|ng|nh|[cmnpt])?$/;
+
+/**
+ * Vietnamese puts a space between syllables, not words, and "tính", "độ", or "khả năng" starts most quality goals.
+ * So two neighboring syllables of the rest have to match, or a foreign word. The spaces mark the word boundaries.
+ */
+function vietnameseStems(text: string): string[] {
+  const syllables = normalizeTitle(text).replace(/^(?:tinh|đo|kha nang) (?=\S+ )/, '').split(' ');
+  const pairs = syllables.slice(1).map((syllable, index) => `${syllables[index]} ${syllable}`);
+  const foreign = syllables.filter(word => /^[a-z]{2,}$/.test(word) && !VIETNAMESE_SYLLABLE.test(word));
+  return [
+    // "sử dụng" is also the everyday verb "to use", so usability needs "dễ sử".
+    ...(pairs.length > 0 ? pairs.filter(pair => pair !== 'su dung') : syllables.filter(Boolean)).map(term => ` ${term} `),
+    ...foreign.map(word => word.length < 5 ? ` ${word} ` : ` ${word.slice(0, 5)}`)
+  ];
+}
+
 async function checkQualityGoals(workspace: Workspace, loaded: Map<Arc42Section, LoadedSection>): Promise<CheckFinding[]> {
   const goalsSection = loaded.get('01_introduction_and_goals');
   const requirements = loaded.get('10_quality_requirements');
@@ -216,9 +237,10 @@ async function checkQualityGoals(workspace: Workspace, loaded: Map<Arc42Section,
   if (!isWritten(goalsSection) || !isWritten(requirements)) return [];
 
   const titles = (await getPartTitles('01_introduction_and_goals', workspace.config.language))[1];
-  const text = normalizeTitle(requirements.content);
+  const text = ` ${normalizeTitle(requirements.content)} `;
+  const stemsOf = workspace.config.language === 'VI' ? vietnameseStems : stems;
   return extractQualityGoals(goalsSection.content, goalsSection.format, titles)
-    .filter(goal => stems(goal).length > 0 && !stems(goal).some(stem => text.includes(stem)))
+    .filter(goal => stemsOf(goal).length > 0 && !stemsOf(goal).some(stem => text.includes(stem)))
     .map(goal => ({
       severity: 'warning',
       rule: 'goal-without-requirement',

@@ -659,6 +659,7 @@ Deze arc42 MCP Server ondersteunt meerdere talen voor documentatie:
 |RU |Russisch |Русский
 |UKR |Oekraiens |Українська
 |ZH |Chinees |中文
+|VI |Vietnamees |Tiếng Việt
 |===
 
 == Aan de Slag

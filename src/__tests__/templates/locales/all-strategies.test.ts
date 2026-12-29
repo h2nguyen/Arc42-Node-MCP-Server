@@ -1,5 +1,5 @@
 /**
- * Parameterized tests for all 11 language strategies
+ * Parameterized tests for all 12 language strategies
  *
  * Tests that all language strategies implement the LanguageStrategy interface
  * correctly and return valid content for all 12 arc42 sections.
@@ -24,6 +24,7 @@ import { portugueseStrategy } from '../../../templates/locales/pt/index.js';
 import { russianStrategy } from '../../../templates/locales/ru/index.js';
 import { ukrainianStrategy } from '../../../templates/locales/ukr/index.js';
 import { chineseStrategy } from '../../../templates/locales/zh/index.js';
+import { vietnameseStrategy } from '../../../templates/locales/vi/index.js';
 
 // All strategies with their expected metadata
 const strategies: Array<{
@@ -42,7 +43,8 @@ const strategies: Array<{
   { strategy: portugueseStrategy, code: 'PT', name: 'Portuguese', nativeName: 'Português' },
   { strategy: russianStrategy, code: 'RU', name: 'Russian', nativeName: 'Русский' },
   { strategy: ukrainianStrategy, code: 'UKR', name: 'Ukrainian', nativeName: 'Українська' },
-  { strategy: chineseStrategy, code: 'ZH', name: 'Chinese', nativeName: '中文' }
+  { strategy: chineseStrategy, code: 'ZH', name: 'Chinese', nativeName: '中文' },
+  { strategy: vietnameseStrategy, code: 'VI', name: 'Vietnamese', nativeName: 'Tiếng Việt' }
 ];
 
 describe('All Language Strategies', () => {
@@ -240,6 +242,23 @@ describe('All Language Strategies', () => {
   });
 
   describe('Content quality', () => {
+    it('should use composed Unicode characters (NFC)', () => {
+      for (const { strategy, code } of strategies) {
+        const texts = ARC42_SECTIONS.flatMap(section => [
+          strategy.getSectionTitle(section).title,
+          strategy.getSectionDescription(section).description
+        ]);
+        for (const format of ['markdown', 'asciidoc'] as const) {
+          texts.push(
+            ...ARC42_SECTIONS.map(section => strategy.getTemplateForFormat(section, format)),
+            strategy.getWorkflowGuideForFormat(format),
+            strategy.getReadmeContentForFormat(undefined, format)
+          );
+        }
+        expect(texts.filter(text => text !== text.normalize('NFC')), code).toEqual([]);
+      }
+    });
+
     it('should have unique section titles per language (not all empty)', () => {
       // For each language, collect all titles and verify they're not all empty
       for (const { strategy, code } of strategies) {

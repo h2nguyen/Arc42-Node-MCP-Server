@@ -52,7 +52,8 @@ describe('arc42-init', () => {
       const languageOptions = arc42InitInputSchema.language.unwrap().unwrap().options;
       expect(languageOptions).toContain('EN');
       expect(languageOptions).toContain('DE');
-      expect(languageOptions).toHaveLength(11);
+      expect(languageOptions).toContain('VI');
+      expect(languageOptions).toHaveLength(12);
     });
   });
 

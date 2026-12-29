@@ -659,6 +659,7 @@ Tento arc42 MCP Server podporuje více jazyků pro dokumentaci:
 |RU |Ruština |Русский
 |UKR |Ukrajinština |Українська
 |ZH |Čínština |中文
+|VI |Vietnamština |Tiếng Việt
 |===
 
 == Začátek práce

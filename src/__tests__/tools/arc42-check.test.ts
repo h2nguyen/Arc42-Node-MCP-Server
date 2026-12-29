@@ -124,6 +124,66 @@ describe('arc42-check', () => {
     expect(found[0]).toMatchObject({ rule, section, severity: 'warning', ...expected });
   });
 
+  describe('in Vietnamese', () => {
+    beforeEach(() => {
+      writeFileSync(join(context.workspaceRoot, 'config.yaml'), 'projectName: Shop\nlanguage: VI\nformat: markdown\n');
+    });
+
+    const missingGoals = async (goals: string[], scenarios: string, rank = (index: number) => String(index + 1)) => {
+      const rows = goals.map((goal, index) => `| ${rank(index)} | ${goal} |`).join('\n');
+      write('01_introduction_and_goals',
+        `# Giới thiệu và mục tiêu\n\n## Mục tiêu chất lượng\n\n| Mức ưu tiên | Mục tiêu chất lượng |\n|---|---|\n${rows}\n`);
+      write('10_quality_requirements', `# Yêu cầu chất lượng\n\n## Kịch bản chất lượng\n\n${scenarios}\n`);
+      return (await findings(['10_quality_requirements']))
+        .filter(({ rule }) => rule === 'goal-without-requirement')
+        .map(({ message }) => /"([^"]+)"/.exec(message)?.[1]);
+    };
+
+    it.each([
+      ['Hiệu năng', 'Khả năng mở rộng'],
+      ['Tính bảo mật', 'Tính linh hoạt được đảm bảo'],
+      ['Khả năng bảo trì', 'Khả năng mở rộng được đảm bảo'],
+      ['Độ tin cậy cao', 'Tốc độ cao'],
+      ['Tính an toàn', 'Dữ liệu được xóa hoàn toàn'],
+      ['Tính mở', 'Tính mới của dữ liệu'],
+      ['Tính dễ sử dụng', 'Hệ thống sử dụng PostgreSQL'],
+      ['Latency thấp', 'Chi phí thấp']
+    ])('reports the goal %s if section 10 only says: %s', async (goal, scenarios) => {
+      expect(await missingGoals([goal], scenarios)).toEqual([goal]);
+    });
+
+    it.each([
+      ['Hiệu năng', 'Hiệu năng tốt.'],
+      ['Tính bảo mật', '**Bảo mật**: khóa tài khoản'],
+      ['Độ tin cậy cao', 'Hệ thống tin cậy'],
+      ['Tính mở', 'Tính mở'],
+      ['Tính dễ sử dụng', 'Người mới thấy dễ sử dụng'],
+      ['Latency thấp', 'Latency p95 dưới 200 ms'],
+      ['Uptime cao', 'Uptime 99,9 %'],
+      ['UX tốt', 'UX: tối đa 3 bước'],
+      ['Security', 'Secure by default']
+    ])('accepts the goal %s if section 10 says: %s', async (goal, scenarios) => {
+      expect(await missingGoals([goal], scenarios)).toEqual([]);
+    });
+
+    it('does not take the priority for the goal', async () => {
+      const priorities = ['Cao', 'Trung bình', 'Thấp'];
+      const goals = ['Tính bảo mật', 'Hiệu năng', 'Độ tin cậy'];
+      expect(await missingGoals(goals, 'Mức cao, trung bình, thấp.', index => priorities[index])).toEqual(goals);
+    });
+
+    it('does not take a part of another word for the consequences of a decision', async () => {
+      const decision = (end: string) => write('09_architecture_decisions',
+        `# Quyết định kiến trúc\n\n## ADR-001: Dùng PostgreSQL\n\n**Trạng thái**: Đã chấp nhận\n\n**Bối cảnh**: Đơn hàng\n\n**Quyết định**: Dùng hệ quản trị cơ sở dữ liệu PostgreSQL\n${end}`);
+
+      decision('');
+      expect((await findings(['09_architecture_decisions'])).map(({ message }) => message))
+        .toEqual(['ADR-001 does not state: consequences']);
+      decision('\n**Hệ quả**: thêm một dịch vụ\n');
+      expect(await findings(['09_architecture_decisions'])).toEqual([]);
+    });
+  });
+
   it('reports a duplicate decision number', async () => {
     const decision = COMPLETE['09_architecture_decisions'];
     write('09_architecture_decisions', `${decision}\n${decision.slice(decision.indexOf('## ADR'))}`);

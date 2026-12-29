@@ -616,6 +616,7 @@ export function getWorkflowGuide(): string {
 | RU | Російська | Русский |
 | UKR | Українська | Українська |
 | ZH | Китайська | 中文 |
+| VI | В'єтнамська | Tiếng Việt |
 
 ## Початок роботи
 

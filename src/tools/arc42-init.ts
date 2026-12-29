@@ -38,7 +38,7 @@ import { formatSchema, languageSchema, responseSchema } from './schemas.js';
 export const arc42InitInputSchema = {
   projectName: z.string().describe('Name of the project being documented'),
   language: languageSchema.optional().default(DEFAULT_LANGUAGE).describe(
-    'Language of the documentation: EN, DE, CZ (Czech), ES, FR, IT, NL, PT, RU, UKR (Ukrainian), ZH'
+    'Language of the documentation: EN, DE, CZ (Czech), ES, FR, IT, NL, PT, RU, UKR (Ukrainian), ZH, VI (Vietnamese)'
   ),
   format: formatSchema.optional().default(DEFAULT_OUTPUT_FORMAT).describe('markdown (md) or asciidoc (adoc)'),
   docsFolder: z.enum(KNOWN_DOCS_FOLDERS).optional().describe(

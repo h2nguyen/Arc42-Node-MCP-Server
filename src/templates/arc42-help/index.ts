@@ -23,7 +23,8 @@ const LOADERS: Record<LanguageCode, () => Promise<{ help: SectionHelp }>> = {
   PT: () => import('./pt.js'),
   RU: () => import('./ru.js'),
   UKR: () => import('./ukr.js'),
-  ZH: () => import('./zh.js')
+  ZH: () => import('./zh.js'),
+  VI: () => import('./vi.js')
 };
 
 export async function getSectionHelp(section: Arc42Section, language: LanguageCode) {

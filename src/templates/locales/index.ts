@@ -52,6 +52,7 @@ import { russianStrategy } from './ru/index.js';
 import { czechStrategy } from './cz/index.js';
 import { ukrainianStrategy } from './ukr/index.js';
 import { chineseStrategy } from './zh/index.js';
+import { vietnameseStrategy } from './vi/index.js';
 
 /**
  * Global language registry instance
@@ -74,6 +75,7 @@ languageRegistry.register(russianStrategy);
 languageRegistry.register(czechStrategy);
 languageRegistry.register(ukrainianStrategy);
 languageRegistry.register(chineseStrategy);
+languageRegistry.register(vietnameseStrategy);
 
 /**
  * Global language factory instance
@@ -103,6 +105,7 @@ export { russianStrategy } from './ru/index.js';
 export { czechStrategy } from './cz/index.js';
 export { ukrainianStrategy } from './ukr/index.js';
 export { chineseStrategy } from './zh/index.js';
+export { vietnameseStrategy } from './vi/index.js';
 
 /**
  * Helper function to get the default language code

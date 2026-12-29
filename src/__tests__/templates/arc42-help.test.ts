@@ -79,8 +79,8 @@ describe.each(SUPPORTED_LANGUAGE_CODES)('arc42 9.x content in %s', language => {
         expect(['empty', 'template'], section).toContain(state);
         open.push(...placeholders.map(({ text }) => text));
       }
-      // The rows of the stakeholder table until 3.1.1
-      if (section === '01_introduction_and_goals') expect(open.length).toBeGreaterThanOrEqual(6);
+      // The rows of the stakeholder table until 3.1.1. Vietnamese came later.
+      if (section === '01_introduction_and_goals' && language !== 'VI') expect(open.length).toBeGreaterThanOrEqual(6);
     }
   });
 
