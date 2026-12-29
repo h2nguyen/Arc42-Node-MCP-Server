@@ -3,6 +3,7 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { WRITING_ORDER } from '../../templates/writing-order.js';
 import { arc42WorkflowGuideHandler, arc42WorkflowGuideInputSchema, arc42WorkflowGuideDescription } from '../../tools/arc42-workflow-guide.js';
 import { createTestContext } from '../fixtures/test-helpers.js';
 import type { ToolContext } from '../../types.js';
@@ -88,6 +89,11 @@ describe('arc42-workflow-guide', () => {
       const guide = result.data.guide as string;
 
       expect(guide).toContain('Best Practices');
+    });
+
+    it('should return the writing order with reasons, also in other languages', async () => {
+      const { data } = await arc42WorkflowGuideHandler({ language: 'VI' }, context);
+      expect(data.writingOrder).toEqual(WRITING_ORDER);
     });
 
     it('should include available tools', async () => {

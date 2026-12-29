@@ -146,9 +146,12 @@ describe('arc42-status', () => {
       });
     });
 
-    it('should name the next section to work on', async () => {
+    it('should name the next section to work on, and why', async () => {
       await initialize();
-      expect((await arc42StatusHandler({}, context)).nextSteps).toEqual([`Continue with ${SECTION} (missing)`]);
+      expect((await arc42StatusHandler({}, context)).nextSteps).toEqual([
+        `Next unfinished section: ${SECTION} (missing). The quality goals and stakeholders decide what matters in all other sections`,
+        'If the documentation is complete without it, review it with arc42-check'
+      ]);
     });
 
     it('should recommend a check when every section is written', async () => {

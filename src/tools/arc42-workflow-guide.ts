@@ -1,9 +1,10 @@
 import { z } from 'zod';
 import { getWorkflowGuideForFormat, normalizeOutputFormatCode } from '../templates/index.js';
+import { WRITING_ORDER } from '../templates/writing-order.js';
 import type { ToolContext, ToolResponse } from '../types.js';
 import { isInitialized, locateWorkspace, readConfig } from '../workspace.js';
 import { resolveLanguage } from './language.js';
-import { formatSchema, languageSchema, responseSchema, targetFolderSchema } from './schemas.js';
+import { formatSchema, languageSchema, responseSchema, sectionSchema, targetFolderSchema } from './schemas.js';
 
 export const arc42WorkflowGuideInputSchema = {
   language: languageSchema.optional().describe('Default: the language of the workspace, otherwise EN'),
@@ -11,12 +12,13 @@ export const arc42WorkflowGuideInputSchema = {
   targetFolder: targetFolderSchema
 };
 
-export const arc42WorkflowGuideDescription = `Get the arc42 architecture documentation workflow guide: an overview of the 12 sections, the order to write them in, and best practices.
+export const arc42WorkflowGuideDescription = `Get the arc42 architecture documentation workflow guide: an overview of the 12 sections, best practices, and in writingOrder the recommended order to write the sections in, with reasons.
 
 Read it once when you start a documentation effort and do not know arc42 yet. For what belongs into a single section use generate-template.`;
 
 export const arc42WorkflowGuideOutputSchema = responseSchema({
   guide: z.string(),
+  writingOrder: z.array(z.object({ section: sectionSchema, why: z.string() })),
   language: z.string(),
   format: z.enum(['markdown', 'asciidoc']),
   workspaceRoot: z.string(),
@@ -41,6 +43,7 @@ export async function arc42WorkflowGuideHandler(
     message: `arc42 workflow guide loaded successfully (language: ${language}, format: ${format})`,
     data: {
       guide: getWorkflowGuideForFormat(language, format),
+      writingOrder: [...WRITING_ORDER],
       language,
       format,
       workspaceRoot: root,

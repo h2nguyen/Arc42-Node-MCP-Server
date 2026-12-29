@@ -7,8 +7,9 @@ import {
   withSectionLock,
   writeSection
 } from '../workspace.js';
+import { nextStepsAfterWrite } from './next-steps.js';
 import { requireSection, responseSchema, sectionSchema, targetFolderSchema } from './schemas.js';
-import { describeWrite, nextStepsAfterWrite, writeResultShape } from './update-section.js';
+import { describeWrite, revisionConflict, writeResultShape } from './update-section.js';
 
 export const editSectionInputSchema = {
   section: sectionSchema.describe('The section to edit'),
@@ -16,6 +17,9 @@ export const editSectionInputSchema = {
     oldText: z.string().min(1).describe('Exact text to replace, including line breaks. It must occur exactly once.'),
     newText: z.string().describe('The text to put in its place. Empty deletes oldText.')
   })).min(1).describe('Replacements, applied in this order'),
+  expectedRevision: z.string().optional().describe(
+    'The revision get-section returned. With it, the edit fails if somebody changed the section in the meantime. Without it, oldText still has to match.'
+  ),
   targetFolder: targetFolderSchema
 };
 
@@ -53,6 +57,9 @@ export async function editSectionHandler(
         return { success: false, message: `Section ${section} does not exist yet. Create it with update-section.` };
       }
 
+      const conflict = revisionConflict(section, args.expectedRevision as string | undefined, existing);
+      if (conflict) return conflict;
+
       const lineBreak = existing.includes('\r\n') ? '\r\n' : '\n';
       let content = existing;
       for (const [index, edit] of edits.entries()) {
@@ -77,7 +84,8 @@ export async function editSectionHandler(
         success: true,
         message: `Section ${section} edited successfully (${edits.length} ${edits.length === 1 ? 'edit' : 'edits'})`,
         data: { ...result, editsApplied: edits.length },
-        nextSteps: nextStepsAfterWrite(result)
+        // Many edits only change the wording.
+        nextSteps: await nextStepsAfterWrite(workspace, result, 'If the facts changed, compare with')
       };
     });
   } catch (error: unknown) {

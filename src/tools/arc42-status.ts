@@ -12,6 +12,7 @@ import {
   type ToolResponse
 } from '../types.js';
 import { findSectionFile, openWorkspace, readSection, revisionOf, type Workspace } from '../workspace.js';
+import { nextSection, type SectionStates } from './next-steps.js';
 import { responseSchema, stateSchema, targetFolderSchema } from './schemas.js';
 
 export const arc42StatusInputSchema = {
@@ -49,22 +50,6 @@ export const arc42StatusOutputSchema = responseSchema({
   arc42Template: z.string().optional(),
   warnings: z.array(z.string()).optional()
 });
-
-/** Most valuable sections first; the same order as in the workflow guide of the skill */
-const WRITING_ORDER: readonly Arc42Section[] = [
-  '01_introduction_and_goals',
-  '03_context_and_scope',
-  '04_solution_strategy',
-  '05_building_block_view',
-  '09_architecture_decisions',
-  '02_architecture_constraints',
-  '06_runtime_view',
-  '07_deployment_view',
-  '08_concepts',
-  '10_quality_requirements',
-  '11_technical_risks',
-  '12_glossary'
-];
 
 async function describeSection(workspace: Workspace, section: Arc42Section, full: boolean) {
   const { language } = workspace.config;
@@ -112,7 +97,7 @@ export async function arc42StatusHandler(
         ? [`The project also has arc42 documentation in ${others.join(' and ')}, which the tools do not use. Ask the user which one to keep`]
         : [])
     ];
-    const next = WRITING_ORDER.find(section => sections[section].state !== 'written');
+    const states = Object.fromEntries(entries.map(([section, { state }]) => [section, state])) as SectionStates;
     return {
       success: true,
       message: `${progress.written ?? 0}/${ARC42_SECTIONS.length} sections written`,
@@ -126,11 +111,7 @@ export async function arc42StatusHandler(
         ...(full && { arc42Template: getArc42ReferenceString(config.language) }),
         ...(warnings.length > 0 && { warnings })
       },
-      nextSteps: [
-        next
-          ? `Continue with ${next} (${sections[next].state})`
-          : 'Review the documentation with arc42-check'
-      ]
+      nextSteps: nextSection(states)
     };
   } catch (error: unknown) {
     return { success: false, message: `Failed to check status: ${getErrorMessage(error)}` };
