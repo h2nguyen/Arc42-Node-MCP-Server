@@ -5,6 +5,22 @@ All notable changes to the arc42 MCP Server will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.0] - 2026-12-29
+
+### Added
+- `arc42-check` warns if section 4 does not mention a quality goal from section 1 (`goal-without-approach`)
+- `arc42-check` warns if section 5 does not mention an external partner from the context table in section 3 (`partner-without-building-block`). People are left out: actors in the diagrams of section 3, stakeholders from section 1, and names such as "End users", in all 12 languages
+- `arc42-check` returns `questions` that need judgment, with the names of the quality goals and partners. The agent answers them with the code. They only ask about sections with own content
+- Findings from a comparison name the other section in `comparedWith`, and appear if one of the two sections is requested
+- If section 4, 5, or 10 is empty or missing, the finding names the quality goals or partners that it should cover
+- The Claude skill 3.6.0 explains the questions. It still works with server version 3.0.0 or later
+
+### Fixed
+- `arc42-check` read quality goals from the wrong column if a cell of the table contained only a dash, if cells spanned several rows or columns, or if the table had other priorities than numbers and high, medium, low
+- `arc42-check` took the points below a quality goal in a list for goals of their own
+- `arc42-check` did not recognize "tests" for the goal "Testability", "scale" for "Scalability", or "safe" for "Safety", and accordingly in other languages
+- `arc42-check` accepted "Interface" as a mention of the goal "Internationalization"
+
 ## [3.5.0] - 2026-12-29
 
 ### Added
