@@ -277,6 +277,10 @@
 | *ZH*
 | Chinese
 | 中文
+
+| *VI*
+| Vietnamese
+| Tiếng Việt
 |===
 
 == Supported Output Format Codes

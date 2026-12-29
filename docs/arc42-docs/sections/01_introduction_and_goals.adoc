@@ -43,7 +43,7 @@ The *Arc42 Node MCP Server* is a Model Context Protocol (MCP) server that enable
 | Should
 
 | FR-9
-| Multi-language template support (11 languages)
+| Multi-language template support (12 languages)
 | Should
 
 | FR-10

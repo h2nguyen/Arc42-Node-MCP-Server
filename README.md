@@ -19,7 +19,7 @@ This MCP server brings arc42 to the age of AI-assisted development, allowing you
 
 - 🤖 Generate architecture documentation with AI assistance
 - 📊 Follow the proven structure across twelve well-defined sections
-- 📖 Work with the official arc42 help texts in 11 languages
+- 📖 Work with the official arc42 help texts in 12 languages
 - ✅ See which sections are written, and find gaps and contradictions
 - 🔄 Maintain consistent, up-to-date architecture docs
 - 🌍 Share knowledge across worldwide development teams
@@ -102,7 +102,7 @@ You already have arc42 documentation in this layout, for example in `docs/archit
 | [`add-decision`](docs/tools.md#add-decision)                  | Add an architecture decision record (ADR)                |
 | [`arc42-check`](docs/tools.md#arc42-check)                    | Find gaps and contradictions                             |
 
-**Languages**: English, German, Spanish, French, Italian, Dutch, Portuguese, Russian, Czech, Ukrainian, and Chinese. **Formats**: AsciiDoc (default) and Markdown. You choose both when you create the workspace, see [Configuration](docs/configuration.md#languages).
+**Languages**: English, German, Spanish, French, Italian, Dutch, Portuguese, Russian, Czech, Ukrainian, Chinese, and Vietnamese. **Formats**: AsciiDoc (default) and Markdown. You choose both when you create the workspace, see [Configuration](docs/configuration.md#languages).
 
 ## 📖 Documentation
 

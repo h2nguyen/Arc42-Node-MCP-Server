@@ -225,7 +225,7 @@ package "Templates Layer" {
         component "LanguageStrategyFactory" as LSF
         component "LocalizedTemplateProvider" as LTP
 
-        package "Language Strategies (11)" as Langs {
+        package "Language Strategies (12)" as Langs {
             component "EN" as EN
             component "DE" as DE
             component "ES" as ES
@@ -237,6 +237,7 @@ package "Templates Layer" {
             component "CZ" as CZ
             component "UKR" as UKR
             component "ZH" as ZH
+            component "VI" as VI
         }
     }
 
@@ -274,7 +275,7 @@ note right of AR
 end note
 
 note bottom of AH
-  Official help texts in 11 languages
+  Official help texts in 12 languages
   and template versions, generated
 end note
 
@@ -424,8 +425,8 @@ src/
 ├── templates/
 │   ├── index.ts             # Template functions (facade)
 │   ├── arc42-reference.ts   # arc42 template reference
-│   ├── adr-labels.ts        # ADR labels in 11 languages
-│   ├── main-document.ts     # Texts of the main document in 11 languages
+│   ├── adr-labels.ts        # ADR labels in 12 languages
+│   ├── main-document.ts     # Texts of the main document in 12 languages
 │   ├── previous-templates/  # Titles and texts of earlier versions, to recognize them
 │   ├── arc42-help/          # Official help texts, generated from the submodule
 │   ├── practical-guidance.ts # Where to look, self-check, related sections, and tips
@@ -453,7 +454,7 @@ src/
 │       │   └── templates-asciidoc.ts # Native AsciiDoc templates
 │       ├── de/                  # German strategy (same structure)
 │       ├── es/                  # Spanish strategy
-│       └── ...                  # (11 languages total)
+│       └── ...                  # (12 languages total)
 │
 └── __tests__/               # Test files (mirrors src/ structure)
     ├── *.test.ts                # Command line, folders, workspace, types
@@ -540,7 +541,7 @@ interface OutputFormatStrategy {
 ----
 type LanguageCode =
     | 'EN' | 'DE' | 'ES' | 'FR' | 'IT'
-    | 'NL' | 'PT' | 'RU' | 'CZ' | 'UKR' | 'ZH';
+    | 'NL' | 'PT' | 'RU' | 'CZ' | 'UKR' | 'ZH' | 'VI';
 
 type OutputFormatCode = 'markdown' | 'asciidoc';
 

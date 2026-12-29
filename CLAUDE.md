@@ -2,7 +2,7 @@
 
 ## Project
 
-Arc42 Node MCP Server — an MCP server providing AI-assisted architecture documentation following the arc42 template. Supports 11 languages and 2 output formats (AsciiDoc default, Markdown).
+Arc42 Node MCP Server — an MCP server providing AI-assisted architecture documentation following the arc42 template. Supports 12 languages and 2 output formats (AsciiDoc default, Markdown).
 
 ## Commands
 

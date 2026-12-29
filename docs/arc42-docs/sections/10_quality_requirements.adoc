@@ -53,7 +53,7 @@ rectangle "Docker Support" as P2
 PO --> P1
 PO --> P2
 
-rectangle "11 Languages" as N1
+rectangle "12 Languages" as N1
 IN --> N1
 
 rectangle "Input Validation" as S1
@@ -251,7 +251,7 @@ And: Changes isolated to the new file and src/tools/index.ts
 | ID | Scenario | Measure | Target
 
 | L-1
-| A team creates its workspace in one of the 11 languages
+| A team creates its workspace in one of the 12 languages
 | Language of templates, arc42 guidance, section titles, and ADR headings
 | All in the chosen language, in both formats. Only the practical guidance for the agent is in English (ADR-020)
 

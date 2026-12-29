@@ -181,7 +181,7 @@ function normalizeLanguageCode(code: string): LanguageCode; // throws on invalid
 
 === Multi-Language Architecture
 
-The system supports *11 languages* using a Strategy Pattern approach:
+The system supports *12 languages* using a Strategy Pattern approach:
 
 [plantuml, i18n-flow, svg]
 ----
@@ -271,6 +271,11 @@ deactivate Handler
 | Chinese
 | 中文
 | vendor/arc42-template/ZH/
+
+| VI
+| Vietnamese
+| Tiếng Việt
+| vendor/arc42-template/VI/
 |===
 
 === Language Configuration Persistence
@@ -517,7 +522,7 @@ Agents call tools in parallel, several server processes can use one workspace, a
 | Vitest
 
 | *Strategy Tests*
-| All 11 language strategies
+| All 12 language strategies
 | Vitest (parameterized)
 
 | *Format Tests*
@@ -554,7 +559,7 @@ coverage: {
 
 === Language Strategy Testing
 
-All 11 language strategies are tested with parameterized tests:
+All 12 language strategies are tested with parameterized tests:
 
 [source,typescript]
 ----
