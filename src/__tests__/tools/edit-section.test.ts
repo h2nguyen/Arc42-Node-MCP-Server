@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { editSectionHandler } from '../../tools/edit-section.js';
+import { getSectionHandler } from '../../tools/get-section.js';
 import type { ToolContext } from '../../types.js';
 import { createInitializedWorkspace, createTestContext } from '../fixtures/test-helpers.js';
 
@@ -73,6 +74,22 @@ describe('edit-section', () => {
     expect(result.message).toContain('edit 2');
     expect(result.message).toContain(message);
     expect(readFileSync(path, 'utf-8')).toBe(CONTENT);
+  });
+
+  it('refuses to edit a section that changed since the agent read it', async () => {
+    const { revision } = (await getSectionHandler({ section: SECTION }, context)).data;
+    const args = { section: SECTION, edits: [{ oldText: 'We use Redis.', newText: 'We use Valkey.' }], expectedRevision: revision };
+    const changed = `${CONTENT}\nWritten by somebody else.\n`;
+    writeFileSync(path, changed);
+
+    const refused = await editSectionHandler(args, context);
+
+    expect(refused.success).toBe(false);
+    expect(refused.message).toContain('changed since you read it');
+    expect(readFileSync(path, 'utf-8')).toBe(changed);
+
+    writeFileSync(path, CONTENT);
+    expect((await editSectionHandler(args, context)).success).toBe(true);
   });
 
   it('matches text across line breaks in files with CRLF and keeps them', async () => {

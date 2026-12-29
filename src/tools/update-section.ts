@@ -16,6 +16,7 @@ import {
   type SectionFile,
   type Workspace
 } from '../workspace.js';
+import { nextStepsAfterWrite } from './next-steps.js';
 import { requireSection, responseSchema, sectionSchema, stateSchema, targetFolderSchema } from './schemas.js';
 
 export const updateSectionInputSchema = {
@@ -36,7 +37,7 @@ Use it to write a section for the first time or to rewrite it. For smaller chang
 
 "replace" OVERWRITES the section. Read it with get-section first and pass the returned revision as expectedRevision, so that changes made by others are not lost. Without expectedRevision the previous version is kept as a backup and the response names its path.
 
-The response reports the new revision, the state of the section, and open placeholders, so there is no need to call arc42-status after each write.`;
+The response reports the new revision, the state of the section, and open placeholders. nextSteps names related sections to compare with, and the next unfinished section. So there is no need to call arc42-status after each write.`;
 
 /** What every tool reports after it wrote a section */
 export const writeResultShape = {
@@ -91,11 +92,17 @@ export async function describeWrite(
   };
 }
 
-export function nextStepsAfterWrite(result: { openPlaceholders?: string[]; missingParts?: string[] }): string[] {
-  if (result.openPlaceholders || result.missingParts) {
-    return ['Complete the open points with edit-section, or ask the user for the missing facts'];
-  }
-  return ['Continue with the next section, or run arc42-check when the documentation is complete'];
+/** Refuse to write if the section is not the one that the agent read. */
+export function revisionConflict(
+  section: Arc42Section,
+  expectedRevision: string | undefined,
+  existing: string
+): ToolResponse | undefined {
+  if (expectedRevision === undefined || expectedRevision === revisionOf(existing)) return undefined;
+  return {
+    success: false,
+    message: `Section ${section} changed since you read it, nothing was written. Read it again with get-section, merge your changes, and retry with the new revision.`
+  };
 }
 
 export async function updateSectionHandler(
@@ -120,12 +127,8 @@ export async function updateSectionHandler(
       const file = sectionFileForWriting(workspace, section);
       const existing = await readSectionForWriting(file.path);
 
-      if (expectedRevision !== undefined && expectedRevision !== revisionOf(existing ?? '')) {
-        return {
-          success: false,
-          message: `Section ${section} changed since you read it, nothing was written. Read it again with get-section, merge your changes, and retry with the new revision.`
-        };
-      }
+      const conflict = revisionConflict(section, expectedRevision, existing ?? '');
+      if (conflict) return conflict;
 
       let backupPath: string | undefined;
       let next = content;
@@ -145,7 +148,7 @@ export async function updateSectionHandler(
         success: true,
         message: `Section ${section} updated successfully (${mode}, ${file.format})`,
         data: { ...result, mode, ...(backupPath && { backupPath }) },
-        nextSteps: nextStepsAfterWrite(result)
+        nextSteps: await nextStepsAfterWrite(workspace, result)
       };
     });
   } catch (error: unknown) {

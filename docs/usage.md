@@ -18,6 +18,8 @@ You do not have to write the 12 sections in order. These come first, because the
 4. Section 5, Building Block View
 5. Section 9, Architecture Decisions
 
+Then follow sections 2, 6, 7, 8, 10, 11, and 12. After each write, the server tells the assistant which section is next and why, and which other sections have to match the new text. If you only need some of the sections, say so.
+
 ## Examples
 
 ### Start a new documentation
@@ -89,5 +91,6 @@ The [Claude skill](claude-skill.md) contains [more examples](../.claude/skills/a
 - **Read the guidance**: run `generate-template` before you write a section for the first time. It names places in the code to look at, and what to ask the user
 - **Check yourself**: answer the questions in `selfCheck` before you save a section
 - **Ask instead of assuming**: leave no invented values and no `[placeholders]`
+- **Compare**: after a write, `nextSteps` names the sections that have to match. Read them, and correct what no longer fits
 - **Pass the revision**: give `update-section` the `expectedRevision` from `get-section`, so that changes by others are not lost
 - **Use diagrams**: write Mermaid or PlantUML diagrams into the content

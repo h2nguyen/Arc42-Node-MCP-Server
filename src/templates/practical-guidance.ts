@@ -83,6 +83,7 @@ export const PRACTICAL_GUIDANCE: Readonly<Record<Arc42Section, PracticalGuidance
       'OpenAPI, GraphQL, protobuf, or AsyncAPI files, and message topics: interfaces and data formats',
       'Login, roles, and permissions: the kinds of users',
       'Imports, exports, scheduled jobs, and e-mail: partners that are easily overlooked',
+      'Calls at startup or in the background, such as update checks, and downloads during the build or on first use',
       'The user: the business meaning of an interface, and who owns the other side'
     ],
     selfCheck: [
@@ -149,7 +150,8 @@ export const PRACTICAL_GUIDANCE: Readonly<Record<Arc42Section, PracticalGuidance
       { section: '03_context_and_scope', why: 'Its external interfaces have to appear on level 1' },
       { section: '06_runtime_view', why: 'Its scenarios use the building blocks and their names' },
       { section: '07_deployment_view', why: 'It maps the building blocks to infrastructure' },
-      { section: '08_concepts', why: 'What several building blocks have in common is described there once' }
+      { section: '08_concepts', why: 'What several building blocks have in common is described there once' },
+      { section: '09_architecture_decisions', why: 'It holds the reasons for the structure' }
     ],
     tips: [
       tip('5-3', "Always describe level-1 of the building block view ('Level-1 is your friend')!"),
@@ -253,6 +255,7 @@ export const PRACTICAL_GUIDANCE: Readonly<Record<Arc42Section, PracticalGuidance
     relatedSections: [
       { section: '02_architecture_constraints', why: 'A constraint is often the reason for a decision' },
       { section: '04_solution_strategy', why: 'It summarizes the most important decisions' },
+      { section: '05_building_block_view', why: 'A decision can add, split, or replace building blocks' },
       { section: '11_technical_risks', why: 'Negative consequences can be risks or technical debt' }
     ],
     tips: [
@@ -294,6 +297,9 @@ export const PRACTICAL_GUIDANCE: Readonly<Record<Arc42Section, PracticalGuidance
       'Dependencies that are outdated, unmaintained, or vulnerable: run the audit of the package manager',
       'Large files that change often, and important code without tests',
       'External systems without timeout or fallback, and parts that exist only once',
+      'Update and migration code: whether there is a way back, and a backup of the data',
+      'Error handlers that only write to the log: failures that nobody notices',
+      'Promises in the README, the privacy policy, and UI texts that the code does not keep',
       'Issues and incident reports: known problems and their workarounds',
       'The user: what worries the team, and what is planned'
     ],

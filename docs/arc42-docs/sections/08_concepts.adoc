@@ -496,6 +496,15 @@ All tools return the same structure, as `structuredContent` that matches the out
 }
 ----
 
+=== Next Steps
+
+`nextSteps` leads the agent through the documentation. After a write, `src/tools/next-steps.ts` puts it together from the states of all sections:
+
+* First the open points of the section, then the related sections with own content and what to compare there, then the next unfinished section with the reason
+* The relations come from the practical guidance (ADR-020), the order and its reasons from `src/templates/writing-order.ts`. `arc42-status` and `arc42-workflow-guide` use the same order
+* They are suggestions: the server does not compare statements, and the user may want a single section only
+* The section is already saved at this point. If another section cannot be read, the tool still reports success and refers to `arc42-status`
+
 == 8.9 Safe File Access
 
 Agents call tools in parallel, several server processes can use one workspace, and people edit the same files. All tools therefore use `src/workspace.ts`:
@@ -504,7 +513,7 @@ Agents call tools in parallel, several server processes can use one workspace, a
 * *Locks*: a write holds a lock per section, within the process and as a lock file for other processes. The holder refreshes its lock, so a lock that gets old belongs to a crashed process and may be taken over. A process that lost its lock notices this before it replaces the file, and writes nothing.
 * *Atomic writes*: content goes to a temporary file that replaces the section in one step. Read-only files and files that are not encoded in UTF-8 are refused.
 * *Links*: `locateWorkspace` refuses a workspace if its folder, or a file or folder in it that the tools use, is a link to a place outside the project. This includes the parents of a folder that does not exist yet. If the documentation folder itself is given, links must stay inside it, except for a folder named `arc42-docs` in a project, where they must stay inside the parent folder. A cloned project could otherwise lead the tools to any file of the user.
-* *Revisions*: `get-section` returns a hash of the content. `update-section` refuses to write if `expectedRevision` does not match.
+* *Revisions*: `get-section` returns a hash of the content. `update-section` and `edit-section` refuse to write if `expectedRevision` does not match.
 * *Backups*: replacing written content without a revision keeps the previous version in `.backup/sections/`. `arc42-init` with `force` copies all previous files to `.backup/`, replaces them one by one, and writes `config.yaml` last, so an interruption leaves no gaps. If it is interrupted, `arc42-status` names the folder with the previous files. The server never deletes backups.
 
 == 8.10 Testing Strategy

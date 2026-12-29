@@ -25,6 +25,8 @@ arc42-workflow-guide {
 }
 ```
 
+Returns the guide in the chosen language, and in `writingOrder` the recommended order of the sections with a reason for each. The reasons are always in English, because they are written for the assistant.
+
 ## arc42-init
 
 ```typescript
@@ -58,6 +60,8 @@ arc42-status {
 | `written`     | Own content without open points                        |
 
 The state describes the structure. It does not say whether the content is correct.
+
+`nextSteps` names the first section in the [recommended order](usage.md#typical-workflow) that is not `written`, and why it comes next.
 
 ## generate-template
 
@@ -115,11 +119,12 @@ With `expectedRevision`, the tool refuses to write if the section changed since 
 ```typescript
 edit-section {
   section: "04_solution_strategy",
-  edits: [{ oldText: "We use Redis.", newText: "We use Valkey." }]
+  edits: [{ oldText: "We use Redis.", newText: "We use Valkey." }],
+  expectedRevision?: "3f2a…"  // From get-section
 }
 ```
 
-Each `oldText` must occur exactly once. Either all edits are applied or none.
+Each `oldText` must occur exactly once. Either all edits are applied or none. With `expectedRevision`, the tool refuses to write if anything in the section changed since it was read.
 
 ## add-decision
 
@@ -167,6 +172,14 @@ Every tool returns the same structure, as structured content and as JSON text:
 | `message`   | What happened. After an error: what to do about it                      |
 | `data`      | The result, only after success                                          |
 | `nextSteps` | Suggestions for the agent, only after success                           |
+
+After a write, `update-section`, `edit-section`, and `add-decision` return in `nextSteps`:
+
+1. What is still open in the section
+2. Related sections with own content (`written` or `in-progress`) that have to match it, and what to compare there
+3. The next unfinished section in the recommended order, and why it follows. If the documentation is complete, also without that section, the suggestion is a review with `arc42-check`
+
+These are suggestions. The server does not compare the statements itself.
 
 If a parameter is missing, unknown, or has a value that is not allowed, the call does not reach the tool. The response is then an error text that names the parameter and the allowed values.
 

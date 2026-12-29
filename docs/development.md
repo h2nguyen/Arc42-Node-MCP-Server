@@ -100,6 +100,8 @@ Do not edit the files in `vendor/arc42-template/` and `src/templates/arc42-help/
 - Relations go both ways: if section 3 names section 5, section 5 names section 3
 - Quote the titles of the tips word for word from [docs.arc42.org](https://docs.arc42.org), and do not copy their text. No test compares them with the website, so open the page of each tip that you add
 
+The writing tools use the relations as well: after a write they name the related sections with own content, with the reason as what to compare. `src/templates/writing-order.ts` holds the recommended order of the sections. The skill and [usage.md](usage.md) repeat it, and a test compares them.
+
 ## Documentation
 
 | What you change                         | Where to describe it                                               |

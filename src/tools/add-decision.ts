@@ -13,6 +13,7 @@ import {
   withSectionLock,
   writeSection
 } from '../workspace.js';
+import { nextStepsAfterWrite } from './next-steps.js';
 import { responseSchema, targetFolderSchema } from './schemas.js';
 import { describeWrite, writeResultShape } from './update-section.js';
 
@@ -145,11 +146,12 @@ export async function addDecisionHandler(
       if (existing.includes('\r\n')) content = content.replace(/\r?\n/g, '\r\n');
       await writeSection(workspace, SECTION, file.path, content);
 
+      const result = await describeWrite(workspace, SECTION, file, content);
       return {
         success: true,
         message: `${id} added to section ${SECTION}`,
-        data: { ...await describeWrite(workspace, SECTION, file, content), id, number },
-        nextSteps: ['If the decision changes the solution strategy or a building block, update sections 4 and 5 as well']
+        data: { ...result, id, number },
+        nextSteps: await nextStepsAfterWrite(workspace, result)
       };
     });
   } catch (error: unknown) {

@@ -5,6 +5,19 @@ All notable changes to the arc42 MCP Server will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.5.0] - 2026-12-29
+
+### Added
+- After a write, `update-section`, `edit-section`, and `add-decision` name in `nextSteps` the related sections that have to match, with what to compare there, and the next unfinished section with the reason why it follows
+- `arc42-status` gives the reason for the section it recommends
+- `arc42-workflow-guide` returns the recommended order of the sections with reasons in the new field `writingOrder`. A test keeps the order the same in the tools, the Claude skill, and the user guide
+- `edit-section` accepts `expectedRevision` from `get-section`, like `update-section`. It refused the parameter before
+- `generate-template` names more places to look for facts: for section 3 calls at startup or in the background, and downloads; for section 11 the way back after an update, errors that are only logged, and promises that the code does not keep. Sections 5 and 9 name each other as related
+- The Claude skill 3.5.0 explains the new next steps. It still works with server version 3.0.0 or later
+
+### Changed
+- `add-decision` no longer always asks to update sections 4 and 5. It names them for comparison if they have content
+
 ## [3.4.0] - 2026-12-29
 
 ### Added

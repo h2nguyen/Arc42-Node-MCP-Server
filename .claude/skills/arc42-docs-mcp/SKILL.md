@@ -1,7 +1,7 @@
 ---
 name: arc42-docs
 description: Use this skill when the user asks to "create architecture documentation", "document the architecture", "arc42", "initialize arc42", "update architecture docs", discusses architecture documentation, or wants to document system design decisions, quality requirements, deployment views, building blocks, or any of the 12 arc42 sections. Also use when the user mentions ADRs (Architecture Decision Records) in the context of arc42.
-version: 3.4.0
+version: 3.5.0
 ---
 
 # Arc42 Architecture Documentation Skill
@@ -12,7 +12,7 @@ Guide for using the `arc42-mcp-server` MCP server to create and maintain archite
 
 The `arc42-mcp-server` MCP server must be configured and running. See [setup instructions](references/setup.md) for installation and configuration.
 
-**Compatibility:** This skill requires server version 3.0.0 or later, which has 9 tools. If `edit-section`, `add-decision`, and `arc42-check` are missing, the server is older: use `update-section` with `mode: "append"` for ADRs, and pass `language` and `format` to `generate-template` explicitly. If `arc42-init` has no `docsFolder` parameter, the server is older than 3.1.0: it only knows `arc42-docs`, and `targetFolder` must be the folder that contains `arc42-docs`. If the documentation is elsewhere, ask the user to update the server instead of calling `arc42-init`. If `generate-template` returns no `practicalGuidance`, the server is older than 3.3.0: use the content quality rules below instead.
+**Compatibility:** This skill requires server version 3.0.0 or later, which has 9 tools. If `edit-section`, `add-decision`, and `arc42-check` are missing, the server is older: use `update-section` with `mode: "append"` for ADRs, and pass `language` and `format` to `generate-template` explicitly. If `arc42-init` has no `docsFolder` parameter, the server is older than 3.1.0: it only knows `arc42-docs`, and `targetFolder` must be the folder that contains `arc42-docs`. If the documentation is elsewhere, ask the user to update the server instead of calling `arc42-init`. If `generate-template` returns no `practicalGuidance`, the server is older than 3.3.0: use the content quality rules below instead. If the next steps after a write do not name a section, the server is older than 3.5.0: follow the order below, and compare with the related sections yourself. Such a server also rejects `expectedRevision` in `edit-section`.
 
 ---
 
@@ -24,9 +24,10 @@ The `arc42-mcp-server` MCP server must be configured and running. See [setup ins
 4. **Collect facts** from the places in `practicalGuidance.whereToLook`, and ask the user for what the code does not show, above all the reasons
 5. **Check yourself** → answer the questions in `practicalGuidance.selfCheck`. A "no" is a gap: close it, or tell the user about it
 6. **Write** → `update-section` for a whole section, `edit-section` for changes, `add-decision` for ADRs
-7. **Review** → `arc42-check`, then compare the statements with the code yourself
+7. **Compare and continue** → the `nextSteps` of the response name the sections that have to match, and the next unfinished section. Read the first ones and correct what does not fit. If the user asked for one section only, do not start the next one
+8. **Review** → `arc42-check`, then compare the statements with the code yourself
 
-`arc42-workflow-guide` explains the 12 sections and the order in more detail. Call it once if you are not familiar with arc42.
+`arc42-workflow-guide` explains the 12 sections, and returns the order with reasons in `writingOrder`. Call it once if you are not familiar with arc42.
 
 ---
 
@@ -42,7 +43,7 @@ All tools accept `targetFolder`: the absolute path of the project, or of its doc
 | `generate-template` | `section`, `include?`: `all` (default), `template`, `guidance`; `language?`, `format?` | Get the structure of a section, the official arc42 guidance, and practical guidance |
 | `get-section` | `section` | Read a section and its `revision` |
 | `update-section` | `section`, `content`, `mode?`: `replace` (default), `append`; `expectedRevision?` | Write a whole section, or add to its end |
-| `edit-section` | `section`, `edits`: `[{ oldText, newText }]` | Replace exact text. Each `oldText` must occur exactly once, so no revision is needed |
+| `edit-section` | `section`, `edits`: `[{ oldText, newText }]`, `expectedRevision?` | Replace exact text. Each `oldText` must occur exactly once, so the revision is only needed if the rest of the section must not have changed either |
 | `add-decision` | `title`, `context`, `decision`, `positiveConsequences?`, `negativeConsequences?`, `alternatives?`, `status?` | Add an ADR. The server assigns the number and writes localized headings |
 | `arc42-check` | `sections?` | Find gaps and contradictions |
 
@@ -54,7 +55,7 @@ Language and format come from the workspace. Pass `language` or `format` to `gen
 |-------|---------------|
 | `whereToLook` | Search these places in the code base. They are typical, not complete, and some do not exist in every project. The last entry names what to ask the user |
 | `selfCheck` | Answer each question with the code and your text before you save. "Yes" is the good answer. Do not copy the questions into the documentation |
-| `relatedSections` | If one of them is written already, read it with `get-section` and compare names and statements |
+| `relatedSections` | If one of them has content already, read it with `get-section` and compare names and statements |
 | `tips` | Titles of arc42 tips. Open the link only if you need the details |
 
 Use `include: "template"` when you only need the structure again.
@@ -143,7 +144,7 @@ Every tool response includes:
 Successful responses additionally include:
 
 - `data` — structured response data (varies by tool)
-- `nextSteps` — suggested follow-up actions
+- `nextSteps` — suggested follow-up actions. After a write: open points, sections to compare with, and the next unfinished section
 
 On failure, follow the recovery guidance in `message` instead of retrying the same call.
 

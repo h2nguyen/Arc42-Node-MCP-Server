@@ -160,7 +160,7 @@ The server exposes 9 tools via the MCP protocol. Every tool accepts an optional 
 | Section content and revision (JSON)
 
 | `edit-section`
-| `section`, `edits`
+| `section`, `edits`, `expectedRevision?`
 | Edit confirmation with the new revision (JSON)
 
 | `add-decision`
