@@ -313,7 +313,7 @@ Web --> Utilisateur: Tableau de bord
 
 === Description
 
-[Décrivez les étapes et les interactions]
+_[Décrivez les étapes et les interactions]_
 
 .Informations supplémentaires
 Voir link:https://docs.arc42.org/section-6/[Vue Exécution] dans la documentation arc42.
@@ -350,11 +350,15 @@ Deployment_Node(cloud, "Fournisseur Cloud", "AWS/Azure/GCP") {
 
 === Motivation
 
-[Pourquoi cette architecture de déploiement a été choisie]
+_[Pourquoi cette architecture de déploiement a été choisie]_
 
 === Caractéristiques de qualité et de performance
 
-[Comment ce déploiement soutient les objectifs de qualité]
+_[Comment ce déploiement soutient les objectifs de qualité]_
+
+=== Correspondance des briques vis à vis de l'infrastructure
+
+_[Quelle brique s'exécute sur quel élément de l'infrastructure]_
 
 == Infrastructure Niveau 2
 
@@ -405,15 +409,15 @@ Utilisateur "1" -- "*" Commande : passe
 
 === Authentification
 
-[Décrivez l'approche d'authentification : JWT, OAuth2, etc.]
+_[Décrivez l'approche d'authentification : JWT, OAuth2, etc.]_
 
 === Autorisation
 
-[Décrivez l'approche d'autorisation : RBAC, ABAC, etc.]
+_[Décrivez l'approche d'autorisation : RBAC, ABAC, etc.]_
 
 == Gestion des erreurs
 
-[Décrivez comment les erreurs sont gérées dans tout le système]
+_[Décrivez comment les erreurs sont gérées dans tout le système]_
 
 * [ex. Gestionnaire d'erreurs global]
 * [ex. Réponses d'erreur structurées]
@@ -453,15 +457,15 @@ function getArchitectureDecisionsTemplate(): string {
 
 === Statut
 
-[Proposé | Accepté | Obsolète | Remplacé]
+_[Proposé | Accepté | Obsolète | Remplacé]_
 
 === Contexte
 
-[Décrivez le problème motivant cette décision]
+_[Décrivez le problème motivant cette décision]_
 
 === Décision
 
-[Décrivez la décision qui a été prise]
+_[Décrivez la décision qui a été prise]_
 
 === Conséquences
 
@@ -579,7 +583,7 @@ function getTechnicalRisksTemplate(): string {
 
 == Surveillance des risques
 
-[Décrivez comment les risques sont surveillés et revus]
+_[Décrivez comment les risques sont surveillés et revus]_
 
 * [ex. Réunions hebdomadaires de revue des risques]
 * [ex. Alertes de surveillance automatisées]

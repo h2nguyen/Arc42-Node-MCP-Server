@@ -291,7 +291,7 @@ Web --> Uživatel: Dashboard
 
 ### Popis
 
-[Popište kroky a interakce]
+_[Popište kroky a interakce]_
 
 **Další informace**
 
@@ -328,11 +328,15 @@ Deployment_Node(cloud, "Cloudový poskytovatel", "AWS/Azure/GCP") {
 
 ### Motivace
 
-[Proč byla zvolena tato architektura nasazení]
+_[Proč byla zvolena tato architektura nasazení]_
 
 ### Kvalitativní a výkonnostní vlastnosti
 
-[Jak toto nasazení podporuje kvalitativní cíle]
+_[Jak toto nasazení podporuje kvalitativní cíle]_
+
+### Mapování softwarových artefaktů na prvky infrastruktury
+
+_[Který stavební blok běží na kterém prvku infrastruktury]_
 
 ## Úroveň infrastruktury 2
 
@@ -381,15 +385,15 @@ Uživatel "1" -- "*" Objednávka : vytváří
 
 ### Autentizace
 
-[Popište přístup k autentizaci: JWT, OAuth2, atd.]
+_[Popište přístup k autentizaci: JWT, OAuth2, atd.]_
 
 ### Autorizace
 
-[Popište přístup k autorizaci: RBAC, ABAC, atd.]
+_[Popište přístup k autorizaci: RBAC, ABAC, atd.]_
 
 ## Zpracování chyb
 
-[Popište, jak jsou chyby zpracovávány v celém systému]
+_[Popište, jak jsou chyby zpracovávány v celém systému]_
 
 - [např. Globální handler chyb]
 - [např. Strukturované odpovědi na chyby]
@@ -426,15 +430,15 @@ function getArchitectureDecisionsTemplate(): string {
 
 ### Stav
 
-[Navrženo | Přijato | Zastaralé | Nahrazeno]
+_[Navrženo | Přijato | Zastaralé | Nahrazeno]_
 
 ### Kontext
 
-[Popište problém motivující toto rozhodnutí]
+_[Popište problém motivující toto rozhodnutí]_
 
 ### Rozhodnutí
 
-[Popište rozhodnutí, které bylo učiněno]
+_[Popište rozhodnutí, které bylo učiněno]_
 
 ### Důsledky
 
@@ -541,7 +545,7 @@ function getTechnicalRisksTemplate(): string {
 
 ## Monitoring rizik
 
-[Popište, jak jsou rizika monitorována a kontrolována]
+_[Popište, jak jsou rizika monitorována a kontrolována]_
 
 - [např. Týdenní schůzky k rizikům]
 - [např. Automatizovaná monitorovací upozornění]

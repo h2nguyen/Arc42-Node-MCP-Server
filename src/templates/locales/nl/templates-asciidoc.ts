@@ -51,7 +51,7 @@ function getIntroductionAndGoalsTemplate(): string {
 
 === Features
 
-// Essentiele features van het systeem
+// Essentiële features van het systeem
 
 * Feature 1: [Beschrijving]
 * Feature 2: [Beschrijving]
@@ -180,7 +180,7 @@ Zie link:https://docs.arc42.org/section-3/[Context en Systeem Scope] in de arc42
 function getSolutionStrategyTemplate(): string {
   return `= 4. Oplossing Strategie
 
-*Doel*: Samenvatting van de fundamentele beslissingen en oplossings strategieen die de architectuur vormen.
+*Doel*: Samenvatting van de fundamentele beslissingen en oplossings strategieën die de architectuur vormen.
 
 == Technologie Beslissingen
 
@@ -200,7 +200,7 @@ Beschrijf de structuur op hoog niveau:
 * [bijv. Microservices]
 * [bijv. Event-driven]
 
-== Kwaliteits Doelen Strategieen
+== Kwaliteits Doelen Strategieën
 
 [options="header",cols="1,2"]
 |===
@@ -313,7 +313,7 @@ Web --> Gebruiker: Dashboard
 
 === Beschrijving
 
-[Beschrijf de stappen en interacties]
+_[Beschrijf de stappen en interacties]_
 
 .Verdere Informatie
 Zie link:https://docs.arc42.org/section-6/[Runtime View] in de arc42 documentatie.
@@ -323,7 +323,7 @@ Zie link:https://docs.arc42.org/section-6/[Runtime View] in de arc42 documentati
 function getDeploymentViewTemplate(): string {
   return `= 7. Deployment View
 
-*Doel*: Technische infrastructuur met omgevingen, computers, processors, topologieen.
+*Doel*: Technische infrastructuur met omgevingen, computers, processors, topologieën.
 
 == Infrastructuur Niveau 1
 
@@ -350,11 +350,15 @@ Deployment_Node(cloud, "Cloud Provider", "AWS/Azure/GCP") {
 
 === Motivatie
 
-[Waarom deze deployment architectuur is gekozen]
+_[Waarom deze deployment architectuur is gekozen]_
 
 === Kwaliteit en Performance Eigenschappen
 
-[Hoe deze deployment de kwaliteits doelen ondersteunt]
+_[Hoe deze deployment de kwaliteits doelen ondersteunt]_
+
+=== Mapping van Bouwstenen naar Infrastructuur
+
+_[Welke bouwsteen op welk infrastructuurelement draait]_
 
 == Infrastructuur Niveau 2
 
@@ -378,7 +382,7 @@ Zie link:https://docs.arc42.org/section-7/[Deployment View] in de arc42 document
 function getConceptsTemplate(): string {
   return `= 8. Cross-cutting Concepten
 
-*Doel*: Algemene uitgangspunten en oplossings ideeen die relevant zijn voor meerdere bouwstenen.
+*Doel*: Algemene uitgangspunten en oplossings ideeën die relevant zijn voor meerdere bouwstenen.
 
 == Domein Model
 
@@ -405,15 +409,15 @@ Gebruiker "1" -- "*" Bestelling : plaatst
 
 === Authenticatie
 
-[Beschrijf de authenticatie aanpak: JWT, OAuth2, etc.]
+_[Beschrijf de authenticatie aanpak: JWT, OAuth2, etc.]_
 
 === Autorisatie
 
-[Beschrijf de autorisatie aanpak: RBAC, ABAC, etc.]
+_[Beschrijf de autorisatie aanpak: RBAC, ABAC, etc.]_
 
 == Foutafhandeling
 
-[Beschrijf hoe fouten worden afgehandeld in het systeem]
+_[Beschrijf hoe fouten worden afgehandeld in het systeem]_
 
 * [bijv. Globale error handler]
 * [bijv. Gestructureerde foutmeldingen]
@@ -453,15 +457,15 @@ function getArchitectureDecisionsTemplate(): string {
 
 === Status
 
-[Voorgesteld | Geaccepteerd | Verouderd | Vervangen]
+_[Voorgesteld | Geaccepteerd | Verouderd | Vervangen]_
 
 === Context
 
-[Beschrijf het probleem dat deze beslissing motiveert]
+_[Beschrijf het probleem dat deze beslissing motiveert]_
 
 === Beslissing
 
-[Beschrijf de genomen beslissing]
+_[Beschrijf de genomen beslissing]_
 
 === Consequenties
 
@@ -579,7 +583,7 @@ function getTechnicalRisksTemplate(): string {
 
 == Risico Monitoring
 
-[Beschrijf hoe risico's worden gemonitord en beoordeeld]
+_[Beschrijf hoe risico's worden gemonitord en beoordeeld]_
 
 * [bijv. Wekelijkse risico review meetings]
 * [bijv. Geautomatiseerde monitoring alerts]
@@ -752,7 +756,7 @@ Deze directory bevat de architectuurdocumentatie voor ${name}, volgens het arc42
 . *Introductie en Doelen* - Requirements, kwaliteits doelen, belanghebbenden
 . *Architectuur Beperkingen* - Technische en organisatorische beperkingen
 . *Context en Systeem Scope* - Business en technische context
-. *Oplossing Strategie* - Fundamentele beslissingen en strategieen
+. *Oplossing Strategie* - Fundamentele beslissingen en strategieën
 . *Bouwstenen View* - Statische decompositie
 . *Runtime View* - Dynamisch gedrag
 . *Deployment View* - Infrastructuur en deployment

@@ -210,7 +210,7 @@ ADOC -[hidden]-> ADP
 | Each language has AsciiDoc templates based on the official arc42 template
 
 | *Markdown Templates*
-| Each language has Markdown templates with the same structure
+| Each language has Markdown templates with the same structure and texts as its AsciiDoc templates (ADR-019)
 
 | *Plugin Architecture*
 | `FormatTemplatePlugin` interface for extensible format support

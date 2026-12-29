@@ -313,7 +313,7 @@ Web --> Utente: Dashboard
 
 === Descrizione
 
-[Descrivi i passaggi e le interazioni]
+_[Descrivi i passaggi e le interazioni]_
 
 .Ulteriori Informazioni
 Vedi link:https://docs.arc42.org/section-6/[Runtime View] nella documentazione arc42.
@@ -350,11 +350,15 @@ Deployment_Node(cloud, "Cloud Provider", "AWS/Azure/GCP") {
 
 === Motivazione
 
-[Perché è stata scelta questa architettura di deployment]
+_[Perché è stata scelta questa architettura di deployment]_
 
 === Caratteristiche di Qualità e Prestazioni
 
-[Come questo deployment supporta gli obiettivi di qualità]
+_[Come questo deployment supporta gli obiettivi di qualità]_
+
+=== Mappatura dei Building Block sull'Infrastruttura
+
+_[Quale building block viene eseguito su quale elemento dell'infrastruttura]_
 
 == Livello Infrastruttura 2
 
@@ -405,15 +409,15 @@ Utente "1" -- "*" Ordine : effettua
 
 === Autenticazione
 
-[Descrivi l'approccio di autenticazione: JWT, OAuth2, ecc.]
+_[Descrivi l'approccio di autenticazione: JWT, OAuth2, ecc.]_
 
 === Autorizzazione
 
-[Descrivi l'approccio di autorizzazione: RBAC, ABAC, ecc.]
+_[Descrivi l'approccio di autorizzazione: RBAC, ABAC, ecc.]_
 
 == Gestione Errori
 
-[Descrivi come gli errori sono gestiti nel sistema]
+_[Descrivi come gli errori sono gestiti nel sistema]_
 
 * [es. Gestore errori globale]
 * [es. Risposte di errore strutturate]
@@ -453,15 +457,15 @@ function getArchitectureDecisionsTemplate(): string {
 
 === Stato
 
-[Proposto | Accettato | Deprecato | Sostituito]
+_[Proposto | Accettato | Deprecato | Sostituito]_
 
 === Contesto
 
-[Descrivi il problema che motiva questa decisione]
+_[Descrivi il problema che motiva questa decisione]_
 
 === Decisione
 
-[Descrivi la decisione presa]
+_[Descrivi la decisione presa]_
 
 === Conseguenze
 
@@ -579,7 +583,7 @@ function getTechnicalRisksTemplate(): string {
 
 == Monitoraggio dei Rischi
 
-[Descrivi come i rischi vengono monitorati e revisionati]
+_[Descrivi come i rischi vengono monitorati e revisionati]_
 
 * [es. Riunioni settimanali di revisione rischi]
 * [es. Allarmi di monitoraggio automatici]

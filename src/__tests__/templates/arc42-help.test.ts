@@ -8,7 +8,7 @@ import { analyzeSection, getSectionReference } from '../../section-reference.js'
 import { getGuidanceSource, getSectionGuidance, getSectionHelp } from '../../templates/arc42-help/index.js';
 import { SUPPORTED_OUTPUT_FORMAT_CODES, templateProvider } from '../../templates/index.js';
 import { languageRegistry, SUPPORTED_LANGUAGE_CODES } from '../../templates/locales/index.js';
-import { PREVIOUS_PART_TITLES, PREVIOUS_TEMPLATE_LINES } from '../../templates/previous-templates.js';
+import { getPreviousTemplates, PREVIOUS_PART_TITLES } from '../../templates/previous-templates/index.js';
 import { ARC42_SECTIONS } from '../../types.js';
 
 describe.each(SUPPORTED_LANGUAGE_CODES)('arc42 9.x content in %s', language => {
@@ -72,12 +72,15 @@ describe.each(SUPPORTED_LANGUAGE_CODES)('arc42 9.x content in %s', language => {
 
   it.each(SUPPORTED_OUTPUT_FORMAT_CODES)('still knows the %s templates of earlier versions', async format => {
     for (const section of ARC42_SECTIONS) {
-      const previous = PREVIOUS_TEMPLATE_LINES[section]?.[language]?.[format];
-      if (!previous) continue;
-      const { state, untouched, placeholders } = await analyzeSection(previous, section, format, language);
-      expect(untouched, section).toBe(true);
-      expect(['empty', 'template'], section).toContain(state);
-      if (section === '01_introduction_and_goals') expect(placeholders.length).toBeGreaterThanOrEqual(6);
+      const open: string[] = [];
+      for (const previous of await getPreviousTemplates(section, language, format)) {
+        const { state, untouched, placeholders } = await analyzeSection(previous, section, format, language);
+        expect(untouched, section).toBe(true);
+        expect(['empty', 'template'], section).toContain(state);
+        open.push(...placeholders.map(({ text }) => text));
+      }
+      // The rows of the stakeholder table until 3.1.1
+      if (section === '01_introduction_and_goals') expect(open.length).toBeGreaterThanOrEqual(6);
     }
   });
 

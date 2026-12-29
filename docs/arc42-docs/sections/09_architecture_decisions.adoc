@@ -689,3 +689,38 @@ The following rules protect files that belong to somebody else:
 * *`docsFolder` on every tool*: agents would have to know the folder in every session, and two parameters that choose a folder invite mistakes
 * *An environment variable*: it applies to all projects of a user, and `--docs-folder` covers the same need per project
 * *Only `--docs-folder`, without a search*: every existing project would need configuration
+
+== ADR-019: One Structure for All Templates
+
+=== Status
+
+Accepted (Date: 2026-12-29)
+
+=== Context
+
+The templates had three different structures. In seven languages, the Markdown templates had many more headings than the AsciiDoc templates, for example 25 instead of 8 in section 8. Some of them, such as "Success Criteria", are not part of arc42. The Russian templates had a structure of their own. The result depended on the language and format of a project, and every change had to be made for each structure.
+
+=== Decision
+
+The compact structure of the English AsciiDoc templates applies to all languages and to both formats. The Markdown template of a language has the same texts as its AsciiDoc template. Section 7 also has the mapping of building blocks to infrastructure, as arc42 has it.
+
+Texts of earlier versions stay in `src/templates/previous-templates/`, one file per language that is loaded on demand.
+
+=== Consequences
+
+*Positive:*
+
+* Agents and users get the same template, whatever language and format they choose
+* A test compares headings, tables, and diagrams of all 22 template sets, and the texts of both formats
+* A new language needs one structure only
+* Sections written with earlier templates are still recognized
+
+*Negative:*
+
+* The previous texts add about 230 KB of source code
+* The compact templates ask for less. Hints of the long Markdown templates have to come from the guidance instead
+
+=== Alternatives Considered
+
+* *The long Markdown structure for all*: further away from arc42, and 15 of 22 template sets would need new texts
+* *Generate Markdown from AsciiDoc at runtime*: no second file per language, but ADR-011 chose native templates, and the server would need a converter

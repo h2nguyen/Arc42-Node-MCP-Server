@@ -5,6 +5,23 @@ All notable changes to the arc42 MCP Server will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.0] - 2026-12-29
+
+### Changed
+- The templates have the same headings, tables, and diagrams in all 11 languages and in both formats. The compact structure of the English AsciiDoc templates is the standard, because it is closer to arc42
+  - Markdown templates in English, German, Spanish, French, Italian, Dutch, and Portuguese have over a third fewer lines. Many headings that arc42 does not have, such as "Success Criteria" in section 1, are gone
+  - The Russian templates have new texts in both formats
+  - The German AsciiDoc templates of sections 5 and 7 match the other languages
+- Existing documentation stays as it is. `arc42-status` and `arc42-check` still recognize sections of all earlier templates
+
+### Added
+- Section 7 has a part for the mapping of building blocks to infrastructure, as in the arc42 template. Only the German AsciiDoc template had it
+- A test compares the structure of the templates in all languages and formats
+
+### Fixed
+- Placeholders that stand alone, such as the motivation in section 7, are visible in rendered AsciiDoc. Before, AsciiDoc took them as attributes of the next block, and Asciidoctor reported an error in section 7
+- Spelling in the Dutch and Spanish templates
+
 ## [3.1.2] - 2026-12-28
 
 ### Fixed

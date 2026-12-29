@@ -313,7 +313,7 @@ Web --> User: Dashboard
 
 === Description
 
-[Describe the steps and interactions]
+_[Describe the steps and interactions]_
 
 .Further Information
 See link:https://docs.arc42.org/section-6/[Runtime View] in the arc42 documentation.
@@ -350,11 +350,15 @@ Deployment_Node(cloud, "Cloud Provider", "AWS/Azure/GCP") {
 
 === Motivation
 
-[Why this deployment architecture was chosen]
+_[Why this deployment architecture was chosen]_
 
 === Quality and Performance Features
 
-[How this deployment supports quality goals]
+_[How this deployment supports quality goals]_
+
+=== Mapping of Building Blocks to Infrastructure
+
+_[Which building block runs on which infrastructure element]_
 
 == Infrastructure Level 2
 
@@ -405,15 +409,15 @@ User "1" -- "*" Order : places
 
 === Authentication
 
-[Describe authentication approach: JWT, OAuth2, etc.]
+_[Describe authentication approach: JWT, OAuth2, etc.]_
 
 === Authorization
 
-[Describe authorization approach: RBAC, ABAC, etc.]
+_[Describe authorization approach: RBAC, ABAC, etc.]_
 
 == Error Handling
 
-[Describe how errors are handled across the system]
+_[Describe how errors are handled across the system]_
 
 * [e.g., Global error handler]
 * [e.g., Structured error responses]
@@ -453,15 +457,15 @@ function getArchitectureDecisionsTemplate(): string {
 
 === Status
 
-[Proposed | Accepted | Deprecated | Superseded]
+_[Proposed | Accepted | Deprecated | Superseded]_
 
 === Context
 
-[Describe the issue motivating this decision]
+_[Describe the issue motivating this decision]_
 
 === Decision
 
-[Describe the decision that was made]
+_[Describe the decision that was made]_
 
 === Consequences
 
@@ -579,7 +583,7 @@ function getTechnicalRisksTemplate(): string {
 
 == Risk Monitoring
 
-[Describe how risks are monitored and reviewed]
+_[Describe how risks are monitored and reviewed]_
 
 * [e.g., Weekly risk review meetings]
 * [e.g., Automated monitoring alerts]

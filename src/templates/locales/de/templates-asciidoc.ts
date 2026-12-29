@@ -269,23 +269,13 @@ Rel(api, db, "Liest/Schreibt", "SQL")
 |[Komponente B] |[Verantwortung und Zweck]
 |===
 
-==== <Name Blackbox 1>
-
-_<Zweck/Verantwortung>_
-
-_<Schnittstelle(n)>_
-
-_<(Optional) Qualitäts-/Leistungsmerkmale>_
-
-==== <Name Blackbox 2>
-
-_<Blackbox-Template>_
-
-== Ebene 2
+== Ebene 2: [Name des Subsystems]
 
 *Inhalt*: Beschreiben Sie den inneren Aufbau (einiger) Bausteine aus Ebene 1 als Whitebox.
 
-=== Whitebox _<Baustein 1>_
+=== Whitebox [Komponente A]
+
+// Beschreiben Sie die interne Struktur von Komponente A
 
 [options="header",cols="1,3"]
 |===
@@ -293,10 +283,6 @@ _<Blackbox-Template>_
 |[Sub-Komponente A.1] |[Verantwortung]
 |[Sub-Komponente A.2] |[Verantwortung]
 |===
-
-=== Whitebox _<Baustein 2>_
-
-_<Whitebox-Template>_
 
 .Weiterführende Informationen
 Siehe https://docs.arc42.org/section-5/[Bausteinsicht] in der arc42 Dokumentation.
@@ -350,7 +336,7 @@ Web --> Benutzer: Dashboard
 
 === Beschreibung
 
-[Beschreiben Sie die Schritte und Interaktionen]
+_[Beschreiben Sie die Schritte und Interaktionen]_
 
 .Weiterführende Informationen
 Siehe https://docs.arc42.org/section-6/[Laufzeitsicht] in der arc42 Dokumentation.
@@ -387,15 +373,15 @@ Deployment_Node(cloud, "Cloud Provider", "AWS/Azure/GCP") {
 
 === Begründung
 
-[Warum diese Deployment-Architektur gewählt wurde]
+_[Warum diese Deployment-Architektur gewählt wurde]_
 
 === Qualitäts- und/oder Leistungsmerkmale
 
-[Wie dieses Deployment die Qualitätsziele unterstützt]
+_[Wie dieses Deployment die Qualitätsziele unterstützt]_
 
 === Zuordnung von Bausteinen zu Infrastruktur
 
-[Beschreibung der Zuordnung]
+_[Welcher Baustein auf welchem Infrastrukturelement läuft]_
 
 == Infrastruktur Ebene 2
 
@@ -448,15 +434,15 @@ Benutzer "1" -- "*" Bestellung : erteilt
 
 === Authentifizierung
 
-[Beschreiben Sie den Authentifizierungsansatz: JWT, OAuth2, etc.]
+_[Beschreiben Sie den Authentifizierungsansatz: JWT, OAuth2, etc.]_
 
 === Autorisierung
 
-[Beschreiben Sie den Autorisierungsansatz: RBAC, ABAC, etc.]
+_[Beschreiben Sie den Autorisierungsansatz: RBAC, ABAC, etc.]_
 
 == Fehlerbehandlung
 
-[Beschreiben Sie, wie Fehler systemweit behandelt werden]
+_[Beschreiben Sie, wie Fehler systemweit behandelt werden]_
 
 * [z.B. Globaler Error Handler]
 * [z.B. Strukturierte Fehlerantworten]
@@ -497,15 +483,15 @@ Mit "Entscheidungen" meinen wir hier die Auswahl einer von mehreren Alternativen
 
 === Status
 
-[Vorgeschlagen | Akzeptiert | Veraltet | Ersetzt]
+_[Vorgeschlagen | Akzeptiert | Veraltet | Ersetzt]_
 
 === Kontext
 
-[Beschreiben Sie das Problem, das diese Entscheidung motiviert]
+_[Beschreiben Sie das Problem, das diese Entscheidung motiviert]_
 
 === Entscheidung
 
-[Beschreiben Sie die getroffene Entscheidung]
+_[Beschreiben Sie die getroffene Entscheidung]_
 
 === Konsequenzen
 
@@ -627,7 +613,7 @@ function getTechnicalRisksTemplate(): string {
 
 == Risiko-Monitoring
 
-[Beschreiben Sie, wie Risiken überwacht und überprüft werden]
+_[Beschreiben Sie, wie Risiken überwacht und überprüft werden]_
 
 * [z.B. Wöchentliche Risiko-Review-Meetings]
 * [z.B. Automatisierte Monitoring-Alarme]

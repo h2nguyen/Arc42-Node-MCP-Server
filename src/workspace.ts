@@ -19,7 +19,7 @@ import {
 import {
   isLanguageCode, SUPPORTED_LANGUAGE_CODES, templateProvider, type LanguageCode
 } from './templates/locales/index.js';
-import { PREVIOUS_SECTION_TITLES } from './templates/previous-templates.js';
+import { PREVIOUS_SECTION_TITLES } from './templates/previous-templates/index.js';
 import { ARC42_SECTIONS, type Arc42Section, type ToolContext, type ToolResponse } from './types.js';
 
 /** Where arc42-init creates the documentation unless told otherwise */

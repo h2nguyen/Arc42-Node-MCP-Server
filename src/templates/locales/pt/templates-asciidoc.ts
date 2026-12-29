@@ -313,7 +313,7 @@ Web --> Usuário: Dashboard
 
 === Descrição
 
-[Descreva os passos e interações]
+_[Descreva os passos e interações]_
 
 .Mais Informações
 Consulte link:https://docs.arc42.org/section-6/[Visão de Tempo de Execução] na documentação do arc42.
@@ -350,11 +350,15 @@ Deployment_Node(cloud, "Provedor de Nuvem", "AWS/Azure/GCP") {
 
 === Motivação
 
-[Por que essa arquitetura de implantação foi escolhida]
+_[Por que essa arquitetura de implantação foi escolhida]_
 
 === Características de Qualidade e Desempenho
 
-[Como essa implantação suporta os objetivos de qualidade]
+_[Como essa implantação suporta os objetivos de qualidade]_
+
+=== Mapeamento de Blocos de Construção para Infraestrutura
+
+_[Qual bloco de construção é executado em qual elemento da infraestrutura]_
 
 == Nível de Infraestrutura 2
 
@@ -405,15 +409,15 @@ Usuario "1" -- "*" Pedido : realiza
 
 === Autenticação
 
-[Descreva a abordagem de autenticação: JWT, OAuth2, etc.]
+_[Descreva a abordagem de autenticação: JWT, OAuth2, etc.]_
 
 === Autorização
 
-[Descreva a abordagem de autorização: RBAC, ABAC, etc.]
+_[Descreva a abordagem de autorização: RBAC, ABAC, etc.]_
 
 == Tratamento de Erros
 
-[Descreva como os erros são tratados em todo o sistema]
+_[Descreva como os erros são tratados em todo o sistema]_
 
 * [ex., Manipulador global de erros]
 * [ex., Respostas de erro estruturadas]
@@ -453,15 +457,15 @@ function getArchitectureDecisionsTemplate(): string {
 
 === Status
 
-[Proposta | Aceita | Obsoleta | Substituída]
+_[Proposta | Aceita | Obsoleta | Substituída]_
 
 === Contexto
 
-[Descreva o problema que motiva esta decisão]
+_[Descreva o problema que motiva esta decisão]_
 
 === Decisão
 
-[Descreva a decisão que foi tomada]
+_[Descreva a decisão que foi tomada]_
 
 === Consequências
 
@@ -579,7 +583,7 @@ function getTechnicalRisksTemplate(): string {
 
 == Monitoramento de Riscos
 
-[Descreva como os riscos são monitorados e revisados]
+_[Descreva como os riscos são monitorados e revisados]_
 
 * [ex., Reuniões semanais de revisão de riscos]
 * [ex., Alertas de monitoramento automatizado]

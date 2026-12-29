@@ -123,9 +123,10 @@ The [building block view](docs/arc42-docs/sections/05_building_block_view.adoc) 
 Each language has its templates in `src/templates/locales/<language>/`, one file per format: `templates-asciidoc.ts` and `templates-markdown.ts`.
 
 1. Follow the structure of the official arc42 template
-2. Make the same change in both formats, and in the other languages if it concerns the structure
-3. Add the previous version of each changed or removed title and line to `src/templates/previous-templates.ts`, so that the tools still recognize unfinished sections in existing projects
-4. Test it with the `generate-template` tool
+2. Make the same change in both formats, and in all other languages if it concerns the structure. The English AsciiDoc template is the reference, and `template-structure.test.ts` compares the others with it
+3. Add the previous text to `src/templates/previous-templates/<language>.ts`, and a previous title to `index.ts` in the same folder, so that the tools still recognize unfinished sections in existing projects
+4. Write a placeholder that stands alone in italics: `_[Describe the decision]_`. AsciiDoc does not show a line that is only `[text]`
+5. Test it with the `generate-template` tool
 
 The official help texts in `src/templates/arc42-help/` are generated. See [Updating the arc42 template](docs/development.md#updating-the-arc42-template).
 

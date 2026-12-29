@@ -36,11 +36,11 @@ function getIntroductionAndGoalsTemplate(): string {
 
 ## Panoramica dei requisiti
 
-**Scopo**: Descrive i requisiti essenziali e le forze trainanti che devono essere considerate nell'implementazione dell'architettura software e nello sviluppo del sistema.
+**Scopo**: Descrivere i requisiti rilevanti e le forze trainanti che gli architetti del software e il team di sviluppo devono considerare.
 
-### Requisiti Essenziali
+### Requisiti chiave
 
-<!-- Elenca i top 3-5 requisiti funzionali -->
+<!-- Elenca i 3-5 requisiti funzionali principali -->
 
 | ID | Requisito | Priorità |
 |----|-----------|----------|
@@ -56,876 +56,536 @@ function getIntroductionAndGoalsTemplate(): string {
 
 ## Obiettivi di qualità
 
-**Scopo**: I top-3 o top-5 obiettivi di qualità per l'architettura, il cui raggiungimento è di massima importanza per i principali stakeholder.
+**Scopo**: Definire i principali 3-5 obiettivi di qualità più importanti per gli stakeholder.
 
-<!-- Basandosi su ISO 25010:2023, dare priorità a qualità come: -->
+<!-- Basato su ISO 25010:2023, dare priorità a qualità come: -->
 <!-- Prestazioni, Sicurezza, Affidabilità, Manutenibilità, Usabilità, ecc. -->
 
-| Priorità | Obiettivo di Qualità | Motivazione |
-|----------|---------------------|-------------|
+| Priorità | Obiettivo di qualità | Motivazione |
+|----------|----------------------|-------------|
 | 1 | [es. Prestazioni] | [Perché è critico] |
 | 2 | [es. Sicurezza] | [Perché è critico] |
 | 3 | [es. Manutenibilità] | [Perché è critico] |
 
 ## Stakeholders
 
-**Scopo**: Panoramica esplicita degli stakeholder del sistema.
+**Scopo**: Identificare tutti coloro che dovrebbero conoscere l'architettura.
 
 Indicare di che cosa ciascuno ha bisogno in questa documentazione. Non ripetere i suoi requisiti per il sistema.
 
 | Ruolo/Nome | Contatto | Aspettative |
 |------------|----------|-------------|
 | Product Owner | [Nome/Email] | [ad es. panoramica dei requisiti e obiettivi di qualità (sezione 1)] |
-| Team di Sviluppo | [Nome team] | [ad es. building block e scenari di runtime (sezioni 5 e 6)] |
+| Team di Sviluppo | [Nome del team] | [ad es. building block e scenari di runtime (sezioni 5 e 6)] |
 | Operations | [Team/Persona] | [ad es. vista di deployment e concetti di monitoraggio e logging (sezioni 7 e 8)] |
 | Management | [Nome/Email] | [ad es. motivi delle decisioni e rischi (sezioni 9 e 11)] |
 
-## Criteri di Successo
+**Ulteriori Informazioni**
 
-<!-- Cosa definisce il successo di questo sistema? -->
-
-- [ ] Criterio 1
-- [ ] Criterio 2
-- [ ] Criterio 3
+Vedi [Introduzione e obiettivi](https://docs.arc42.org/section-1/) nella documentazione arc42.
 `;
 }
 
 function getArchitectureConstraintsTemplate(): string {
   return `# 2. Vincoli di architettura
 
+**Scopo**: Documentare qualsiasi requisito che limiti gli architetti nella loro libertà di decisioni di progettazione e implementazione.
+
 ## Vincoli Tecnici
 
-**Vincoli Hardware**
-
-| Vincolo | Contesto/Motivazione |
-|---------|---------------------|
-| [es. Piattaforma cloud] | [Perché esiste questo vincolo] |
-
-**Vincoli Software/Tecnologia**
-
-| Vincolo | Contesto/Motivazione |
-|---------|---------------------|
-| [es. Java 17+ richiesto] | [Motivo del vincolo] |
-| [es. PostgreSQL richiesto] | [Perché è stato scelto] |
-
-**Linee Guida di Programmazione**
-
-- Linguaggio di programmazione: [Linguaggio]
-- Framework: [Framework e versione]
-- Librerie: [Librerie obbligatorie o vietate]
+| Vincolo | Spiegazione |
+|---------|-------------|
+| [es. Deve funzionare su Linux] | [Perché esiste questo vincolo] |
+| [es. Java 17 minimo] | [Requisito organizzativo] |
 
 ## Vincoli Organizzativi
 
-**Organizzazione e Struttura**
-
-| Vincolo | Contesto/Motivazione |
-|---------|---------------------|
-| [es. Struttura del team] | [Come influenza l'architettura] |
-| [es. Metodologia Agile] | [Impatto sul processo di sviluppo] |
-
-**Risorse**
-
-- Budget: [Limitazioni di budget]
-- Tempo: [Vincoli temporali]
-- Team: [Dimensione e competenze del team]
+| Vincolo | Spiegazione |
+|---------|-------------|
+| [es. Dimensione del team: 5 sviluppatori] | [Impatto sull'architettura] |
+| [es. Timeline: 6 mesi] | [Vincoli di consegna] |
 
 ## Convenzioni
 
-**Convenzioni di Architettura e Design**
+| Convenzione | Spiegazione |
+|-------------|-------------|
+| [es. Stile di codice: Google Java Style] | [Link alla guida di stile] |
+| [es. Documentazione: arc42] | [Requisiti di documentazione] |
 
-- [es. Pattern architetturale Microservices]
-- [es. Design RESTful API]
-- [es. Domain-Driven Design]
+**Ulteriori Informazioni**
 
-**Convenzioni di Codifica**
-
-- Stile del codice: [Link alla guida di stile]
-- Documentazione: [Standard di documentazione]
-- Test: [Requisiti di testing]
-
-**Requisiti di Conformità**
-
-- [es. Conformità GDPR]
-- [es. Regolamenti specifici del settore]
-- [es. Standard di accessibilità]
+Vedi [Vincoli di architettura](https://docs.arc42.org/section-2/) nella documentazione arc42.
 `;
 }
 
 function getContextAndScopeTemplate(): string {
   return `# 3. Ambito e contesto del sistema
 
+**Scopo**: Delimita il sistema dai suoi partner di comunicazione (sistemi e utenti vicini).
+
 ## Contesto di Business
 
-**Scopo**: Mostra l'ambiente di business del sistema e le principali dipendenze esterne.
+**Scopo**: Specifica tutti i partner di comunicazione (utenti, sistemi IT, ...) con spiegazioni di input e output specifici del dominio.
 
-### Diagramma di Contesto
+<!-- Aggiungi qui un diagramma di contesto (PlantUML, Mermaid, o immagine) -->
 
+\`\`\`plantuml
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+Person(user, "Utente", "Utente del sistema")
+System(system, "Il Tuo Sistema", "Descrizione")
+System_Ext(external, "Sistema Esterno", "Descrizione")
+
+Rel(user, system, "Utilizza")
+Rel(system, external, "Chiama")
+@enduml
 \`\`\`
-[Crea un diagramma che mostra il tuo sistema e sistemi/utenti esterni]
-Puoi usare:
-- Diagrammi Mermaid
-- PlantUML
-- ASCII art
-- Oppure fai riferimento a un'immagine in /images/
-\`\`\`
 
-### Interfacce Esterne
-
-| Sistema Esterno | Interfaccia | Scopo |
-|-----------------|-------------|-------|
-| [Sistema Esterno 1] | [API/Protocollo] | [Quali dati/funzioni vengono scambiati] |
-| [Tipo Utente 1] | [UI/API] | [Come interagiscono gli utenti] |
-
-### Processi di Business Supportati
-
-<!-- Quali processi di business supporta questo sistema? -->
-
-1. **Processo 1**: [Descrizione]
-   - Attori: [Chi è coinvolto]
-   - Flusso: [Flusso di alto livello]
-
-2. **Processo 2**: [Descrizione]
+| Partner | Input | Output |
+|---------|-------|--------|
+| [Nome Utente/Sistema] | [Cosa inviano] | [Cosa ricevono] |
 
 ## Contesto Tecnico
 
-**Scopo**: Mostra le interfacce tecniche e i canali tra il sistema e il suo ambiente.
+**Scopo**: Specifica i canali tecnici e i protocolli tra il sistema e il suo contesto.
 
-### Interfacce Tecniche
+<!-- Infrastruttura tecnica con protocolli -->
 
-| Interfaccia | Tecnologia | Protocollo | Formato |
-|-------------|------------|------------|---------|
-| [API 1] | [REST API] | [HTTPS] | [JSON] |
-| [Database] | [PostgreSQL] | [TCP/IP] | [SQL] |
+| Partner | Canale | Protocollo |
+|---------|--------|------------|
+| [Nome Sistema] | [es. REST API] | [es. HTTPS, JSON] |
+| [Nome Sistema] | [es. Coda Messaggi] | [es. AMQP] |
 
-### Canali e Trasmissione
+**Ulteriori Informazioni**
 
-| Canale | Tecnologia | Descrizione |
-|--------|------------|-------------|
-| [Coda Messaggi] | [RabbitMQ] | [Comunicazione asincrona tra servizi] |
-
-### Mappatura: Business a Tecnico
-
-| Contesto di Business | Realizzazione Tecnica |
-|---------------------|----------------------|
-| [Interfaccia Utente] | [React SPA via HTTPS] |
-| [Sistema Esterno A] | [REST API via HTTPS] |
+Vedi [Ambito e contesto del sistema](https://docs.arc42.org/section-3/) nella documentazione arc42.
 `;
 }
 
 function getSolutionStrategyTemplate(): string {
   return `# 4. Strategia della soluzione
 
-**Scopo**: Riassume le decisioni fondamentali e le strategie di soluzione che modellano l'architettura del sistema.
+**Scopo**: Riepilogo delle decisioni fondamentali e delle strategie di soluzione che modellano l'architettura del sistema.
 
-## Decisioni Chiave della Soluzione
+## Decisioni Tecnologiche
 
-### Pattern Architetturali
+| Decisione | Scelta | Motivazione |
+|-----------|--------|-------------|
+| Linguaggio di Programmazione | [es. TypeScript] | [Perché questa scelta] |
+| Framework | [es. NestJS] | [Perché questa scelta] |
+| Database | [es. PostgreSQL] | [Perché questa scelta] |
 
-| Pattern | Motivazione | Conseguenze |
-|---------|-------------|-------------|
-| [es. Microservices] | [Perché è stato scelto questo pattern] | [Benefici e compromessi] |
+## Scomposizione di Alto Livello
 
-### Decisioni Tecnologiche
+Descrivi la struttura di alto livello:
 
-| Componente | Tecnologia | Motivazione |
-|------------|------------|-------------|
-| Backend | [es. Node.js] | [Perché è stato scelto] |
-| Frontend | [es. React] | [Motivazioni] |
-| Database | [es. PostgreSQL] | [Motivazioni] |
+- [es. Architettura a livelli]
+- [es. Microservizi]
+- [es. Event-driven]
 
-### Decomposizione di Alto Livello
+## Strategie per il Raggiungimento della Qualità
 
-<!-- Come è strutturato il sistema al livello più alto? -->
+| Obiettivo di Qualità | Strategia di Raggiungimento |
+|----------------------|-----------------------------|
+| [Prestazioni] | [es. Caching, elaborazione asincrona] |
+| [Sicurezza] | [es. OAuth2, crittografia a riposo] |
+| [Manutenibilità] | [es. Clean architecture, test completi] |
 
-\`\`\`
-[Diagramma dei componenti di alto livello]
-\`\`\`
+**Ulteriori Informazioni**
 
-Descrizione:
-- Componente 1: [Scopo e responsabilità]
-- Componente 2: [Scopo e responsabilità]
-
-## Raggiungimento degli Obiettivi di Qualità
-
-### Mappatura: Obiettivi di Qualità agli Approcci
-
-| Obiettivo di Qualità | Approccio alla Soluzione |
-|---------------------|-------------------------|
-| [Prestazioni] | [Strategia di caching, elaborazione asincrona, CDN] |
-| [Sicurezza] | [Autenticazione, autorizzazione, crittografia] |
-| [Scalabilità] | [Scaling orizzontale, load balancing] |
-
-### Decisioni di Design Chiave
-
-1. **Decisione 1**: [es. Architettura event-driven]
-   - Motivazione: [Perché questo approccio]
-   - Impatto: [Come aiuta a raggiungere gli obiettivi di qualità]
-
-2. **Decisione 2**: [Descrizione]
-   - Motivazione: [Ragionamento]
-   - Impatto: [Impatto sugli obiettivi di qualità]
-
-## Strategia di Sviluppo
-
-- Approccio di sviluppo: [Agile, Scrum, ecc.]
-- Strategia di deployment: [CI/CD, Blue-Green, ecc.]
-- Strategia di test: [Unit, Integration, E2E]
+Vedi [Strategia della soluzione](https://docs.arc42.org/section-4/) nella documentazione arc42.
 `;
 }
 
 function getBuildingBlockViewTemplate(): string {
   return `# 5. Building Block View
 
-**Scopo**: Decomposizione statica del sistema in building block e loro relazioni.
+**Scopo**: Scomposizione statica del sistema in building block con le loro dipendenze.
 
-## Livello 1: Contesto del Sistema
+## Livello 1: Sistema Complessivo
 
-### Whitebox: Sistema Complessivo
+**Scopo**: La descrizione white box mostra la struttura interna del sistema complessivo.
 
-**Scopo**: [Cosa fa il sistema]
+### Descrizione White Box
 
-\`\`\`
-[Diagramma dei componenti con i principali building block]
-\`\`\`
+<!-- Aggiungi qui un diagramma dei componenti -->
 
-**Building Block Contenuti**:
+\`\`\`plantuml
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
 
-| Componente | Responsabilità |
-|------------|----------------|
-| [Componente 1] | [Cosa fa] |
-| [Componente 2] | [Cosa fa] |
+Container(web, "Applicazione Web", "React", "Interfaccia utente")
+Container(api, "Server API", "Node.js", "Logica di business")
+ContainerDb(db, "Database", "PostgreSQL", "Archiviazione dati")
 
-**Interfacce Importanti**:
-
-| Interfaccia | Descrizione |
-|-------------|-------------|
-| [API 1] | [Scopo e protocollo] |
-
-## Livello 2: Dettagli dei Componenti
-
-### Componente 1 (Whitebox)
-
-**Scopo**: [Scopo dettagliato]
-
-**Interfacce**:
-- Input: [Cosa riceve]
-- Output: [Cosa produce]
-
-**Struttura Interna**:
-
-\`\`\`
-[Diagramma dei moduli/classi interni]
+Rel(web, api, "Chiama", "REST/JSON")
+Rel(api, db, "Legge/Scrive", "SQL")
+@enduml
 \`\`\`
 
-**Elementi Contenuti**:
+### Building Block Contenuti
 
-| Elemento | Responsabilità |
-|----------|----------------|
-| [Modulo A] | [Scopo] |
-| [Modulo B] | [Scopo] |
+| Building Block | Descrizione |
+|----------------|-------------|
+| [Componente A] | [Responsabilità e scopo] |
+| [Componente B] | [Responsabilità e scopo] |
 
-### Componente 2 (Whitebox)
+## Livello 2: [Nome Sottosistema]
 
-[Struttura simile]
+**Scopo**: Scomporre i componenti principali in building block più piccoli.
 
-## Livello 3: Viste di Dettaglio
+### White Box [Componente A]
 
-<!-- Includi il Livello 3 solo per componenti che necessitano di dettagli aggiuntivi -->
+<!-- Descrivi la struttura interna del Componente A -->
 
-### Dettagli Modulo A
+| Building Block | Descrizione |
+|----------------|-------------|
+| [Sotto-componente A.1] | [Responsabilità] |
+| [Sotto-componente A.2] | [Responsabilità] |
 
-[Diagrammi di classe dettagliati, struttura dei pacchetti, ecc.]
+**Ulteriori Informazioni**
+
+Vedi [Building Block View](https://docs.arc42.org/section-5/) nella documentazione arc42.
 `;
 }
 
 function getRuntimeViewTemplate(): string {
   return `# 6. Runtime View
 
-**Scopo**: Mostra il comportamento e l'interazione dei building block durante l'esecuzione.
+**Scopo**: Documentare il comportamento e l'interazione dei building block durante l'esecuzione.
 
-## Scenari Importanti
+## Scenario 1: [es. Login Utente]
 
-### Scenario 1: [Nome, es. "Login Utente"]
+<!-- Descrivi il comportamento runtime per uno scenario chiave -->
 
-**Descrizione**: [Cosa succede in questo scenario]
+\`\`\`plantuml
+@startuml
+actor Utente
+participant "App Web" as Web
+participant "Server API" as API
+participant "Servizio Auth" as Auth
+database "DB Utenti" as DB
 
-**Diagramma di Sequenza**:
-
-\`\`\`mermaid
-sequenceDiagram
-    participant Utente
-    participant Frontend
-    participant API
-    participant Database
-
-    Utente->>Frontend: Inserisce credenziali
-    Frontend->>API: POST /login
-    API->>Database: Valida credenziali
-    Database-->>API: Dati utente
-    API-->>Frontend: Token JWT
-    Frontend-->>Utente: Login riuscito
+Utente -> Web: Inserisce credenziali
+Web -> API: POST /auth/login
+API -> Auth: Valida credenziali
+Auth -> DB: Query utente
+DB --> Auth: Dati utente
+Auth --> API: Token JWT
+API --> Web: Successo + token
+Web --> Utente: Dashboard
+@enduml
 \`\`\`
 
-**Passi**:
+### Descrizione
 
-1. L'utente inserisce le credenziali
-2. Il frontend invia la richiesta di login
-3. L'API valida con il database
-4. Il token viene generato e restituito
-5. L'utente è autenticato
+1. L'utente inserisce le credenziali nell'applicazione web
+2. L'app web invia la richiesta di login al server API
+3. L'API valida le credenziali tramite il servizio di autenticazione
+4. In caso di successo, viene restituito il token JWT
 
-### Scenario 2: [Nome]
+## Scenario 2: [es. Elaborazione Dati]
 
-[Struttura simile]
+<!-- Documenta un altro scenario runtime importante -->
 
-## Flusso Dati
+### Descrizione
 
-### Flusso 1: [Nome]
+_[Descrivi i passaggi e le interazioni]_
 
-**Scopo**: [Quali dati fluiscono e dove]
+**Ulteriori Informazioni**
 
-**Diagramma**:
-
-\`\`\`
-[Diagramma del flusso dati]
-\`\`\`
-
-**Descrizione**:
-- Passo 1: [Cosa succede]
-- Passo 2: [Cosa succede]
-
-## Macchine a Stati
-
-### Macchina a Stati per [Entità]
-
-**Stati**:
-- Stato 1: [Descrizione]
-- Stato 2: [Descrizione]
-
-**Transizioni**:
-
-| Da | Evento | A | Azione |
-|----|--------|---|--------|
-| [Stato 1] | [Evento] | [Stato 2] | [Cosa succede] |
+Vedi [Runtime View](https://docs.arc42.org/section-6/) nella documentazione arc42.
 `;
 }
 
 function getDeploymentViewTemplate(): string {
   return `# 7. Deployment View
 
-**Scopo**: Descrive l'infrastruttura tecnica e come il software viene distribuito.
+**Scopo**: Infrastruttura tecnica con ambienti, computer, processori, topologie.
 
-## Panoramica dell'Infrastruttura
+## Livello Infrastruttura 1
 
-### Diagramma di Deployment
+**Scopo**: Panoramica dell'infrastruttura di deployment.
 
+\`\`\`plantuml
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Deployment.puml
+
+Deployment_Node(cloud, "Cloud Provider", "AWS/Azure/GCP") {
+    Deployment_Node(web_tier, "Livello Web") {
+        Container(web, "Server Web", "nginx", "File statici + reverse proxy")
+    }
+    Deployment_Node(app_tier, "Livello Applicazione") {
+        Container(api, "Server API", "Node.js", "Logica di business")
+    }
+    Deployment_Node(data_tier, "Livello Dati") {
+        ContainerDb(db, "Database", "PostgreSQL", "Storage primario")
+    }
+}
+@enduml
 \`\`\`
-[Diagramma con server, container, reti]
-\`\`\`
 
-## Ambienti
+### Motivazione
 
-### Ambiente di Produzione
+_[Perché è stata scelta questa architettura di deployment]_
 
-**Infrastruttura**:
+### Caratteristiche di Qualità e Prestazioni
 
-| Componente | Tecnologia | Configurazione |
-|------------|------------|----------------|
-| [Application Server] | [AWS ECS] | [Specifiche] |
-| [Database] | [RDS PostgreSQL] | [Specifiche] |
-| [Cache] | [Redis] | [Specifiche] |
+_[Come questo deployment supporta gli obiettivi di qualità]_
 
-**Rete**:
-- VPC: [Configurazione]
-- Subnet: [Setup pubblico/privato]
-- Security Groups: [Regole]
+### Mappatura dei Building Block sull'Infrastruttura
 
-### Ambiente di Staging
+_[Quale building block viene eseguito su quale elemento dell'infrastruttura]_
 
-[Struttura simile]
+## Livello Infrastruttura 2
 
-### Ambiente di Sviluppo
+**Scopo**: Vista dettagliata di nodi di deployment specifici.
 
-[Struttura simile]
+### [Nome Nodo]
 
-## Strategia di Deployment
+| Aspetto | Descrizione |
+|---------|-------------|
+| Hardware | [es. 4 vCPU, 16GB RAM] |
+| Software | [es. Ubuntu 22.04, Docker 24.x] |
+| Rete | [es. VPC, security groups] |
 
-### Pipeline CI/CD
+**Ulteriori Informazioni**
 
-1. **Build**: [Cosa succede]
-2. **Test**: [Test automatizzati]
-3. **Deploy**: [Processo di deployment]
-
-### Strategia di Rollback
-
-[Come vengono fatti i rollback dei deployment]
-
-## Strategia di Scaling
-
-### Scaling Orizzontale
-
-| Componente | Trigger di Scaling | Max Istanze |
-|------------|-------------------|-------------|
-| [API Server] | [CPU > 70%] | [10] |
-
-### Scaling Verticale
-
-[Quando e come fare scaling verticale]
-
-## Monitoring e Operazioni
-
-### Health Check
-
-| Componente | Controllo | Soglia |
-|------------|-----------|--------|
-| [API] | [Endpoint /health] | [Tempo di risposta < 1s] |
-
-### Logging
-
-- Aggregazione log: [ELK, CloudWatch, ecc.]
-- Retention log: [Policy]
-
-### Metriche
-
-- Metriche chiave: [CPU, memoria, tasso richieste]
-- Alerting: [Condizioni di alert]
+Vedi [Deployment View](https://docs.arc42.org/section-7/) nella documentazione arc42.
 `;
 }
 
 function getConceptsTemplate(): string {
   return `# 8. Concetti trasversali
 
-**Scopo**: Regole e idee di soluzione trasversali, rilevanti in più parti del sistema.
+**Scopo**: Normative generali e idee di soluzione rilevanti in più building block.
 
-## Modelli di Dominio
+## Modello di Dominio
 
-### Concetti Chiave del Dominio
+<!-- Concetti fondamentali del dominio e le loro relazioni -->
 
+\`\`\`plantuml
+@startuml
+class Utente {
+  +id: UUID
+  +email: String
+  +nome: String
+}
+class Ordine {
+  +id: UUID
+  +stato: StatoOrdine
+  +creatoA: DateTime
+}
+Utente "1" -- "*" Ordine : effettua
+@enduml
 \`\`\`
-[Diagramma del modello di dominio o diagramma delle classi]
-\`\`\`
 
-**Entità Chiave**:
-
-| Entità | Responsabilità | Relazioni |
-|--------|----------------|-----------|
-| [Entità 1] | [Scopo] | [Entità correlate] |
-
-## Sicurezza
+## Concetto di Sicurezza
 
 ### Autenticazione
 
-- Metodo: [JWT, OAuth2, ecc.]
-- Implementazione: [Come funziona]
+_[Descrivi l'approccio di autenticazione: JWT, OAuth2, ecc.]_
 
 ### Autorizzazione
 
-- Modello: [RBAC, ABAC, ecc.]
-- Ruoli: [Lista dei ruoli e permessi]
+_[Descrivi l'approccio di autorizzazione: RBAC, ABAC, ecc.]_
 
-### Protezione dei Dati
+## Gestione Errori
 
-- Crittografia at rest: [Come]
-- Crittografia in transit: [Versione TLS]
-- Gestione dati sensibili: [Approccio]
+_[Descrivi come gli errori sono gestiti nel sistema]_
 
-## Gestione degli Errori
+- [es. Gestore errori globale]
+- [es. Risposte di errore strutturate]
+- [es. Strategia di logging degli errori]
 
-### Categorie di Errori
+## Logging e Monitoraggio
 
-| Categoria | Strategia di Gestione |
-|-----------|----------------------|
-| [Errori di validazione] | [Restituisci 400 con dettagli] |
-| [Errori di sistema] | [Log e restituisci 500] |
+| Aspetto | Approccio |
+|---------|-----------|
+| Logging | [es. Log JSON strutturati, stack ELK] |
+| Metriche | [es. Prometheus, Grafana] |
+| Tracing | [es. OpenTelemetry, Jaeger] |
 
-### Formato Risposta Errore
+## Strategia di Testing
 
-\`\`\`json
-{
-  "error": {
-    "code": "ERROR_CODE",
-    "message": "Messaggio leggibile",
-    "details": {}
-  }
-}
-\`\`\`
+| Tipo | Ambito | Obiettivo Copertura |
+|------|--------|---------------------|
+| Test Unitari | Funzioni/classi individuali | 80% |
+| Test di Integrazione | Interazioni tra componenti | Percorsi chiave |
+| Test E2E | Percorsi utente completi | Flussi critici |
 
-## Logging e Monitoring
+**Ulteriori Informazioni**
 
-### Strategia di Logging
-
-- Livelli di log: [DEBUG, INFO, WARN, ERROR]
-- Logging strutturato: [Formato JSON]
-- ID di correlazione: [Per il tracing delle richieste]
-
-### Monitoring
-
-- APM: [Tool di Application Performance Monitoring]
-- Metriche: [Metriche chiave di business e tecniche]
-
-## Gestione della Configurazione
-
-### Fonti di Configurazione
-
-1. Variabili d'ambiente
-2. File di configurazione
-3. Gestione dei segreti: [Vault, AWS Secrets Manager]
-
-### Configurazione per Ambiente
-
-| Impostazione | Dev | Staging | Prod |
-|--------------|-----|---------|------|
-| [Livello Log] | [DEBUG] | [INFO] | [WARN] |
-
-## Strategia di Test
-
-### Livelli di Test
-
-| Livello | Copertura | Strumenti |
-|---------|-----------|-----------|
-| Unit Test | [Target %] | [Framework] |
-| Test di Integrazione | [Ambito] | [Strumenti] |
-| Test E2E | [Flussi chiave] | [Strumenti] |
-
-### Gestione dei Dati di Test
-
-[Come vengono creati e gestiti i dati di test]
-
-## Concetti di Sviluppo
-
-### Organizzazione del Codice
-
-- Struttura dei pacchetti: [Approccio]
-- Convenzioni di naming: [Standard]
-
-### Build e Gestione Dipendenze
-
-- Strumento di build: [Maven, Gradle, npm, ecc.]
-- Gestione dipendenze: [Strategia]
-
-## Concetti Operativi
-
-### Backup e Recovery
-
-- Frequenza backup: [Giornaliero, orario, ecc.]
-- Retention: [Policy]
-- Procedura di recovery: [Passi]
-
-### Disaster Recovery
-
-- RTO: [Recovery Time Objective]
-- RPO: [Recovery Point Objective]
-- Strategia DR: [Approccio]
+Vedi [Concetti trasversali](https://docs.arc42.org/section-8/) nella documentazione arc42.
 `;
 }
 
 function getArchitectureDecisionsTemplate(): string {
   return `# 9. Decisioni di progettazione
 
-**Scopo**: Documenta decisioni architetturali importanti, costose, critiche o rischiose con le relative motivazioni.
+**Scopo**: Documentare decisioni architetturali importanti, costose, su larga scala o rischiose.
 
-## Formato ADR
+## ADR-001: [Titolo Decisione]
 
-Ogni decisione segue questa struttura:
-- **Contesto**: Qual è il problema che stiamo affrontando?
-- **Decisione**: Cosa abbiamo deciso di fare
-- **Conseguenze**: Cosa diventa più facile o più difficile
+### Stato
 
-## Registro delle Decisioni
+_[Proposto | Accettato | Deprecato | Sostituito]_
 
-### ADR-001: [Titolo Decisione]
+### Contesto
 
-**Data**: [AAAA-MM-GG]
-**Stato**: [Proposta | Accettata | Deprecata | Sostituita]
-**Decisori**: [Nomi]
+_[Descrivi il problema che motiva questa decisione]_
 
-**Contesto**:
+### Decisione
 
-[Descrivi le forze in gioco, tecniche, politiche, sociali e specifiche del progetto. Queste forze sono probabilmente in tensione e dovrebbero essere chiamate come tali.]
+_[Descrivi la decisione presa]_
 
-**Decisione**:
+### Conseguenze
 
-[Descrivi la nostra risposta a queste forze. Qui prendiamo la nostra decisione.]
+**Positive:**
 
-**Conseguenze**:
-
-Positive:
 - [Beneficio 1]
 - [Beneficio 2]
 
-Negative:
-- [Compromesso 1]
-- [Compromesso 2]
+**Negative:**
 
-Rischi:
-- [Rischio 1 e mitigazione]
+- [Svantaggio 1]
+- [Svantaggio 2]
 
-### ADR-002: [Altra Decisione]
+### Alternative Considerate
 
-[Struttura simile]
+| Alternativa | Pro | Contro |
+|-------------|-----|--------|
+| [Opzione A] | [Benefici] | [Svantaggi] |
+| [Opzione B] | [Benefici] | [Svantaggi] |
 
-## Categorie di Decisioni
+---
 
-### Decisioni Strutturali
+## ADR-002: [Titolo Decisione]
 
-| Decisione | Motivazione | Data |
-|-----------|-------------|------|
-| [Microservices vs Monolith] | [Perché scelto] | [Data] |
+<!-- Usa lo stesso template per decisioni aggiuntive -->
 
-### Decisioni Tecnologiche
+**Ulteriori Informazioni**
 
-| Componente | Tecnologia | Alternative Considerate | Perché Scelta |
-|------------|------------|------------------------|---------------|
-| [Backend] | [Node.js] | [Python, Java] | [Motivazioni] |
-
-### Decisioni di Processo
-
-| Decisione | Impatto | Data |
-|-----------|---------|------|
-| [Metodologia Agile] | [Come influenza l'architettura] | [Data] |
-
-## Decisioni Deprecate
-
-| Decisione | Data Deprecazione | Motivo | Sostituita Da |
-|-----------|-------------------|--------|---------------|
-| [Vecchia decisione] | [Data] | [Perché deprecata] | [ADR-XXX] |
+Vedi [Decisioni di progettazione](https://docs.arc42.org/section-9/) nella documentazione arc42.
 `;
 }
 
 function getQualityRequirementsTemplate(): string {
   return `# 10. Requisiti di Qualità
 
-**Scopo**: Definisce i requisiti di qualità con scenari concreti.
+**Scopo**: Requisiti di qualità concreti con scenari per la valutazione.
 
 ## Albero di qualità
 
-### Obiettivi di Qualità di Alto Livello
+<!-- Rappresentazione visiva degli obiettivi di qualità e dei loro raffinamenti -->
 
-\`\`\`
-Qualita
-+-- Prestazioni
-|   +-- Tempo di risposta
-|   +-- Throughput
-+-- Sicurezza
-|   +-- Autenticazione
-|   +-- Privacy dei dati
-+-- Affidabilita
-|   +-- Disponibilita
-|   +-- Tolleranza ai guasti
-+-- Manutenibilita
-    +-- Testabilita
-    +-- Modificabilita
+\`\`\`plantuml
+@startmindmap
+* Qualità
+** Prestazioni
+*** Tempo di Risposta
+*** Throughput
+** Sicurezza
+*** Autenticazione
+*** Autorizzazione
+** Manutenibilità
+*** Modularità
+*** Testabilità
+@endmindmap
 \`\`\`
 
 ## Scenari di qualità
 
 ### Scenari di Prestazioni
 
-**Scenario 1: Tempo di Risposta a Carico Normale**
-
-| Aspetto | Descrizione |
-|---------|-------------|
-| Scenario | L'utente richiede dati sotto carico normale |
-| Sorgente | Utente finale |
-| Stimolo | Richiesta HTTP all'API |
-| Ambiente | Operazioni normali, 100 utenti concorrenti |
-| Risposta | Il sistema restituisce i dati |
-| Misura | 95esimo percentile tempo di risposta < 200ms |
-
-**Scenario 2: Gestione del Carico di Picco**
-
-| Aspetto | Descrizione |
-|---------|-------------|
-| Scenario | Sistema sotto carico di picco |
-| Sorgente | Utenti multipli |
-| Stimolo | 1000 richieste concorrenti |
-| Ambiente | Ore di picco |
-| Risposta | Il sistema elabora tutte le richieste |
-| Misura | Nessuna richiesta fallisce, tempo di risposta < 1s |
+| ID | Scenario | Risposta Attesa | Priorità |
+|----|----------|-----------------|----------|
+| PERF-1 | L'utente richiede la dashboard sotto carico normale | < 200ms | Alta |
+| PERF-2 | Il sistema gestisce 1000 utenti concorrenti | Nessun degrado | Media |
 
 ### Scenari di Sicurezza
 
-**Scenario 3: Tentativo di Accesso Non Autorizzato**
-
-| Aspetto | Descrizione |
-|---------|-------------|
-| Scenario | Utente non autorizzato tenta di accedere a risorsa protetta |
-| Sorgente | Attaccante esterno |
-| Stimolo | Richiesta HTTP senza token valido |
-| Ambiente | Operazioni normali |
-| Risposta | Il sistema nega l'accesso |
-| Misura | Restituisce 401, registra il tentativo, nessun dato esposto |
-
-### Scenari di Affidabilità
-
-**Scenario 4: Recupero da Guasto del Servizio**
-
-| Aspetto | Descrizione |
-|---------|-------------|
-| Scenario | La connessione al database fallisce |
-| Sorgente | Guasto dell'infrastruttura |
-| Stimolo | Il database diventa non disponibile |
-| Ambiente | Operazioni normali |
-| Risposta | Il sistema continua a operare con dati in cache |
-| Misura | Degradazione del servizio < 5%, recupero < 30s |
+| ID | Scenario | Comportamento Atteso | Priorità |
+|----|----------|----------------------|----------|
+| SEC-1 | Tentativo di login non valido | Blocco account dopo 5 tentativi | Alta |
+| SEC-2 | Accesso API non autorizzato | Risposta 401, audit loggato | Alta |
 
 ### Scenari di Manutenibilità
 
-**Scenario 5: Aggiunta di Nuova Funzionalità**
+| ID | Scenario | Sforzo Atteso | Priorità |
+|----|----------|---------------|----------|
+| MAINT-1 | Aggiunta nuovo tipo di entità | < 2 giorni di sviluppo | Media |
+| MAINT-2 | Aggiornamento versione dipendenza | < 4 ore inclusi test | Media |
 
-| Aspetto | Descrizione |
-|---------|-------------|
-| Scenario | Lo sviluppatore aggiunge un nuovo endpoint API |
-| Sorgente | Team di sviluppo |
-| Stimolo | Nuovo requisito |
-| Ambiente | Sviluppo |
-| Risposta | La funzionalità viene aggiunta |
-| Misura | < 2 giorni, < 5 file modificati, i test passano |
+**Ulteriori Informazioni**
 
-## Prioritizzazione dei Requisiti di Qualità
-
-| Attributo di Qualità | Priorità | Target |
-|---------------------|----------|--------|
-| Disponibilità | Alta | 99.9% uptime |
-| Tempo di risposta | Alta | < 200ms (p95) |
-| Sicurezza | Critica | Zero violazioni dati |
-| Manutenibilità | Media | Copertura test > 80% |
-| Usabilità | Media | Successo task utente > 95% |
+Vedi [Requisiti di Qualità](https://docs.arc42.org/section-10/) nella documentazione arc42.
 `;
 }
 
 function getTechnicalRisksTemplate(): string {
   return `# 11. Rischi e debiti tecnici
 
-**Scopo**: Documenta problemi noti, rischi e debito tecnico.
+**Scopo**: Identificare e tracciare rischi tecnici noti e debiti tecnici accumulati.
 
-## Rischi
+## Rischi Tecnici
 
-### Matrice di Valutazione dei Rischi
-
-| Rischio | Probabilità | Impatto | Severità | Stato |
-|---------|-------------|---------|----------|-------|
-| [Rischio 1] | [Alta/Media/Bassa] | [Alta/Media/Bassa] | [Critica/Alta/Media/Bassa] | [Aperto/Mitigato] |
-
-### Rischi Dettagliati
-
-**Rischio 1: [Titolo del Rischio]**
-
-- **Descrizione**: [Qual è il rischio]
-- **Probabilità**: [Alta/Media/Bassa]
-- **Impatto**: [Alta/Media/Bassa - e cosa succede]
-- **Mitigazione**: [Cosa stiamo facendo al riguardo]
-- **Piano di contingenza**: [Piano se il rischio si materializza]
-- **Responsabile**: [Chi è responsabile]
-- **Stato**: [Aperto/In mitigazione/Chiuso]
-
-**Rischio 2: [Titolo]**
-
-[Struttura simile]
+| Rischio | Descrizione | Probabilità | Mitigazione |
+|---------|-------------|-------------|-------------|
+| [es. Guasto API di terze parti] | [Servizio esterno da cui dipendiamo] | Media | [Circuit breaker, fallback] |
+| [es. Perdita dati] | [Corruzione database] | Bassa | [Backup, replica] |
 
 ## Debito Tecnico
 
-### Registro del Debito
+| Elemento | Descrizione | Impatto | Priorità |
+|----------|-------------|---------|----------|
+| [es. Autenticazione legacy] | [Vecchio sistema auth da sostituire] | Alto | Media |
+| [es. Test mancanti] | [Copertura sotto target nel modulo X] | Medio | Bassa |
 
-| Voce | Tipo | Impatto | Sforzo | Priorità |
-|------|------|---------|--------|----------|
-| [Debito 1] | [Codice/Architettura/Testing] | [Alta/Media/Bassa] | [Giorni] | [1-5] |
+## Monitoraggio dei Rischi
 
-### Voci di Debito Dettagliate
+_[Descrivi come i rischi vengono monitorati e revisionati]_
 
-**Debito 1: [Titolo]**
+- [es. Riunioni settimanali di revisione rischi]
+- [es. Allarmi di monitoraggio automatici]
 
-- **Descrizione**: [Cosa deve essere sistemato]
-- **Perché esiste**: [Come è successo]
-- **Impatto**: [Quali problemi causa]
-- **Soluzione proposta**: [Come sistemarlo]
-- **Stima dello sforzo**: [Tempo necessario]
-- **Priorità**: [Quando dovremmo sistemarlo]
+**Ulteriori Informazioni**
 
-### Piano di Riduzione del Debito
-
-| Trimestre | Debito da Affrontare | Impatto Atteso |
-|-----------|---------------------|----------------|
-| Q1 2024 | [Voci 1, 2] | [Miglioramento in X] |
-
-## Problemi Noti
-
-### Problemi Aperti
-
-| Problema | Severità | Workaround | Data Target di Risoluzione |
-|----------|----------|------------|---------------------------|
-| [Problema 1] | [Alta/Media/Bassa] | [Se disponibile] | [Data] |
-
-### Limitazioni
-
-| Limitazione | Impatto | Motivazione | Piani Futuri |
-|-------------|---------|-------------|--------------|
-| [Limitazione 1] | [Effetto] | [Perché esiste] | [Quando/se affrontarla] |
-
-## Vulnerabilità di Sicurezza
-
-### Vulnerabilità Note
-
-| CVE | Componente | Severità | Stato | Mitigazione |
-|-----|------------|----------|-------|-------------|
-| [CVE-ID] | [Libreria] | [Critica/Alta/Media] | [Aperta/Risolta] | [Azioni intraprese] |
-
-## Problemi di Prestazioni
-
-| Problema | Impatto | Workaround | Piano di Risoluzione |
-|----------|---------|------------|---------------------|
-| [Problema] | [Impatto sugli utenti] | [Soluzione temporanea] | [Soluzione permanente] |
+Vedi [Rischi e debiti tecnici](https://docs.arc42.org/section-11/) nella documentazione arc42.
 `;
 }
 
 function getGlossaryTemplate(): string {
   return `# 12. Glossario
 
-**Scopo**: Definisce termini importanti di business e tecnici per garantire una terminologia coerente.
+**Scopo**: Definire i termini importanti di dominio e tecnici utilizzati nella documentazione dell'architettura.
 
-## Termini di Business
+## Termini di Dominio
 
 | Termine | Definizione |
 |---------|-------------|
-| [Termine Business 1] | [Definizione chiara e concisa] |
-| [Termine Business 2] | [Definizione] |
+| [Termine Dominio 1] | [Definizione chiara e concisa] |
+| [Termine Dominio 2] | [Definizione chiara e concisa] |
 
 ## Termini Tecnici
 
-| Termine | Definizione | Sinonimi |
-|---------|-------------|----------|
-| [Termine Tecnico 1] | [Definizione] | [Nomi alternativi] |
-| [Termine Tecnico 2] | [Definizione] | [Nomi alternativi] |
+| Termine | Definizione |
+|---------|-------------|
+| [Termine Tecnico 1] | [Definizione chiara e concisa] |
+| [Termine Tecnico 2] | [Definizione chiara e concisa] |
 
-## Abbreviazioni e Acronimi
+## Abbreviazioni
 
-| Abbreviazione | Nome Completo | Contesto |
-|---------------|---------------|----------|
-| API | Application Programming Interface | [Quando/dove usato] |
-| SLA | Service Level Agreement | [Contesto] |
-| JWT | JSON Web Token | [Uso] |
+| Abbreviazione | Significato |
+|---------------|-------------|
+| API | Application Programming Interface |
+| JWT | JSON Web Token |
+| REST | Representational State Transfer |
 
-## Concetti di Business
+**Ulteriori Informazioni**
 
-| Concetto | Descrizione | Termini Correlati |
-|----------|-------------|-------------------|
-| [Concetto 1] | [Spiegazione dettagliata] | [Concetti correlati] |
-
-## Termini Specifici del Sistema
-
-| Termine | Definizione | Esempio |
-|---------|-------------|---------|
-| [Termine Sistema 1] | [Cosa significa in questo sistema] | [Esempio di utilizzo] |
-
-## Termini Deprecati
-
-| Vecchio Termine | Sostituito Da | Motivo |
-|-----------------|---------------|--------|
-| [Vecchio termine] | [Nuovo termine] | [Perché cambiato] |
-
----
-
-**Nota**: Mantieni questo glossario aggiornato man mano che emergono nuovi termini. Fai riferimento a questa sezione da altre parti della documentazione quando vengono usati questi termini.
+Vedi [Glossario](https://docs.arc42.org/section-12/) nella documentazione arc42.
 `;
 }
 
