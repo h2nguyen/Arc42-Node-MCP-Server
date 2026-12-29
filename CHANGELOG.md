@@ -5,6 +5,11 @@ All notable changes to the arc42 MCP Server will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.1] - 2026-12-29
+
+### Changed
+- Five Vietnamese texts read more naturally and are closer to the official arc42 translation: two example scenarios in section 10, two sentences in the workflow guide, and the description of section 9. Sections that still contain the previous sentences are recognized as templates
+
 ## [3.6.0] - 2026-12-29
 
 ### Added
