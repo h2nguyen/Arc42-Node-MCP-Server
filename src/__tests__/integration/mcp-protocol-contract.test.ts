@@ -264,6 +264,7 @@ describe.skipIf(!existsSync(SERVER_ENTRY))('MCP protocol contract (requires npm 
       expect(payload!.data.template).toMatch(/^= 9\. /);
       expect(payload!.data.guidance.length).toBeGreaterThan(200);
       expect(payload!.data.guidanceSource).toContain('arc42.org');
+      expect(payload!.data.practicalGuidance.tipsSource).toContain('CC BY-SA 4.0');
     });
 
     it('step 5: update-section applies the replace default when mode is omitted', async () => {

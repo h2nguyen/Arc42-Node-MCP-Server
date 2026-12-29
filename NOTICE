@@ -28,6 +28,18 @@ The following components contain arc42 template material:
   - Generated documentation structure
   - Workflow guides and section guidance
 
+arc42 Documentation (tips)
+--------------------------
+The practical guidance quotes titles of selected tips and links to their pages.
+
+  * Source: https://docs.arc42.org/
+  * License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+  * License URL: https://creativecommons.org/licenses/by-sa/4.0/
+  * Author: Dr. Gernot Starke, supported by Dr. Peter Hruschka
+
+The titles are quoted word for word in src/templates/practical-guidance.ts. The
+other texts in this file are our own.
+
 For the full arc42 license terms, see LICENSE-ARC42 in this repository.
 For more information about arc42, visit https://arc42.org/
 

@@ -15,7 +15,7 @@ export const SERVER_INSTRUCTIONS = `Create, maintain, and review software archit
 
 Workflow
 1. arc42-status shows whether a workspace exists, its language and format, and the state of each section. Without a workspace, agree on language and format with the user and call arc42-init. If documentation exists in an unusual folder, pass that folder as targetFolder.
-2. For each section: generate-template returns the structure and the official arc42 guidance. Collect the facts from the code base and the user, then write with update-section.
+2. For each section: generate-template returns the structure, the official arc42 guidance, places to look for the facts, and questions for a self-check. Collect the facts from the code base and the user, answer the questions, then write with update-section.
 3. Change existing sections with edit-section. Record decisions with add-decision, which assigns the number.
 4. arc42-check finds gaps and contradictions. Run it before you call the documentation complete.
 

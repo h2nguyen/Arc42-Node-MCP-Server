@@ -3,7 +3,12 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { generateTemplateHandler, generateTemplateInputSchema, generateTemplateDescription } from '../../tools/generate-template.js';
+import {
+  generateTemplateDescription,
+  generateTemplateHandler,
+  generateTemplateInputSchema,
+  generateTemplateOutputSchema
+} from '../../tools/generate-template.js';
 import { createTestContext, ALL_SECTIONS } from '../fixtures/test-helpers.js';
 import type { ToolContext } from '../../types.js';
 
@@ -239,6 +244,51 @@ describe('generate-template', () => {
         expect(result.message).toBeDefined();
         expect(result.message).toContain('Valid sections: 01_introduction_and_goals');
       }
+    });
+
+    describe('include parameter handling', () => {
+      const section = '05_building_block_view';
+
+      it('should return template, arc42 guidance, and practical guidance by default', async () => {
+        const { data, nextSteps } = await generateTemplateHandler({ section }, context);
+
+        expect(data.template).toContain('Building Block');
+        expect(data.guidance).toBeTruthy();
+        expect(data.practicalGuidance.whereToLook).not.toHaveLength(0);
+        expect(data.practicalGuidance.tipsSource).toContain('CC BY-SA 4.0');
+        expect(nextSteps?.join()).toContain('selfCheck');
+      });
+
+      it('should leave out all guidance with "template"', async () => {
+        const { data, nextSteps } = await generateTemplateHandler({ section, include: 'template' }, context);
+
+        expect(Object.keys(data)).toEqual(['section', 'title', 'language', 'format', 'template']);
+        expect(nextSteps?.join()).not.toContain('selfCheck');
+      });
+
+      it('should leave out the template with "guidance"', async () => {
+        const { data } = await generateTemplateHandler({ section, include: 'guidance' }, context);
+
+        expect(data.template).toBeUndefined();
+        expect(data.guidance).toBeTruthy();
+        expect(data.practicalGuidance.selfCheck).not.toHaveLength(0);
+      });
+
+      it('should return the same practical guidance in every language', async () => {
+        const [english, german] = await Promise.all(
+          ['EN', 'DE'].map(language => generateTemplateHandler({ section, language }, context))
+        );
+
+        expect(german.data.guidance).not.toBe(english.data.guidance);
+        expect(german.data.practicalGuidance).toEqual(english.data.practicalGuidance);
+      });
+
+      it.each(ALL_SECTIONS)('should match the output schema for %s', async name => {
+        const response = await generateTemplateHandler({ section: name }, context);
+
+        expect(generateTemplateOutputSchema.strict().safeParse(response).error).toBeUndefined();
+        expect(Object.keys(generateTemplateOutputSchema.parse(response).data!)).toEqual(Object.keys(response.data));
+      });
     });
 
     describe('language parameter handling', () => {
