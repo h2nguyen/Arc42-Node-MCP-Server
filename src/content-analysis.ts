@@ -9,6 +9,11 @@ import type { OutputFormatCode } from './templates/formats/index.js';
 
 export type SectionState = 'missing' | 'empty' | 'template' | 'in-progress' | 'written';
 
+/** Whether there is something to compare. An open point does not make the other statements wrong. */
+export function hasOwnContent(state: SectionState): boolean {
+  return state === 'written' || state === 'in-progress';
+}
+
 export interface Heading {
   line: number;
   level: number;

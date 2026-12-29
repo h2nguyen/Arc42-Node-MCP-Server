@@ -3,9 +3,10 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { mkdirSync, writeFileSync } from 'fs';
+import { mkdirSync, rmSync, writeFileSync } from 'fs';
 import { join } from 'path';
-import { arc42CheckHandler, extractQualityGoals, type CheckFinding } from '../../tools/arc42-check.js';
+import type { ReviewQuestion } from '../../section-comparison.js';
+import { arc42CheckHandler, type CheckFinding } from '../../tools/arc42-check.js';
 import { arc42InitHandler } from '../../tools/arc42-init.js';
 import { generateTemplateHandler } from '../../tools/generate-template.js';
 import { ARC42_SECTIONS, type Arc42Section, type ToolContext } from '../../types.js';
@@ -32,9 +33,10 @@ The sales team wants fewer support calls.
 `,
   '02_architecture_constraints': '# Architecture Constraints\n\nWe have to run in the EU.\n',
   '03_context_and_scope':
-    '# Context and Scope\n\n## Business Context\n\nCustomers order books.\n\n## Technical Context\n\nHTTPS only.\n',
-  '04_solution_strategy': '# Solution Strategy\n\nA modular monolith, see [decisions](09_architecture_decisions.md).\n',
-  '05_building_block_view': '# Building Block View\n\nThe shop has two modules.\n',
+    '# Context and Scope\n\n## Business Context\n\n| Partner | Input | Output |\n|---|---|---|\n| Customers | Orders | Books |\n| Stripe | Payments | - |\n\n## Technical Context\n\nHTTPS only.\n',
+  '04_solution_strategy':
+    '# Solution Strategy\n\nA modular monolith, see [decisions](09_architecture_decisions.md).\n\n- Performance: a cache\n- Security: one login for all modules\n',
+  '05_building_block_view': '# Building Block View\n\nThe shop has two modules. The module `payment` calls Stripe.\n',
   '06_runtime_view': '# Runtime View\n\nA customer pays, then the order ships.\n',
   '07_deployment_view': '# Deployment View\n\nOne container.\n',
   '08_concepts': '# Concepts\n\nAll errors are logged.\n',
@@ -91,8 +93,11 @@ describe('arc42-check', () => {
   it('finds nothing in complete documentation', async () => {
     const result = await arc42CheckHandler({}, context);
 
-    expect(result.data).toEqual({ workspaceRoot: context.workspaceRoot, errors: 0, warnings: 0, findings: [] });
+    expect(result.data).toEqual({
+      workspaceRoot: context.workspaceRoot, errors: 0, warnings: 0, findings: [], questions: expect.any(Array)
+    });
     expect(result.message).toContain('comparison with the code');
+    expect(result.nextSteps).toEqual([expect.stringContaining('Answer the questions')]);
   });
 
   it.each(['//cdn.example.com/a.png', '\\\\host\\share\\a.png', '%5C%5Chost%5Cshare%5Ca.png'])(
@@ -113,7 +118,9 @@ describe('arc42-check', () => {
     ['broken-link', '04_solution_strategy', '09_architecture_decisions.md', '09_decisions.md', { severity: 'error', line: 3 }],
     ['broken-link', '07_deployment_view', 'One container.', '![Nodes](../images/nodes.png)', { severity: 'error', line: 3 }],
     ['incomplete-decision', '09_architecture_decisions', '**Consequences**', '**Remark**', { line: 3 }],
-    ['goal-without-requirement', '10_quality_requirements', 'Security: a login', 'A login', {}]
+    ['goal-without-requirement', '10_quality_requirements', 'Security: a login', 'A login', { comparedWith: '01_introduction_and_goals' }],
+    ['goal-without-approach', '04_solution_strategy', 'Security: one login', 'One login', { comparedWith: '01_introduction_and_goals' }],
+    ['partner-without-building-block', '05_building_block_view', 'calls Stripe', 'takes the money', { comparedWith: '03_context_and_scope' }]
   ])('reports %s in %s', async (rule, section, text, replacement, expected) => {
     expect(COMPLETE[section]).toContain(text);
     write(section, COMPLETE[section].replace(text, () => replacement));
@@ -233,6 +240,61 @@ describe('arc42-check', () => {
     expect((await findings(['05_building_block_view'])).map(finding => finding.section)).toEqual(['05_building_block_view']);
   });
 
+  it('reports a contradiction if only one of the two sections is requested', async () => {
+    write('04_solution_strategy', '# Solution Strategy\n\nA modular monolith with a cache for performance.\n');
+
+    for (const section of ['01_introduction_and_goals', '04_solution_strategy'] as const) {
+      expect(await findings([section])).toMatchObject([{ rule: 'goal-without-approach', section: '04_solution_strategy' }]);
+    }
+    expect(await findings(['10_quality_requirements'])).toEqual([]);
+  });
+
+  it('says what an empty or missing section should cover', async () => {
+    write('04_solution_strategy', '# Solution Strategy\n');
+    write('05_building_block_view', '# Building Block View\n');
+    rmSync(join(context.workspaceRoot, 'sections', '10_quality_requirements.md'));
+
+    expect((await findings()).map(({ rule, message }) => [rule, message])).toEqual([
+      ['no-content', expect.stringMatching(/^The section is empty.*Name an approach for each quality goal from section 1: Performance, Security$/)],
+      ['no-content', expect.stringMatching(/^The section is empty.*external partners from section 3: Stripe$/)],
+      ['missing-section', expect.stringMatching(/does not exist\. Write a scenario for each quality goal from section 1: Performance, Security$/)]
+    ]);
+    // Whoever has only written section 1 does not need to hear about the others.
+    expect(await findings(['01_introduction_and_goals'])).toEqual([]);
+  });
+
+  describe('questions', () => {
+    const questions = async (sections?: Arc42Section[]) =>
+      (await arc42CheckHandler(sections ? { sections } : {}, context)).data.questions as ReviewQuestion[] | undefined;
+
+    it('name the goals and partners, and stay short', async () => {
+      const all = (await questions())!;
+
+      expect(all.length).toBeGreaterThanOrEqual(5);
+      expect(JSON.stringify(all).length).toBeLessThanOrEqual(1600);
+      for (const { question } of all) expect(question).toMatch(/\?$/);
+      expect(all[0].question).toContain('(Performance, Security)');
+      expect(all.find(({ sections }) => sections.includes('05_building_block_view'))?.question).toContain('(Stripe)');
+    });
+
+    it('are only about requested sections that have content', async () => {
+      write('07_deployment_view', '# Deployment View\n');
+
+      const about = (await questions(['05_building_block_view']))!.map(({ sections }) => sections.join('+'));
+
+      expect(about).toEqual([
+        '03_context_and_scope+05_building_block_view', '05_building_block_view', '05_building_block_view+06_runtime_view'
+      ]);
+      expect(await questions(['12_glossary'])).toBeUndefined();
+    });
+
+    it('come after the errors', async () => {
+      write('08_concepts', '# Concepts\n\nTODO\n');
+      const { nextSteps } = await arc42CheckHandler({}, context);
+      expect(nextSteps).toEqual([expect.stringContaining('Fix the errors first'), expect.stringContaining('Answer the questions')]);
+    });
+  });
+
   it('caps long reports and says so', async () => {
     write('09_architecture_decisions', `# Decisions\n\n${'## ADR-1: Same\n\nText.\n\n'.repeat(30)}`);
 
@@ -241,20 +303,5 @@ describe('arc42-check', () => {
     expect(data.findings).toHaveLength(40);
     expect(data.omitted).toBe(data.errors + data.warnings - 40);
     expect(data.findings[0].severity).toBe('error');
-  });
-
-  describe('extractQualityGoals', () => {
-    it.each([
-      ['a Markdown table', 'markdown', '## Quality Goals\n\n| Prio | Goal |\n|--|--|\n| 1 | **Speed** |\n| 2 | Safety |\n\n## Other\n\n| 1 | No |\n'],
-      ['an AsciiDoc table with one row per line', 'asciidoc', '== Quality Goals\n\n|===\n|Prio |Goal\n|1 |*Speed*\n|2 |Safety\n|===\n'],
-      ['an AsciiDoc table with one cell per line', 'asciidoc', '== Quality Goals\n\n|===\n|Prio |Goal\n\n|1\n|Speed\n\n|2\n|Safety\n|===\n'],
-      ['a list', 'markdown', '## Quality Goals\n\n1. **Speed**: fast\n2. Safety - no accidents\n']
-    ] as const)('reads %s', (_, format, content) => {
-      expect(extractQualityGoals(content, format, ['Quality Goals'])).toEqual(['Speed', 'Safety']);
-    });
-
-    it('returns nothing without the heading', () => {
-      expect(extractQualityGoals('# Goals\n\n- Speed\n', 'markdown', ['Quality Goals'])).toEqual([]);
-    });
   });
 });

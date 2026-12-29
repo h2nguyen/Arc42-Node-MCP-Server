@@ -1,4 +1,4 @@
-import type { SectionState } from '../content-analysis.js';
+import { hasOwnContent, type SectionState } from '../content-analysis.js';
 import { analyzeSection } from '../section-reference.js';
 import { PRACTICAL_GUIDANCE } from '../templates/practical-guidance.js';
 import { WRITING_ORDER } from '../templates/writing-order.js';
@@ -20,11 +20,6 @@ export function nextSection(states: SectionStates, current?: Arc42Section): stri
   }
   if (current && states[current] !== 'written') return [];
   return ['All sections are written: review the documentation with arc42-check'];
-}
-
-/** Only then there is something to compare. An open point does not make the other statements wrong. */
-function hasOwnContent(state: SectionState): boolean {
-  return state === 'written' || state === 'in-progress';
 }
 
 async function readStates(workspace: Workspace): Promise<SectionStates> {
