@@ -5,6 +5,15 @@ All notable changes to the arc42 MCP Server will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.4.0] - 2026-12-29
+
+### Added
+- **Vietnamese (`VI`)** as the 12th language, in AsciiDoc and Markdown: templates of all 12 sections, official arc42 help texts (9.1.3-VI), ADR headings, workflow guide, README, and main document. Titles and terms follow the Vietnamese translation of the arc42 template
+- `arc42-check` compares quality goals and ADR headings in Vietnamese by whole terms such as "bảo mật". By single syllables, almost every goal would count as covered
+
+### Changed
+- The arc42 template submodule contains the Vietnamese translation. The help texts of the other 11 languages are unchanged
+
 ## [3.3.0] - 2026-12-29
 
 ### Added
